@@ -1,4 +1,4 @@
-How to make a new map, from an empty Tiled file to playing it with `?map=`. The technical background (what the converter does, the MapDef format) is in "Tiled workflow in detail" in [technical-design.md](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md); this page is the how-to.
+How to make a new map, from an empty Tiled file to playing it with `?map=`. The technical background (what the converter does, the MapDef format) is in "Tiled workflow in detail" in [technical-design.md](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md); this page is the how-to. Car interiors have their own page, [Creating train cars](Creating-train-cars).
 
 ## What you need
 
