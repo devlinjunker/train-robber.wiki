@@ -28,6 +28,7 @@ Each idea has a rank:
 | Heat levels: past thresholds guards spot you faster, and at full heat every car is on alert | High | Devlin, Phase 2 plan review, 2026-10-11 | Phase 2 heat only speeds up the clock. |
 | Riding back to pick up loot spilled on a good mount | Low | Devlin, Phase 2 plan review, 2026-10-11 | |
 | A way for wanted level to come down, such as a clean getaway lowering it by one, or decay over runs or time | Required (before progression) | Devlin, Phase 2 plan review, 2026-10-11 | Phase 2 has no way down. |
+| Side ladders as entry points beside doors, so you can board straight onto the roof from the horse | High | Devlin, Phase 2 plan review, 2026-10-11 | The roof route waits for Phase 3. Mail car layouts mark roof access so ladders can be added without redoing them. |
 
 ## Riding and boarding
 
