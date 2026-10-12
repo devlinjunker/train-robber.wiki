@@ -29,6 +29,7 @@ Each idea has a rank:
 | Riding back to pick up loot spilled on a good mount | Low | Devlin, Phase 2 plan review, 2026-10-11 | |
 | A way for wanted level to come down, such as a clean getaway lowering it by one, or decay over runs or time | Required (before progression) | Devlin, Phase 2 plan review, 2026-10-11 | Phase 2 has no way down. |
 | Side ladders as entry points beside doors, so you can board straight onto the roof from the horse | High | Devlin, Phase 2 plan review, 2026-10-11 | The roof route waits for Phase 3. Mail car layouts mark roof access so ladders can be added without redoing them. |
+| Terrain height that changes riding: slopes slow the horse uphill and speed it downhill, ledges you can jump off, and track grades that change train speed | Medium | Devlin, mud and boulders playtest, 2026-10-12 | Touches the sim's physics, every map test, the golden replay and decided design-doc values, so it needs planning like a milestone. The visual-only height layer (cliffs and hills you can see, sim unchanged) is being built first, and its height data is what this would build on. |
 
 ## Riding and boarding
 
