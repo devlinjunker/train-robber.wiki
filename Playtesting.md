@@ -10,21 +10,72 @@ How to play a build, switch between variants, change tuning values, and record w
 
 | Parameter | Example | What it does |
 | --- | --- | --- |
-| `preset` | `?preset=alpha-default` | Picks a preset (one variant per group). `alpha-default` is the only one so far. |
-| `v` | `?v=throttleModel:coast` | Swaps one group's variant. Repeat it for several groups. |
-| `seed` | `?seed=abc123` | Fixes the seed so a run can be repeated. Without one the page picks a random seed. |
-| `map` | `?map=alpha-flats` | Picks a built map from `packages/content/base/maps` (see [Maps](#maps)). |
+| `preset` | `?preset=long-train` | Picks a preset: one variant per group, plus any values it sets. Without it the game uses `alpha-default`. See [Presets](#presets). |
+| `v` | `?v=throttleModel:hold` | Swaps one group's variant. Repeat it for several groups. See [Variant groups](#variant-groups). |
+| `set` | `?set=countdown.scale=4` | Sets any number or switch in `game.json` by its path, on top of the preset. Repeat it for several values, for example `?set=loot.densityScale=2&set=verbs.search.timeScale=1.5`. |
+| `seed` | `?seed=abc123` | Fixes the seed so a run can be repeated (the same seed and run number give the same cars and loot). Without one the page picks a random seed. |
+| `map` | `?map=big-country` | Picks a built map from `packages/content/base/maps` (see [Maps](#maps)). |
 | `view` | `?view=topdown` | Starts in the top-down debug view instead of the isometric one (V switches either way). |
+| `runZoom` | `?runZoom=1.4` | The zoom locked in from commit to run end (default 1 in iso, 1.75 top-down). |
+| `runZoomRange` | `?runZoomRange=0` | How far the zoom keys can move the run zoom either side (default 0.3; 0 locks it). |
+| `distanceCue` | `?distanceCue=line` | How the gap to the car shows when the car hides you: `world` (default) stretches the see-through hole to the car side and makes the edge glow, `line` draws a line with the gap in tiles, `off` shows neither. |
+| `trainNames` | `?trainNames=on` | Shows train names on the off-screen arrows and prompts (hidden by default, so a mix of mail and decoy trains stays a guess). `off` hides them even if a preset turns them on. |
+| `minimap` | `?minimap=on` | Starts with the minimap shown (M toggles it). |
+| `debug` | `?debug=on` | Starts with the debug readout shown (backquote toggles it). |
+| `car` | `?car=mail-car-a` | Opens one train car on its own instead of the game, with overlays for checking a layout (see [Creating train cars](Creating-train-cars)). `?car=nope` lists the car ids. |
+| `scenery` | `?scenery=off` | Draws the bare map without its scenery, to compare frame rates or see the zones underneath. Scenery never affects play. |
+| `groundCover` / `groundSeed` | `?groundCover=off`, `?groundSeed=42` | Grass and scrub land differently on every load: `groundSeed` repeats a layout, `groundCover=off` drops it. |
+| `mute` | `?mute=1` | Starts with sound muted (U toggles it). |
 
-Join them with `&`, for example `?v=steering:heading&v=throttleModel:coast&seed=test1`. The debug readout's third line shows the preset and the variants that are actually in effect, so check it before you judge a setting.
+Join them with `&`, for example `?preset=long-train&v=throttleModel:hold&seed=test1`. The debug readout's third line shows the preset and the variants that are actually in effect, so check it before you judge a setting.
+
+### Presets
+
+A preset is a named setup to test one question. Every preset except `alpha-default` builds on `alpha-default` (`extends`) and changes only what its question needs, so it combines with `?v=` and `?set=`.
+
+| Preset | What it sets | Question it tests |
+| --- | --- | --- |
+| [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)) | The baseline everything else is compared with |
+| [`medium-run`](https://devlinjunker.github.io/train-robber/?preset=medium-run) | `countdown.scale` 4 (a 10-minute run on the mail train) and `loot.densityScale` 4 | Short run against medium run (the Phase 2 gate) |
+| [`no-time-aboard-heat`](https://devlinjunker.github.io/train-robber/?preset=no-time-aboard-heat) | `heat.sources.timeAboardPerSec` 0, so heat rises only from what you do | Should heat creep up just for being aboard? |
+| [`long-train`](https://devlinjunker.github.io/train-robber/?preset=long-train) | 6 mail cars, side doors on at most 2 of them (`maxSideDoorCars`), `loot.densityScale` 0.7. The countdown is unchanged: add `&set=countdown.scale=4` for a longer run | Does a longer train fill a longer run? |
+| [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
+| [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
+| [`doors-both-sides`](https://devlinjunker.github.io/train-robber/?preset=doors-both-sides) | Every mail car uses `mail-car-a`, which has side doors on both sides | Restricted doors against doors everywhere |
+| [`map-trains`](https://devlinjunker.github.io/train-robber/?preset=map-trains) | `trainMix: map`: only the trains the map lists (one mail train on `alpha-flats`, four on `big-country`) instead of the default mix with decoys | Are blank decoy trains interesting? |
+
+To add a preset, copy one in `packages/content/presets/`, give it a new `id`, keep `"extends": "alpha-default"`, and put the variant swaps under `variants` and any plain values under `values` (a partial `game.json` tree). It is then selectable as `?preset=<id>`, and `npm run check` validates it.
 
 ### Variant groups
+
+A variant group is a behaviour choice with named options. Numbers are not variants: change them with `?set=` or a preset's `values`.
 
 | Group | Options (default first) | What it changes |
 | --- | --- | --- |
 | `steering` | `heading`, `screen` | Heading-relative: A/D turn the horse. Screen-relative: the arrow keys set a direction on screen and the horse turns toward it. |
 | `throttleModel` | `coast`, `hold`, `cruise` | What releasing W does. Coast slows under drag, hold keeps your speed, and cruise makes W/S move a target speed the horse settles on. |
 | `boardingFailure` | `time-and-damage`, `time-only` | Whether a failed jump costs health as well as time. |
+| `collisionDamage` | `on`, `off` | Whether running into a train or a rock costs health (scrapes 1, crashes more with closing speed, train hits up to 45%), or only stops you. |
+| `trainSwitch` | `key`, `auto` | How to move your run to another train before boarding: Tab switches to the highlighted one (`key`), or riding closer to another train switches by itself (`auto`). The countdown keeps running either way. |
+| `lootCarry` | `limit-and-slowdown`, `unlimited` | Carry at most 10 weight and 20 items, walking slower from 6 weight, or carry anything with no slowdown. |
+| `trainMix` | `mixed`, `map`, `all-mail`, `mostly-blank` | Which trains run. `mixed`: three trains on the main loop, about half of them blank decoys with no loot (greyer cars). `map`: only the trains the map lists. `all-mail`: every train a mail train. `mostly-blank`: about three quarters decoys. |
+
+### Values worth trying with `set`
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `countdown.scale` | 1 | Multiplies every train's countdown (the mail train's is 150 s). 4 gives a 10-minute run. |
+| `loot.densityScale` | 1 | Multiplies how much small loot each train gets. |
+| `verbs.search.searchTimeSec` | 1.2 | Seconds of holding E to take an item that has no time of its own. Letters take 0.8 s and the mail sack and strongbox 2.2 s (`items.<id>.searchTimeSec`). |
+| `verbs.search.hiddenSearchTimeSec` | 1.8 | Seconds of holding E on a hidden stash to reveal what is in it. The item then lies there to be searched again at its own time. |
+| `verbs.search.timeScale` | 1 | Multiplies every search time, hidden stashes included. |
+| `verbs.search.hiddenLoot` | true | Whether hidden stashes get loot at all. |
+| `trains.mail-express.carCount` | 3 | Mail cars between the engine and the caboose. |
+| `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
+| `heat.sources.lootTaken` | 1 | Heat added per item taken. |
+| `heat.sources.timeAboardPerSec` | 0.33 | Heat added per second aboard. |
+| `commit.auto` | true | Start the run by riding within range; `false` needs E. |
+| `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
 
 ## Controls and the debug view
 
@@ -36,6 +87,12 @@ Join them with `&`, for example `?v=steering:heading&v=throttleModel:coast&seed=
 | E | Commit to the train in range, only when `commit.auto` is off. By default the run starts by itself as soon as you ride within range |
 | Space | Boarding jump: samples the meter on that tick |
 | W A S D, aboard | Walk inside the car, screen-relative (W+D walks toward the front); hold Shift to run |
+| E (hold), aboard | Search the nearest loot within reach. Keep holding for the item's search time; release or step away and the search starts over. A hidden stash (a darker box) takes 1.8 s and only reveals its item, which you then search again to take |
+| X, aboard | Drop the last item you picked up, on the floor where you stand, where it can be searched again |
+| I, then 1-9 | Open the inventory along the bottom; a number drops that item. I closes it |
+| Tab | Before boarding, move your run to the highlighted train (`trainSwitch: key`) |
+| H / Shift+H | Debug: add 10 heat / raise an alarm |
+| U | Mute or unmute |
 | Esc | Cancel the run: back to the spawn, mounted and stopped |
 | R | Quick retry: ends any run and puts you on the horse, stopped, 60 tiles behind the train on the side you were on |
 | Q / Z, `-` / `=`, mouse wheel | Zoom out / in while idle; from commit until the run ends the zoom is locked (1x in iso, 1.75x top-down; `?runZoom=1.4` overrides) |
@@ -84,7 +141,7 @@ All tuning lives in `packages/content`:
 
 - `base/game.json` holds the base value of every key. Keys carry their unit in the name (`Sec`, `PerSec`, `Tiles`, `Deg`). The resolve step turns these into per-tick values, so never write a tick count by hand.
 - `variants/*.json` each hold the few values one variant changes, as a `patch` over the base.
-- `presets/*.json` pick one variant per group. A preset always applies: without `?preset=` the game uses `alpha-default`.
+- `presets/*.json` pick one variant per group, and may build on another preset (`extends`) and set plain values (`values`). A preset always applies: without `?preset=` the game uses `alpha-default`. See [Presets](#presets).
 
 Keys that a variant group sets (`horse.steering`, `horse.throttleModel`) are decided by the chosen variant, never by `base/game.json`, because every variant in those groups patches the key. To change which steering or throttle model you get by default, edit the group's entry in `presets/alpha-default.json` (for example `"throttleModel": "coast"`). To change it for one session, use `?v=`.
 
