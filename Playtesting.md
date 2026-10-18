@@ -74,7 +74,11 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 | `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
 | `heat.sources.lootTaken` | 1 | Heat added per item taken. |
 | `heat.sources.timeAboardPerSec` | 0.33 | Heat added per second aboard. |
-| `commit.auto` | true | Start the run by riding within range; `false` needs E. |
+| `commit.timerSec` | 2 | Seconds you can stay within range of the same train before the run starts by itself (the prompt's bar fills). `null` = only E commits; `0` = commit the moment you're in range (the old auto-commit). |
+| `commit.closeRangeTiles` | 4 | Riding this close to the prompted train commits (or switches) at once. `null` = off. |
+| `commit.promptSwitch` | true | While approaching your train, riding within range of another free train that's closer than yours shows "Switch to this train?". Tab switches, and the switch timer and close range switch on their own. `false` = only Tab. |
+| `commit.switchTimerSec` | 3 | The switch prompt's timer, a little longer than committing. `null` = only Tab or the close range switch. |
+| `commit.cancelInPlace` | true | Esc while you're still on your horse ends the run where you are, not back at the spawn. The train you left won't commit again on its own until you ride out of range (E still works), and recommitting to it picks up where you left off: same clock, heat, health, jump count and meter. Aboard, Esc still sends you to the spawn. `false` = Esc always goes to the spawn. |
 | `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
 
 ## Controls and the debug view
@@ -84,16 +88,16 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 | W / S | Throttle up / down |
 | Arrow keys | Steer (screen-relative). In the isometric view one arrow is that direction on screen, and two arrows ride along the tile axis on that diagonal, the way the track and the cars run |
 | A / D | Steer (heading-relative) |
-| E | Commit to the train in range, only when `commit.auto` is off. By default the run starts by itself as soon as you ride within range |
+| E | Commit to the train the "Commit to this train?" prompt asks about (outlined pale blue) |
 | Space | Boarding jump: samples the meter on that tick |
 | W A S D, aboard | Walk inside the car, screen-relative (W+D walks toward the front); hold Shift to run |
 | E (hold), aboard | Search the nearest loot within reach. Keep holding for the item's search time; release or step away and the search starts over. A hidden stash (a darker box) takes 1.8 s and only reveals its item, which you then search again to take |
 | X, aboard | Drop the last item you picked up, on the floor where you stand, where it can be searched again |
 | I, then 1-9 | Open the inventory along the bottom; a number drops that item. I closes it |
-| Tab | Before boarding, move your run to the highlighted train (`trainSwitch: key`) |
+| Tab | Before boarding, move your run to the outlined train; also answers the "Switch to this train?" prompt |
 | H / Shift+H | Debug: add 10 heat / raise an alarm |
 | U | Mute or unmute |
-| Esc | Cancel the run: back to the spawn, mounted and stopped |
+| Esc | Cancel the run. On your horse you stay where you are (`commit.cancelInPlace`); aboard, back to the spawn, mounted and stopped |
 | R | Quick retry: ends any run and puts you on the horse, stopped, 60 tiles behind the train on the side you were on |
 | Q / Z, `-` / `=`, mouse wheel | Zoom out / in while idle; from commit until the run ends the zoom is locked (1x in iso, 1.75x top-down; `?runZoom=1.4` overrides) |
 | V | Switch between the isometric view and the top-down debug view |
@@ -105,7 +109,7 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 
 ### A run
 
-1. Ride within 12 tiles of the train (`commit.rangeTiles`, measured to the nearest car). The run starts by itself (`commit.auto`; with it off, press E) in `approach`, the train is yours, and health is full.
+1. Ride within 12 tiles of a train (`commit.rangeTiles`, measured to the nearest car). A flashing "Commit to this train?" banner appears and that train is outlined pale blue. Press E to commit, wait out the bar (`commit.timerSec`, 2 s), or ride within 4 tiles (`commit.closeRangeTiles`). Ride away before then to just look. Once committed the run is in `approach`, the train is yours, and health is full.
 2. Ride beside a door on either side. The **boarding** line comes from the sim's own rule: `ELIGIBLE` (in range and speed matched), `TOO FAST`, `TOO SLOW` or `TOO FAR`, the side you are on, the distance to the nearest door on that side, and your speed along the car minus the train's.
 3. In range, the meter above the horse sweeps back and forth: slowly with a white marker when your speed matches the train's, fast with an orange marker when it doesn't. Out of range it is dim and parked. The green band is perfect, the yellow band around it is good, the rest fails. The bands move to a new random place after every jump, never while you are lining up.
 4. Space jumps. Out of range it is refused (`TOO FAR`); at the wrong speed it is allowed, just on the faster meter. A **perfect** landing puts you in the car; a **good** one too, with a 1.5 s stumble at a third of walking speed; a **fail** throws you clear, stuns the horse for 1.5 s at half its speed (it ignores the reins), costs 15 health under `time-and-damage`, and the train pulls ahead. Seven failures from full health kill you: "YOU DIED", and you are back at the spawn.
@@ -167,7 +171,9 @@ The loop:
 | How much slow ground hurts | `horse.slowZoneSpeedScale` | 0.5 |
 | How close to a door counts | `boarding.rangeTiles` | 2 tiles |
 | How exactly you must match speed | `boarding.speedToleranceTilesPerSec` | 2 tiles/s |
-| How far a commit reaches | `commit.rangeTiles` | 12 tiles |
+| How far a commit reaches (the commit prompt shows inside this) | `commit.rangeTiles` | 12 tiles |
+| How long the commit / switch prompt bars take | `commit.timerSec`, `commit.switchTimerSec` | 2 s, 3 s |
+| How close commits or switches at once | `commit.closeRangeTiles` | 4 tiles |
 | How fast the meter sweeps when speed matched (one full back and forth) | `boarding.meter.matchedSweepPeriodSec` | 1.85 s |
 | How fast it sweeps in range at the wrong speed | `boarding.meter.sweepPeriodSec` | 1.3 s |
 | Perfect and good band widths | `boarding.meter.zoneWidths` | 3%, 15% |
