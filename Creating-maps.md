@@ -73,7 +73,22 @@ A map can hold several routes, each its own polyline with its own `route` id.
 
 By default the game starts one blank train on `main`. To choose the trains yourself, give track objects an int property `trains`: that many trains run on that route, spaced evenly round it. An optional string property `trainType` picks the train type from `base/game.json` (default `blank`). Once any route has `trains`, only the listed trains run, so give `main` a count too if it should have one.
 
-Trains never switch from one route to another; junctions are a separate design. Keep parallel tracks at least 16 tiles apart (centre to centre) so the cars and a rider between them fit.
+Keep parallel tracks at least 16 tiles apart (centre to centre) so the cars and a rider between them fit.
+
+## Junctions (track that loops share)
+
+Use this when two loops should share a stretch of track and trains should choose between them. Maps without it keep working unchanged. big-country is the example (open `packages/content/maps-src/big-country.tmj`).
+
+1. **Draw segments.** On the `track` layer, draw each stretch between two junctions as an open polyline and give it a string property `segment` (its id, e.g. `main-north`). Where segments should join, put their end points within half a tile of each other; snap to grid makes this easy. Each place where segment ends meet becomes a junction.
+2. **Line branches up.** Where a branch leaves or joins, put its second (or second-last) point roughly in line with the track it joins, within 25 degrees. The build makes the track pass through the junction smoothly.
+3. **List services.** Add an object layer named `services`. For each loop, add a point object (anywhere) with:
+   - `route` (string): the loop's id, e.g. `west`
+   - `path` (string): its segment ids in order, e.g. `main-north west-cut`; it must close back to the start
+   - `trains` (int, optional): how many trains start on it, spaced evenly
+   - `trainOffset` (float, optional): tiles from the start of the path for the first train, so trains on different loops don't start on top of each other
+4. **Save with `npm run maps:watch` running.** Errors name the segment or junction (a gap, a path that doesn't close, an unused segment, a branch too far off the junction's direction).
+
+In the game, a train picks a branch at random (from the seed) just before each split. It skips a branch that would bring it within 12 tiles of another train where that branch rejoins. Each segment two loops share must be longer than the longest train that runs on it plus a tile (a mail train is about 76 tiles). The map overlay (O, or the top-down view V) shows junction ids, their direction, and segment names. With `?trainNames=on`, the edge arrows also show which loop each train is on.
 
 ## The spawn
 
