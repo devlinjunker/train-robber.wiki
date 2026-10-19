@@ -12,7 +12,7 @@ How to play a build, switch between variants, change tuning values, and record w
 | --- | --- | --- |
 | `preset` | `?preset=long-train` | Picks a preset: one variant per group, plus any values it sets. Without it the game uses `alpha-default`. See [Presets](#presets). |
 | `v` | `?v=throttleModel:hold` | Swaps one group's variant. Repeat it for several groups. See [Variant groups](#variant-groups). |
-| `set` | `?set=countdown.scale=4` | Sets any number or switch in `game.json` by its path, on top of the preset. Repeat it for several values, for example `?set=loot.densityScale=2&set=verbs.search.timeScale=1.5`. |
+| `set` | `?set=countdown.scale=4` | Sets any number or switch in `game.json` by its path, on top of the preset. Repeat it for several values, for example `?set=loot.densityScale=2&set=verbs.search.timeScale=1.5`. See [Values you can change](#values-you-can-change). |
 | `seed` | `?seed=abc123` | Fixes the seed so a run can be repeated (the same seed and run number give the same cars and loot). Without one the page picks a random seed. |
 | `map` | `?map=big-country` | Picks a built map from `packages/content/base/maps` (see [Maps](#maps)). |
 | `view` | `?view=topdown` | Starts in the top-down debug view instead of the isometric one (V switches either way). |
@@ -60,26 +60,79 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 | `lootCarry` | `limit-and-slowdown`, `unlimited` | Carry at most 10 weight and 20 items, walking slower from 6 weight, or carry anything with no slowdown. |
 | `trainMix` | `mixed`, `map`, `all-mail`, `mostly-blank` | Which trains run. `mixed`: three trains on the main loop, about half of them blank decoys with no loot (greyer cars). `map`: only the trains the map lists. `all-mail`: every train a mail train. `mostly-blank`: about three quarters decoys. |
 
-### Values worth trying with `set`
+### Values you can change
+
+Every number and switch in `base/game.json` can be tried for one session with `?set=path=value`, on top of the preset, or changed for good in `base/game.json` (see [Changing a value](#changing-a-value)). These are the ones worth trying now. Repeat `set` for several, for example `?set=countdown.scale=2&set=heat.heatDrainFactor=0`.
+
+**Run, countdown and heat**
 
 | Path | Default | What it does |
 | --- | --- | --- |
 | `countdown.scale` | 1 | Multiplies every train's countdown (the mail train's is 150 s). 4 gives a 10-minute run. |
+| `countdown.startsAt` | `commit` | `boarding` holds the clock until you land aboard. |
+| `countdown.enabled` | true | `false` turns the countdown off, so runs never expire. |
+| `heat.heatDrainFactor` | 1 | How much heat speeds up the countdown: it drains at 1 + this × heat/100, so 1 means twice as fast at full heat. 0 turns the speed-up off. |
+| `heat.sources.timeAboardPerSec` | 0.33 | Heat added per second aboard (about +1 every 3 s). 0 turns it off, like the `no-time-aboard-heat` preset. |
+| `heat.sources.lootTaken` | 1 | Heat added per item taken. |
+| `commit.cancelInPlace` | true | Esc while you're still on your horse ends the run where you are, not back at the spawn. The train you left won't commit again on its own until you ride out of range (E still works), and recommitting to it picks up where you left off: same clock, heat, health, jump count and meter. Aboard, Esc still sends you to the spawn. `false` = Esc always goes to the spawn. |
+| `playtest.quickRetry`, `playtest.quickRetryGapTiles` | true, 60 | Quick retry on R, and how far behind the train it puts you. |
+| `playtest.debugHeatStep` | 10 | Heat the H key adds. 0 turns H and Shift+H off. |
+
+**Loot and searching**
+
+| Path | Default | What it does |
+| --- | --- | --- |
 | `loot.densityScale` | 1 | Multiplies how much small loot each train gets. |
 | `verbs.search.searchTimeSec` | 1.2 | Seconds of holding E to take an item that has no time of its own. Letters take 0.8 s and the mail sack and strongbox 2.2 s (`items.<id>.searchTimeSec`). |
 | `verbs.search.hiddenSearchTimeSec` | 1.8 | Seconds of holding E on a hidden stash to reveal what is in it. The item then lies there to be searched again at its own time. |
 | `verbs.search.timeScale` | 1 | Multiplies every search time, hidden stashes included. |
 | `verbs.search.hiddenLoot` | true | Whether hidden stashes get loot at all. |
+
+**Trains**
+
+| Path | Default | What it does |
+| --- | --- | --- |
 | `trains.mail-express.carCount` | 3 | Mail cars between the engine and the caboose. |
 | `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
-| `heat.sources.lootTaken` | 1 | Heat added per item taken. |
-| `heat.sources.timeAboardPerSec` | 0.33 | Heat added per second aboard. |
+| `trains.mail-express.speedTilesPerSec`, `trains.blank.speedTilesPerSec` | 9 | Train speed in tiles per second. |
+| `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
+
+**Committing**
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `commit.rangeTiles` | 12 | How far a commit reaches. The commit prompt shows inside this. |
 | `commit.timerSec` | 2 | Seconds you can stay within range of the same train before the run starts by itself (the prompt's bar fills). `null` = only E commits; `0` = commit the moment you're in range (the old auto-commit). |
 | `commit.closeRangeTiles` | 4 | Riding this close to the prompted train commits (or switches) at once. `null` = off. |
 | `commit.promptSwitch` | true | While approaching your train, riding within range of another free train that's closer than yours shows "Switch to this train?". Tab switches, and the switch timer and close range switch on their own. `false` = only Tab. |
 | `commit.switchTimerSec` | 3 | The switch prompt's timer, a little longer than committing. `null` = only Tab or the close range switch. |
-| `commit.cancelInPlace` | true | Esc while you're still on your horse ends the run where you are, not back at the spawn. The train you left won't commit again on its own until you ride out of range (E still works), and recommitting to it picks up where you left off: same clock, heat, health, jump count and meter. Aboard, Esc still sends you to the spawn. `false` = Esc always goes to the spawn. |
-| `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
+
+**Riding**
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `horse.accel` | 7 | How fast the horse gets going, in tiles/s². |
+| `horse.brake` | 12 | How hard S stops it, in tiles/s². |
+| `horse.maxSpeed` | 14 | Top speed in tiles/s, and so how fast you close on the train. |
+| `horse.dragTilesPerSec2` | 3 | How quickly coast bleeds speed. |
+| `horse.cruiseTargetRateTilesPerSec2` | 10 | How fast W/S move the cruise target. |
+| `horse.turnRateDegPerSec` | 120 | How sharp the horse turns. |
+| `horse.slowZoneSpeedScale` | 0.5 | Speed on slow ground. |
+
+**Boarding and aboard**
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `boarding.rangeTiles` | 2 | How close to a door counts. |
+| `boarding.speedToleranceTilesPerSec` | 2 | How exactly you must match the train's speed. |
+| `boarding.meter.matchedSweepPeriodSec` | 1.85 | Seconds for one full back and forth of the meter when speed matched. |
+| `boarding.meter.sweepPeriodSec` | 1.3 | The same in range at the wrong speed. |
+| `boarding.meter.zoneWidths` | [0.03, 0.15] | Perfect and good band widths (3% and 15%). |
+| `boarding.failure.stunSec` | 1.5 | How long a failed jump stuns the horse. |
+| `boarding.failure.horseSpeedScale` | 0.5 | Horse speed after a failed jump. |
+| `boarding.failure.damageFraction` | 0.15 | Health lost per failed jump, as a fraction of max. |
+| `boarding.landing.stumbleSec`, `boarding.landing.stumbleSpeedScale` | 1.5, 0.33 | Good-landing stumble. |
+| `player.speedTilesPerSec` | 8 | Running speed aboard. Walking is half (`WALK_AXIS` in `packages/client/src/input.ts`). |
 
 ## Controls and the debug view
 
@@ -158,32 +211,9 @@ The loop:
 
 `npm run check` also runs `tools validate`, which resolves every preset with every single-variant swap, so a typo in a key or a value out of range fails there with the file and path.
 
-### Values worth tuning now
+### Which values to tune
 
-| What it feels like | Key | Now |
-| --- | --- | --- |
-| How fast the horse gets going | `horse.accel` | 7 tiles/s² |
-| How hard S stops it | `horse.brake` | 12 tiles/s² |
-| Top speed (and how fast you close on the train) | `horse.maxSpeed` | 14 tiles/s |
-| How quickly coast bleeds speed | `horse.dragTilesPerSec2` | 3 tiles/s² |
-| How fast W/S move the cruise target | `horse.cruiseTargetRateTilesPerSec2` | 10 tiles/s² |
-| How sharp the horse turns | `horse.turnRateDegPerSec` | 120°/s |
-| How much slow ground hurts | `horse.slowZoneSpeedScale` | 0.5 |
-| How close to a door counts | `boarding.rangeTiles` | 2 tiles |
-| How exactly you must match speed | `boarding.speedToleranceTilesPerSec` | 2 tiles/s |
-| How far a commit reaches (the commit prompt shows inside this) | `commit.rangeTiles` | 12 tiles |
-| How long the commit / switch prompt bars take | `commit.timerSec`, `commit.switchTimerSec` | 2 s, 3 s |
-| How close commits or switches at once | `commit.closeRangeTiles` | 4 tiles |
-| How fast the meter sweeps when speed matched (one full back and forth) | `boarding.meter.matchedSweepPeriodSec` | 1.85 s |
-| How fast it sweeps in range at the wrong speed | `boarding.meter.sweepPeriodSec` | 1.3 s |
-| Perfect and good band widths | `boarding.meter.zoneWidths` | 3%, 15% |
-| How long a failed jump stuns the horse | `boarding.failure.stunSec` | 1.5 s |
-| Horse speed after a failed jump | `boarding.failure.horseSpeedScale` | 0.5 |
-| Health lost per failed jump | `boarding.failure.damageFraction` | 15% of max |
-| Good-landing stumble | `boarding.landing.stumbleSec`, `stumbleSpeedScale` | 1.5 s at 0.33 |
-| Running speed aboard (walking is half, in `packages/client/src/input.ts` as `WALK_AXIS`) | `player.speedTilesPerSec` | 8 tiles/s |
-| Quick retry on R, and its gap behind the train | `playtest.quickRetry`, `playtest.quickRetryGapTiles` | on, 60 tiles |
-| Train speed | `trains.blank.speedTilesPerSec` | 9 tiles/s |
+The values worth tuning now are listed under [Values you can change](#values-you-can-change). Try one with `?set=` first, then put it in `base/game.json` once you want to keep it.
 
 Map changes are covered under [Maps](#maps).
 
