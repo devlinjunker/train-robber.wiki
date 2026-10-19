@@ -26,6 +26,9 @@ How to play a build, switch between variants, change tuning values, and record w
 | `scenery` | `?scenery=off` | Draws the bare map without its scenery, to compare frame rates or see the zones underneath. Scenery never affects play. |
 | `groundCover` / `groundSeed` | `?groundCover=off`, `?groundSeed=42` | Grass and scrub land differently on every load: `groundSeed` repeats a layout, `groundCover=off` drops it. |
 | `mute` | `?mute=1` | Starts with sound muted (U toggles it). |
+| `cones` | `?cones=on` | Draws guard sight cones at full strength (the debug readout does the same). `off` hides them. By default they are drawn faintly. |
+| `noiseRing` | `?noiseRing=off` | Hides the footstep ring that shows how far guards can hear you. |
+| `boostDust` | `?boostDust=0.6` | Scales the boost dust's opacity: 1 is the default, higher is stronger, and 0 hides it. |
 
 Join them with `&`, for example `?preset=long-train&v=throttleModel:hold&seed=test1`. The debug readout's third line shows the preset and the variants that are actually in effect, so check it before you judge a setting.
 
@@ -43,6 +46,8 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
 | [`doors-both-sides`](https://devlinjunker.github.io/train-robber/?preset=doors-both-sides) | Every mail car uses `mail-car-a`, which has side doors on both sides | Restricted doors against doors everywhere |
 | [`map-trains`](https://devlinjunker.github.io/train-robber/?preset=map-trains) | `trainMix: map`: only the trains the map lists (one mail train on `alpha-flats`, four on `big-country`) instead of the default mix with decoys | Are blank decoy trains interesting? |
+| [`heat-only`](https://devlinjunker.github.io/train-robber/?preset=heat-only) | `guardCatch: heat-only`: guards only raise heat, never chase or throw you off | What should an alert guard do before there is combat? |
+| [`no-boost`](https://devlinjunker.github.io/train-robber/?preset=no-boost) | `handlingModel: arcade`: no horse boost, and its meter is hidden | Is the horse boost worth having? |
 
 To add a preset, copy one in `packages/content/presets/`, give it a new `id`, keep `"extends": "alpha-default"`, and put the variant swaps under `variants` and any plain values under `values` (a partial `game.json` tree). It is then selectable as `?preset=<id>`, and `npm run check` validates it.
 
@@ -59,6 +64,8 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 | `trainSwitch` | `key`, `auto` | How to move your run to another train before boarding: Tab switches to the highlighted one (`key`), or riding closer to another train switches by itself (`auto`). The countdown keeps running either way. |
 | `lootCarry` | `limit-and-slowdown`, `unlimited` | Carry at most 10 weight and 20 items, walking slower from 6 weight, or carry anything with no slowdown. |
 | `trainMix` | `mixed`, `map`, `all-mail`, `mostly-blank` | Which trains run. `mixed`: three trains on the main loop, about half of them blank decoys with no loot (greyer cars). `map`: only the trains the map lists. `all-mail`: every train a mail train. `mostly-blank`: about three quarters decoys. |
+| `guardCatch` | `thrown-off`, `heat-only` | What an alert guard does: chases you and throws you off (losing some loot, `ai.thrownOffLootShare`), or only raises heat. |
+| `handlingModel` | `arcade-boost`, `arcade` | Whether C boosts the horse. |
 
 ### Values you can change
 
@@ -134,6 +141,25 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `boarding.landing.stumbleSec`, `boarding.landing.stumbleSpeedScale` | 1.5, 0.33 | Good-landing stumble. |
 | `player.speedTilesPerSec` | 8 | Running speed aboard. Walking is half (`WALK_AXIS` in `packages/client/src/input.ts`). |
 
+**Guards and boost**
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `trains.mail-express.guards.perCar` | 0.67 | Guards per car that has guard spawns (about 2 per 3 cars). |
+| `trains.mail-express.guards.base` | 0 | Guards added on top of `perCar`. |
+| `ai.sight.rangeTiles` | 7 | How far guards see. |
+| `ai.sight.coneHalfAngleDeg` | 40 | Half the width of the sight cone. |
+| `ai.noise.walkRadiusTiles`, `ai.noise.runRadiusTiles` | 1.5, 5 | How far your footsteps carry when walking or running. |
+| `ai.alertAfterSec` | 1 | Seconds in view before a guard raises the alarm. |
+| `ai.calmSec`, `ai.alertCalmSec` | 4, 6 | Seconds before a guard calms down. |
+| `ai.chaseSpeedTilesPerSec` | 4 | How fast an alert guard chases you. |
+| `ai.catchRangeTiles` | 0.8 | How close a guard gets to throw you off. |
+| `ai.thrownOffLootShare` | 0.5 | Share of carried items lost when thrown off, picked at random. 0 keeps everything. |
+| `horse.boost.durationSec` | 1.5 | How long a boost lasts. |
+| `horse.boost.topSpeedScale` | 1.4 | Top speed during a boost (1.4 is +40%). |
+| `horse.boost.cooldownSec` | 6 | Wait before the next boost. |
+| `horse.boost.accelTilesPerSec2` | 20 | How hard the boost pushes the horse up to speed. |
+
 ## Controls and the debug view
 
 | Key | Action |
@@ -143,6 +169,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | A / D | Steer (heading-relative) |
 | E | Commit to the train the "Commit to this train?" prompt asks about (outlined pale blue) |
 | Space | Boarding jump: samples the meter on that tick |
+| C | Boost the horse: 1.5 s at +40% top speed, then a 6 s cooldown (off with `no-boost`) |
 | W A S D, aboard | Walk inside the car, screen-relative (W+D walks toward the front); hold Shift to run |
 | E (hold), aboard | Search the nearest loot within reach. Keep holding for the item's search time; release or step away and the search starts over. A hidden stash (a darker box) takes 1.8 s and only reveals its item, which you then search again to take |
 | X, aboard | Drop the last item you picked up, on the floor where you stand, where it can be searched again |
