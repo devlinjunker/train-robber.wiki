@@ -143,7 +143,7 @@ How it looks:
 - **Hills** are shaded by which way they slope, and keep their spots, mud puddles and water. The horse, its shadow and the meter above it rise and fall with the ground.
 - **Mesas:** raised ground with a cliff all the way round draws as a mesa. Its outline is rounded and roughened, so paint it as a blob, not a perfect rectangle. Its cliffs show sandstone layers with a pale lip, and a round hole opens through it when it hides the horse. Ground rising one level per tile toward the cliff foot draws as scree.
 - **Rock** (`blocked`) tiles on a mesa get only a few boulders, so the mesa top and its cliff stay visible.
-- **Forests** look best on flat ground: let hills slope down to them.
+- **Forests** can sit on hills: trees, bushes and flowers stand on the slope, and forest tiles keep the forest floor colour.
 
 In the top-down debug view (V), higher ground is drawn lighter and cliffs have a dark outline.
 
@@ -169,6 +169,10 @@ In the game, the top-down view (V) with the overlay (O) shows the zones, the con
 - Add the map to the table in the Maps section of [playtesting.md](Playtesting), with its `?map=` link.
 - Add a layout image to `docs/maps/` if it helps, and link it there too.
 - Commit the `.tmj`, the built map `.json` and, if it has scenery, its `base/scenery` file together. `npm run check` should pass.
+
+## Generated maps
+
+You don't have to draw every map: `?map=gen&seed=<anything>` builds one from a seed, with the same zones, elevation, scenery and checks as a Tiled map (see [Generated maps](Playtesting#generated-maps)). The generator lives in `packages/mapgen` and its settings in `packages/content/base/map-gen.json`. `?map=line&seed=<anything>` builds an open railway from a seed instead, with towns along it (see [Open line](Playtesting#open-line)). Hand-made maps are still the place for a set piece you want exactly as drawn.
 
 ## Known limits
 

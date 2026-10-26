@@ -11,7 +11,7 @@ A car layout is one Tiled file, `packages/content/cars-src/<id>.tmj`. `npm run c
 
 ## How cars fit into a train
 
-- Each layout has a **car type** (for example `mail-car`). A train's config asks for an engine, a number of cars of one type and an optional caboose, for example 3 mail cars (`trains.mail-express.carCount`). Each car gets one layout of that type, picked by seed. So adding a `mail-car-d` layout makes runs vary without touching the train config.
+- Each layout has a **car type** (for example `mail-car`). A train's config asks for an engine, a number of cars of one type and an optional caboose, for example 3 mail cars (`trains.mail-express.carCount`). Each car gets one layout of that type, picked by seed. So adding a `mail-car-f` layout makes runs vary without touching the train config.
 - The pick depends only on the seed and the run number. A train shows the layouts of the run you would commit it in, so the doors you see from the horse are the doors you get. The same seed and run number always give the same cars and loot.
 - A train config can list exactly which layouts it may pick (`layouts`). The doors-both-sides playtest preset uses this to allow only `mail-car-a`.
 - `requireSideDoors` (`both` for the mail train) swaps picks until the train has at least one side door on each side, so a train can always be boarded from either side. Use `one` to need just one side, or `off`.
@@ -21,32 +21,38 @@ A car layout is one Tiled file, `packages/content/cars-src/<id>.tmj`. `npm run c
 
 ## Quick start: copy a layout
 
-1. Copy a starter, for example `cp packages/content/cars-src/mail-car-a.tmj packages/content/cars-src/mail-car-d.tmj`.
+1. Copy a starter, for example `cp packages/content/cars-src/mail-car-a.tmj packages/content/cars-src/mail-car-f.tmj`.
 2. Run `npm run cars:watch` in one terminal and `npm run dev` in another.
 3. Open the copy in Tiled. Every save rebuilds the cars, and the browser reloads.
-4. Open `http://localhost:5173/?car=mail-car-d`. It shows that car alone so you can walk it with WASD or the arrows. Keys 1 to 5 switch the overlay: 1 cell types, 2 cover, 3 noise, 4 the area reachable from the doors (press 4 again to step through one door at a time), 5 loot slots, guard spawns and patrols. 0 hides it. `?car=` with an unknown id lists every car.
+4. Open `http://localhost:5173/?car=mail-car-f`. It shows that car alone so you can walk it with WASD or the arrows. Keys 1 to 5 switch the overlay: 1 cell types, 2 cover, 3 noise, 4 the area reachable from the doors (press 4 again to step through one door at a time), 5 loot slots, guard spawns and patrols. 0 hides it. `?car=` with an unknown id lists every car.
 
 ### Starter layouts
 
-The starter layouts were generated once as a starting point. Edit them by hand in Tiled. Mail cars are 16 × 6, with end doors on rows 2 and 3 at both ends:
+The starter layouts were generated once as a starting point. Edit them by hand in Tiled. Since sneaking PR 1 ([PR #33](https://github.com/devlinjunker/train-robber/pull/33)) mail cars are 28 × 7, with end doors on rows 2 to 4 at both ends. The bigger cars give room to sneak past guards, with crates, barrels and benches to crouch behind:
 
-| Layout | Side doors | Loot slots | Guard |
+| Layout | Side doors | Loot slots | Guards |
 | --- | --- | --- | --- |
-| `mail-car-a` | Both sides (columns 7-8) | 8: two hidden, one large | One, patrolling the aisle |
-| `mail-car-b` | Left side only (columns 5-6) | 8: two hidden, one large | One, standing watch |
-| `mail-car-c` | None (end doors only) | 7: two hidden, one large | One, patrolling the aisle |
+| `mail-car-a` | Both sides (around column 13) | 7: one hidden, one large | Two spawns, patrols `top` and `bottom` |
+| `mail-car-b` | Left side only (around column 9) | 7: two hidden, one large | One spawn, patrolling the `aisle` |
+| `mail-car-c` | None (end doors only) | 7: two hidden, one large | Two spawns on a `loop` patrol |
+| `mail-car-d` | Both sides | 7: one hidden, one large | Two spawns on `top` and `bottom` patrols; six-wide picture windows at each end of both long walls (`big-windows` preset) |
+| `mail-car-e` | Right only | 7: one hidden, one large | One spawn on an `aisle` patrol, one standing; windows along almost the whole of both long walls (`big-windows` preset) |
 
-There are also three non-mail layouts:
+There are also three non-mail layouts, all 7 rows wide:
 
-- `engine`: 16 × 6 with no side doors. The front is solid wall (the boiler); behind it is a cab you can walk into through a rear end door.
-- `caboose`: 12 × 6 with a front end door only, and four loot slots (one hidden).
-- `blank-car`: side doors mid-car on both sides, end doors, and no loot. Decoy trains use it.
+- `engine`: 16 × 7 with no side doors. The front is solid wall (the boiler); behind it is a cab you can walk into through a rear end door.
+- `caboose`: 12 × 7 with a front end door only, and four loot slots (one hidden).
+- `blank-car`: 28 × 7, side doors mid-car on both sides, end doors, and no loot. Decoy trains use it.
+
+The old 16 × 6 set is kept as `small-mail-car-a`, `-b`, `-c`, `small-blank-car`, `small-engine` and `small-caboose` (car types `small-mail-car` and `small-blank-car`). The [`small-cars`](https://devlinjunker.github.io/train-robber/?preset=small-cars) preset plays with them, to compare.
+
+**Cover** decides what hides a crouched player: a cell whose `cover` is at least `ai.sight.crouchCoverMin` (0.25) blocks a guard's sight of you while you crouch. Crates are 0.5, barrels 0.4 and benches 0.25, so all three hide you; walls always block sight. Overlay 2 in `?car=` shows cover.
 
 The mail train is engine, 3 mail cars, caboose.
 
 ## Starting from an empty file
 
-1. In Tiled, choose File, New, New Map. Set orientation **Orthogonal**, tile size **32 × 32** px, map size **fixed**. Width is the car's length in cells and height its width across, for example 16 × 6.
+1. In Tiled, choose File, New, New Map. Set orientation **Orthogonal**, tile size **32 × 32** px, map size **fixed**. Width is the car's length in cells and height its width across, for example 28 × 7.
 2. Save it in `packages/content/cars-src/` as `<id>.tmj`.
 3. Add a map property `carType` (string), for example `mail-car`.
 4. Add the tileset: Map, Add External Tileset, and pick `packages/content/cars-src/cars.tsj`. It has one coloured tile per cell type and is generated from the cell catalog by `npm run tools -- sync-car-tileset`, so never edit it by hand. Tile ids stay the same when cell types are added, so existing layouts keep working.
@@ -92,7 +98,7 @@ Doors are the most important part of a layout, because they decide where you can
 - Give it a string property `side`: `left`, `right`, `front` or `rear`.
 - It must sit on a `floor` or `door` cell on that edge of the car (`left` on row 0, `right` on the last row, `front` on column 0, `rear` on the last column).
 - **Side doors** (`left`, `right`) are where you board from the horse. The game draws them on the outside of the car in the world view, so what you place here is exactly what a rider sees. A layout with no side door on a side cannot be boarded from that side.
-- **End doors** (`front`, `rear`) join cars, so you can walk the whole train as one interior. Keep them on rows 2 and 3 like the starters, so every pair of layouts lines up. The engine has no front door and the caboose has no rear door, so the train's two ends are closed.
+- **End doors** (`front`, `rear`) join cars, so you can walk the whole train as one interior. Keep them on rows 2 to 4 like the starters, so every pair of layouts lines up. The engine has no front door and the caboose has no rear door, so the train's two ends are closed.
 - At extraction the horse comes up on the side you are nearest when you whistle, so you may need to walk to a car with a door on that side.
 - Not every layout needs side doors. Restricted doors are the default design (decided 2026-10-11), so mix layouts with doors on one side, both sides and none. Keep at least one layout with doors on both sides for the doors-both-sides preset.
 
@@ -137,3 +143,4 @@ It warns about a loot tag no loot table uses, and a loot-holding car type (one a
 - 2026-10-11: page created from the Phase 2 plan review (Tiled pipeline, 3 starter layouts, restricted side doors, no all-doors switch, roof and ladders deferred to Phase 3).
 - 2026-10-11: updated for Phase 2 M2 as built (PR #17). Planned markers removed; properties are strings; end doors on rows 2-3; engine, caboose and blank car layouts; layouts picked per run with `requireSideDoors`; `small`, `large` and `hidden` tags; the `corridor` property; cell colours; `?car=` overlay keys.
 - 2026-10-14: after the M2 playtest: engine cab with a rear door behind a solid boiler, caboose loot slots, `maxSideDoorCars`, hidden stashes that reveal their item.
+- 2026-10-20: sneaking PR 1 (PR #33): starters are 28 × 7 (engine 16 × 7, caboose 12 × 7) with end doors on rows 2 to 4; the 16 × 6 set kept as `small-*` with the `small-cars` preset; cover for crouching.
