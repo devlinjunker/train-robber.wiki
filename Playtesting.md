@@ -390,8 +390,6 @@ Generated maps keep the same rules as the hand-made ones (an open lane on one si
 
 ### Open line
 
-> In [PR #34](https://github.com/devlinjunker/train-robber/pull/34) until it merges: try it on the [PR preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-34/?map=line&seed=dusty-gulch).
-
 `?map=line&seed=<anything>` builds an open railway instead of a loop: about 4,000 × 800 tiles, with the track running from off one edge of the map to off the other and the same terrain, themes, rivers and mesas as a generated map. Trains come in at the start of the line, about every 600 tiles (± 200), and leave past the end. The line turns up to 100° from its direction, so it runs north or south for a while, but never crosses itself. Each line has one or two towns: a flat clearing beside the track with a ring and a signboard (placeholders until towns are built).
 
 What's different from a loop:
