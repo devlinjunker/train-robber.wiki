@@ -6,6 +6,18 @@ Working review, 2026-10-28. This page puts the ideas from [Progression and repla
 
 The recurring question is: **after a robbery, does the player have a story to share, want to do it again, or have a specific idea for next time?** Objectives and achievements can encourage experimentation, but are not the primary reason to play. A fun in-game next day, a voluntary return on another real-world day, and excitement about starting a new outlaw are distinct things to observe.
 
+## Priority review points
+
+Devlin picked these three as the most important progression checks (2026-10-28). The rest of this page stays useful, but these come first.
+
+| Step | What to check | Why it matters |
+| --- | --- | --- |
+| [9. Robbery gate](#9-phase-2-m6-and-the-robbery-gate) | After each robbery, ask "what would you try next time?" and note any prize or route left behind | An idea for a new plan is the main reason to return; if the robbery doesn't produce one, progression can't fix it |
+| [18. Two-player network test](#18-two-player-network-test) | Watch what players do when one is in trouble and the other could leave | Friends add the most interesting dynamics; this is the first chance to see them |
+| [23. Career gate](#23-career-gate) | Compare careers with and without a few build choices (a tool, a camp choice, a rumour) on the same seed | Shows whether careers diverge enough to make another one appealing |
+
+One mechanic is also proposed for an earlier review: a loot bag that can be dropped or thrown off the train and recovered by a rider, raised at [step 12](#12-phase-3-plan-and-review).
+
 ## Completed or already underway: steps 1-8
 
 These are context and review hooks, not requests to reopen completed work. See the roadmap for live status.
@@ -96,6 +108,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 ## 12. Phase 3 plan and review
 
 **Review:** Design combat and guard behavior with both stealth and loud approaches in mind. Consider readable guard reactions, non-lethal versus lethal escalation, alert propagation, cover, distraction and fallback plans. A quiet attempt that goes wrong should leave decisions where possible.
+
+**Proposal (Devlin, 2026-10-28):** consider a loot bag that can be dropped or thrown off the train and recovered by a rider, so the payroll train can test it. It sits behind several scenarios in [Progression and replayability](Progression-and-replayability#mechanics-behind-the-most-scenarios): a bag dropped when a player is knocked off, loot stranded on the wrong side of the train, more gold than the crew can carry, and a Rider build. Questions: where does a thrown bag land, how long does it stay, can guards or Pinkertons reach it, and does going back for it feel like a good risk?
 
 **Questions:**
 

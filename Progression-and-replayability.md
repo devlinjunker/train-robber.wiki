@@ -6,6 +6,17 @@ The earlier [progression and reasons to keep playing proposal](https://claude.ai
 
 For when to revisit each idea, its dependencies and the questions to ask, see [Progression and replayability: roadmap review](Progression-review-by-roadmap). That review does not change the roadmap or schedule the proposals.
 
+## Current leanings
+
+Devlin's working leanings as of 2026-10-28. They guide what to try first; they are not decisions, and playtests can overturn any of them.
+
+- **Structure: open, leaning roguelite.** A career is a run of days on the line, with permadeath and a standard setback both kept as variants. A player could also choose a permadeath career when starting one, like Minecraft's hardcore mode, rather than permadeath being the only rule.
+- **Why people return, in order:** first, an idea for a new plan ("next time let's take the vault without firing a shot"); second, friends, who add more interesting dynamics but are not enough on their own to bring people back; third, a different outlaw to try.
+- **Options before numbers.** Progression should open new plans (tools, information, routes) before it adds stats.
+- **Variety comes from situations and verbs, not random rolls.** A prize left behind, a train slowing at a bend or a locked car does more for replay than a random boon.
+- **The world reacts.** Wanted, guard escalation and pursuits such as the Pinkertons should be readable and escapable, and both quiet and loud play need a way forward.
+- **Goals invite rather than dictate.** Objectives and achievements encourage trying stealth, shooting, blasting or unlocking, but are not the main reason to play.
+
 ## The question
 
 A successful train robbery should feel complete, but it should also leave the player with something they are excited to try:
@@ -194,6 +205,15 @@ These are scenario ideas, not promises that the necessary mechanics exist. The c
 
 Players should sometimes leave something behind without feeling that the game cheated them. The situation must also allow the plan they imagine to work when its conditions are met.
 
+### Mechanics behind the most scenarios
+
+Two mechanics, neither on the [Roadmap](Roadmap) yet, sit behind several of the scenarios above. That makes them the best candidates to propose first.
+
+| Mechanic | Scenarios it enables | Where to propose it |
+| --- | --- | --- |
+| A loot bag that can be dropped or thrown off the train and picked up by a rider | A heavy bag dropped after a player is knocked off; loot stranded on the wrong side of a guarded train; more vault gold than the crew can carry; a Rider who specializes in recovery | Phase 3 plan review ([roadmap step 12](Progression-review-by-roadmap#12-phase-3-plan-and-review)), so the payroll train can test it (Devlin, 2026-10-28) |
+| A locked car opened by a key held elsewhere, or by another tool | A valuable car locked with the conductor's key elsewhere; different tools opening the same secured car; Ghost and Demolitionist identities | No step yet; the bank train (step 25) is the natural review point |
+
 ## Gang play
 
 The goal is more than adding more guns to the same train. A gang can create stories by splitting tasks: scout, board, distract, loot, ride alongside, recover a bag or rescue a friend. Roles should be useful without being mandatory; everyone should have something engaging to do.
@@ -260,6 +280,8 @@ Playtest objectives against the same robbery without them: do players voluntaril
 ## How to test the ideas
 
 The current roadmap has robbery, day and career playtest gates. Build on those rather than assuming a progression layer can repair a repetitive core loop.
+
+**Start with three of these (Devlin, 2026-10-28):** test 1 at the robbery gate (step 9), asking "what would you try next time?"; test 6 at the two-player network test (step 18), watching what players do when a friend is in trouble; and test 3 at the career gate (step 23). The [roadmap review](Progression-review-by-roadmap#priority-review-points) lists what to ask at each.
 
 1. **Robbery and day:** Does finding, boarding, looting and escaping remain fun over repeated trains and days?
 2. **Different characters:** Try two characters such as Ghost and Gunslinger on the same train and seed. Did they lead to different decisions? Which would the player choose next?
