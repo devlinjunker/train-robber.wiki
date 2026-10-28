@@ -15,7 +15,7 @@ One line per step, in the order they're planned. Steps marked "alongside" can ru
 | 5 | G4 chunks, G5 streaming, open line performance | Done ([#38](https://github.com/devlinjunker/train-robber/pull/38), [#40](https://github.com/devlinjunker/train-robber/pull/40), [#42](https://github.com/devlinjunker/train-robber/pull/42)) | |
 | 6 | Phase 2 M5: wanted level, saving and score | In review ([#46](https://github.com/devlinjunker/train-robber/pull/46), v0.2.5) | |
 | 7 | G6: towns and timetables | In review ([#47](https://github.com/devlinjunker/train-robber/pull/47)); final town spacing waits on step 9 | G4 |
-| 8 | One health bar per day | In review ([#45](https://github.com/devlinjunker/train-robber/pull/45)) | |
+| 8 | One health bar per day | Done ([#45](https://github.com/devlinjunker/train-robber/pull/45)) | |
 | 9 | Phase 2 M6: tests, tuning and **the Phase 2 gate** (pick a target robbery time) | Next | M5 |
 | 10 | G7: replays and logs for long runs | | G6 |
 | 11 | G8: the day clock | | G6, step 9 |
@@ -72,7 +72,7 @@ Phase 2 is the first full run on the mail train.
 - A local leaderboard: score, seed, settings and date. `?wanted=` plays any wanted level for practice, and those runs save nothing.
 - An end-of-run summary screen: outcome, loot banked, time, heat, the change in wanted level, and quick retry.
 
-**One health bar per day** ([#45](https://github.com/devlinjunker/train-robber/pull/45), in review): health lasts the whole day instead of resetting each robbery, death ends the day, and hard crashes hurt even when you're not robbing.
+**One health bar per day** ([#45](https://github.com/devlinjunker/train-robber/pull/45), merged 2026-10-28): health lasts the whole day instead of resetting each robbery, death ends the day, and hard crashes hurt even when you're not robbing.
 
 **M6: tests, tuning and the playtest**
 - A recorded golden run on the mail train, and a test that saves and restores a run in the middle of an extraction.
