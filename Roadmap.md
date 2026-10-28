@@ -16,7 +16,7 @@ One line per step, in the order they're planned. Steps marked "alongside" can ru
 | 6 | Phase 2 M5: wanted level, saving and score | In review ([#46](https://github.com/devlinjunker/train-robber/pull/46), v0.2.5) | |
 | 7 | G6: towns and timetables | In review ([#47](https://github.com/devlinjunker/train-robber/pull/47)); final town spacing waits on step 9 | G4 |
 | 8 | One health bar per day | Done ([#45](https://github.com/devlinjunker/train-robber/pull/45)) | |
-| 9 | Phase 2 M6: tests, tuning and **the Phase 2 gate** (pick a target robbery time) | Next | M5 |
+| 9 | Phase 2 M6, as three PRs: M6a Playtests page experiments, M6b heat drives guards and wanted, M6c tests and **the Phase 2 gate** on the open line | Planned ([#52](https://github.com/devlinjunker/train-robber/pull/52)); M6a can start now | M5 (M6b), G6 (M6c) |
 | 10 | G7: replays and logs for long runs | | G6 |
 | 11 | G8: the day clock | | G6, step 9 |
 | 12 | Phase 3 plan and its review (alongside steps 10–15) | No plan yet | Step 9 |
@@ -47,7 +47,7 @@ Versions follow `0.<phase>.<milestone>`: Phase 2 M5 is 0.2.5, and Phase 3 starts
 
 Three gates ask about time at three scales. **Phase 2 M6 (step 9):** how long should one robbery be, and how much train fits in it? **G6 (step 7):** do town spacing and timetables set a good rhythm on the line? **G8 and the day gate (steps 11 and 15):** do the day's robberies fit in about 12 minutes?
 
-M6's answer feeds G6, which feeds G8. The robbery time sets town spacing. Town spacing and the day clock set how many trains fit in a day. Train length (cars and loot) has to match that time. The heat-driven countdown is Phase 2 only: on the open line the train clock replaces it, and heat will change guard behaviour instead (Phase 3).
+M6's answer feeds G6, which feeds G8. The robbery time sets town spacing. Town spacing and the day clock set how many trains fit in a day. Train length (cars and loot) has to match that time. Heat no longer shortens any clock: from M6 it changes guard behaviour and the chance of a wanted level, and Phase 3 adds shooting.
 
 ### Why this order
 
@@ -74,12 +74,11 @@ Phase 2 is the first full run on the mail train.
 
 **One health bar per day** ([#45](https://github.com/devlinjunker/train-robber/pull/45), merged 2026-10-28): health lasts the whole day instead of resetting each robbery, death ends the day, and hard crashes hurt even when you're not robbing.
 
-**M6: tests, tuning and the playtest**
-- A recorded golden run on the mail train, and a test that saves and restores a run in the middle of an extraction.
-- Bots over 1,000 seeds: an idle bot that must run out of time, and a looter that must sometimes get away.
-- Run reports: run length, how often runs finish, time to first loot and heat at the end, plus robbery time, loot value per minute and cars per train.
-- Ready-made presets for the main questions, linked from [Playtesting](Playtesting).
-- **The Phase 2 gate:** compare short and medium runs and pick a target robbery time. This is provisional: on the open line the robbery length comes from town spacing and train speed (G6), so M6 also records loot per minute and the cars per train that fit, for G6 and G8 to re-test.
+**M6: tests, tuning and the line gate** (planned 2026-10-28, [#52](https://github.com/devlinjunker/train-robber/pull/52))
+- **M6a, the Playtests page:** experiments (a question plus 2-4 setups, each shown as its difference from default, with a Play button and an answer box), built on the page or shipped in the repo. The run list splits into Robbery, Boarding and All views, and you click a run for the rest.
+- **M6b, heat and wanted:** heat no longer touches the clock. It makes guards sharper (longer alert, more sight and hearing, faster chase, more patrols), and heat at the end of a robbery is the percent chance of +1 wanted level, even after a clean getaway. Wanted drops by one each day. Time-aboard heat goes.
+- **M6c, tests and the gate:** golden runs on a loop map and on the line, a looter bot over 1,000 loop and 25 line seeds, `tools report --line`, and the gate as six experiments on the line, played in order: town spacing, train length, the bag, reading the clock, heat and guards, the wanted roll. Version 0.2.6.
+- **The Phase 2 gate passes** when a full robbery on the line (find, board, loot, get off before the town) is fun enough to play three times in a row. It sets town spacing for G6, cars per train and baseline carry, and measures how many robberies fit in a day for G8.
 
 ### Generated maps: the G series
 
