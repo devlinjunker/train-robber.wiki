@@ -135,6 +135,6 @@ The [art plan](https://claude.ai/code/artifact/eeb02aaf-38e7-4bab-ab38-40892d4ba
 ### Proposals not yet scheduled
 
 These are written up, but their questions are still open:
-- [Progression and reasons to play](https://claude.ai/code/artifact/3f07eb5c-ed70-4843-aff0-b629edc4f361)
+- [Progression and replayability](Progression-and-replayability), including the earlier [progression and reasons to play proposal](https://claude.ai/code/artifact/3f07eb5c-ed70-4843-aff0-b629edc4f361)
 - More loot and rare finds (tools, consumables and gear), tracked under "Loot and items" on [Ideas](Ideas)
 - Pinkertons, who need guards that ride and fight, so they come with or after Phase 3 combat (see [Map edges](Map-edges))

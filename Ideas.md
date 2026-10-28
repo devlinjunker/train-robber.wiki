@@ -20,7 +20,7 @@ Each idea also has a status:
 
 Ideas we said no to that never had a row are under [Declined](#declined).
 
-Some ideas have their own page: [Map edges](Map-edges) (what stops you riding off the side of the line).
+Some ideas have their own page: [Map edges](Map-edges) (what stops you riding off the side of the line) and [Progression and replayability](Progression-and-replayability) (careers, memorable robberies and reasons to return).
 
 ## From playtests
 
