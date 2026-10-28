@@ -34,9 +34,15 @@ Phase 2 is the first full run on the mail train. Its gate is to compare short an
 **M6: tests, tuning and the playtest**
 - A recorded golden run on the mail train, and a test that saves and restores a run in the middle of an extraction.
 - Bots over 1,000 seeds: an idle bot that must run out of time, and a looter that must sometimes get away.
-- Run reports: run length, how often runs finish, time to first loot and heat at the end.
+- Run reports: run length, how often runs finish, time to first loot and heat at the end, plus robbery time, loot value per minute and cars per train.
 - Ready-made presets for the main questions, linked from [Playtesting](Playtesting).
-- **The Phase 2 gate:** compare short and medium runs and pick a target run length.
+- **The Phase 2 gate:** compare short and medium runs and pick a target robbery time. This is provisional: on the open line the robbery length comes from town spacing and train speed (G6), so M6 also records loot per minute and the cars per train that fit, for G6 and G8 to re-test.
+
+### How the time questions connect
+
+Three gates ask about time at three scales. **Phase 2 M6:** how long should one robbery be, and how much train fits in it? **G6:** do town spacing and timetables set a good rhythm on the line? **G8:** do the day's robberies fit in about 12 minutes?
+
+M6's answer feeds G6, which feeds G8. The robbery time sets town spacing. Town spacing and the day clock set how many trains fit in a day. Train length (cars and loot) has to match that time. The heat-driven countdown is Phase 2 only: on the open line the train clock replaces it, and heat will change guard behaviour instead (Phase 3).
 
 ## Phase 3: the military payroll train and combat
 
@@ -76,10 +82,10 @@ The plan has five stages, and each one ends with a playtest gate:
 | G3 | The open line (`?map=line`): a track that can grow forever, open routes, town spots, the town clock | G1 | Done (#34) |
 | G4 | Terrain built in chunks looked up by position; the map's id comes from the seed, generator version and settings | G3 | In review ([#38](https://github.com/devlinjunker/train-robber/pull/38)) |
 | G5 | The game builds chunks as you ride instead of all at load: faster loading and much longer lines | G4 | In progress (after G4) |
-| G6 | Towns and timetables: trains run to a seeded timetable, and towns replace the end of the line | G4 | |
+| G6 | Towns and timetables: trains run to a seeded timetable, and towns replace the end of the line. Town spacing comes from the Phase 2 target robbery time, and the cars per train are re-tested against it | G4, Phase 2 M6 | |
 | G7 | Replays and logs that handle 15-minute runs over thousands of tiles | G6 | |
 | **Stage 3: the day** | **Gate: is choosing a train fun, and is the day the right length?** | | |
-| G8 | Day clock: dawn to dusk, several trains a day, being thrown off ends that train only, a day summary | G6 | |
+| G8 | Day clock: dawn to dusk, several trains a day, being thrown off ends that train only, a day summary. Checks that the robbery time fits several trains into the day | G6 | |
 | G9 | Finding and reading trains: smoke, whistles, telegraph poles, telling train types apart by sight, a spyglass | G8 | |
 | G10 | Land worth riding: biomes, places where trains slow, hand-made set pieces, pacing along the line, and the first map edges (see below) | G5 | |
 | **Stage 4: the career** | **Gate: do you want to play tomorrow's day?** | | |
