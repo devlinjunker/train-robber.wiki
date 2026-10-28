@@ -1,6 +1,6 @@
 The order Train Robber gets built in: the rest of Phase 2, Phase 3 and the later phases, the generated-maps steps (the G series), the 3D graphics and multiplayer, as one sequence. Last updated 2026-10-28.
 
-The design behind it is on its own pages: [A day on the line](A-day-on-the-line) (the world, days and careers that the G series builds), [Multiplayer](Multiplayer) and [Map edges](Map-edges). Ideas that aren't scheduled yet are on [Ideas](Ideas). The repo has the full detail: the [requirements](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md), the [technical design](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md) and the [phase plans](https://github.com/devlinjunker/train-robber/tree/main/docs/plans).
+The design behind it is on its own pages: [A day on the line](A-day-on-the-line) (the world, days and careers that the G series builds), [Multiplayer](Multiplayer) and [Map edges](Map-edges). Ideas that aren't scheduled yet are on [Ideas](Ideas). The [progression roadmap review](Progression-review-by-roadmap) maps open questions to these steps without scheduling new work. The repo has the full detail: the [requirements](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md), the [technical design](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md) and the [phase plans](https://github.com/devlinjunker/train-robber/tree/main/docs/plans).
 
 ## Order of work
 

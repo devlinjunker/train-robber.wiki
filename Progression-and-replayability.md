@@ -4,6 +4,8 @@ Working exploration, October 2026. This document collects the earlier progressio
 
 The earlier [progression and reasons to keep playing proposal](https://claude.ai/code/artifact/3f07eb5c-ed70-4843-aff0-b629edc4f361) contains the original catalog and historical context. Some of its assumptions predate the current day-on-the-line design. [Ideas](Ideas) indexes unscheduled ideas; this document does not schedule them.
 
+For when to revisit each idea, its dependencies and the questions to ask, see [Progression and replayability: roadmap review](Progression-review-by-roadmap). That review does not change the roadmap or schedule the proposals.
+
 ## The question
 
 A successful train robbery should feel complete, but it should also leave the player with something they are excited to try:
