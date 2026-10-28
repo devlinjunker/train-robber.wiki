@@ -111,6 +111,7 @@ All from Devlin, 2026-10-18. Details, first-pick values and the open questions (
 | Idea | Rank | Status | Source |
 | --- | --- | --- | --- |
 | Horse upgrades, gear and weapons, a hideout, then reputation and bounty | Medium | Open | [requirements: World, schedule and progression](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#world-schedule-and-progression) |
+| Optional goals, objectives and achievements that encourage trying different approaches such as stealth, shooting, blasting vaults and unlocking doors | Medium | Open; supportive of experimentation rather than the main reason to play | Devlin, 2026-10-28; [Progression and replayability](Progression-and-replayability#goals-objectives-and-achievements) |
 | A leaderboard tied to accounts instead of local only | Low | Open | [requirements: open questions](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#edge-cases-and-open-questions) |
 
 ## Presentation, input and platform

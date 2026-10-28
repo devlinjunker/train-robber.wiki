@@ -71,7 +71,7 @@ The test for each idea is not merely "does it add content?" but **can it produce
 
 | Idea | How it fits and what to watch |
 | --- | --- |
-| Optional robbery objectives | **Useful when they suggest a plan.** A registered letter or a quiet extraction can focus attention; repetitive checklist tasks risk feeling like chores. |
+| Goals, objectives and achievements | **Good supporting idea.** Encourage players to try stealth, shooting, vault blasting, unlocking and other approaches they might otherwise miss. They can spark a new plan and recognize experimentation, but should not become the main reason to play or a mandatory checklist. See [Goals, objectives and achievements](#goals-objectives-and-achievements). |
 | Style score | **Supporting mastery.** Reward clean execution if it feels good, but a multiplier alone does not produce a new heist or story. |
 | Hot-loot bonus | **Worth testing.** Greater reward at high heat can create a push-your-luck moment; it should not make deliberately farming heat the obvious play. |
 | Named jackpot | **Strong situational hook.** A known prize can invite a plan before boarding; keep other loot and approaches worthwhile. |
@@ -236,6 +236,24 @@ The original proposal grouped options by the question they answer. These remain 
 - **Variety:** tools and boons, job twists, mid-run events such as rivals or a pursuit, train makeup and seeded terrain. Night, sandstorms, armored cars, short clocks and extra guards were proposed twists. Any modifier needs to change an understandable decision, not just add a number.
 
 Alternative structures in the earlier exploration included arcade mastery, a cooperative heist hub, an open frontier, and extraction with at-risk gear and rival gangs. They can overlap. A broad open world and PvPvE introduce substantial scope and should not be assumed necessary to prove the train-robbery loop.
+
+## Goals, objectives and achievements
+
+Devlin's direction, 2026-10-28: goals, objectives and achievements are a good way to **encourage players to try different things**, even though they are not the main reason to play. A player might discover a new favorite approach because the game suggested it, then return because that approach was exciting or inspired a better plan.
+
+Possible examples, once the relevant mechanics exist:
+
+- **Stealth:** extract a valuable item without raising an alarm.
+- **Shooting:** hold off guards while another gang member escapes, or complete a robbery after choosing to fight.
+- **Blasting:** open a vault with dynamite and escape with part of its contents.
+- **Unlocking:** find a key or use a lockpick to open a secured car.
+- **Experimentation and teamwork:** recover a dropped bag, rescue a stranded friend, or try different approaches to the same target.
+
+These can operate at different scales: an optional objective on a robbery or day suggests something to try now; a longer-term goal can suggest a character or gang plan; an achievement can recognize something memorable afterward. The exact categories, rewards and persistence are open. Multiplayer goals need to recognize supporting actions such as riding, distraction and rescue, not only the person who carries the prize.
+
+Objectives should offer invitations, not dictate the only correct way to play. They should fit the opportunities and mechanics actually available, avoid repetitive busywork, and leave an ordinary successful robbery satisfying even when no objective is completed. Rewards can recognize a challenge or encourage experimentation, but should not make one approach mandatory or overwhelm the value of the robbery itself. If objectives affect a shared daily score, preserve comparable conditions or use separate categories.
+
+Playtest objectives against the same robbery without them: do players voluntarily try a different method, enjoy the attempt, and get an idea for another plan? Also observe whether objectives distract from their own plans or make success feel incomplete. Include an objective to try stealth and another to try a louder approach where both are viable; compare what players actually do, not just whether they collect a reward.
 
 ## How to test the ideas
 
