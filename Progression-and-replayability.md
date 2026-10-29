@@ -214,6 +214,72 @@ Two mechanics, neither on the [Roadmap](Roadmap) yet, sit behind several of the 
 | A loot bag that can be dropped or thrown off the train and picked up by a rider | A heavy bag dropped after a player is knocked off; loot stranded on the wrong side of a guarded train; more vault gold than the crew can carry; a Rider who specializes in recovery | Phase 3 plan review ([roadmap step 12](Progression-review-by-roadmap#12-phase-3-plan-and-review)), so the payroll train can test it (Devlin, 2026-10-28) |
 | A locked car opened by a key held elsewhere, or by another tool | A valuable car locked with the conductor's key elsewhere; different tools opening the same secured car; Ghost and Demolitionist identities | No step yet; the bank train (step 25) is the natural review point |
 
+## Bigger ideas: a hard goal, varied boarding, and jail (2026-10-29)
+
+Devlin's feedback on a long idea list: most items added content or work for a basic mechanic rather than a reason to come back, and boarding is one-track. These three ideas aim at that. None is decided. Effort is measured against what the [Roadmap](Roadmap) already plans:
+
+- **Small:** mostly reuses planned pieces and config; it fits inside an existing step.
+- **Medium:** a new verb or system built from existing pieces, roughly a milestone.
+- **Large:** a new train type or major system, roughly a phase.
+
+### A goal you can't beat the first time
+
+Many games people love aren't beaten on the first try, so they come back to beat them. A career could end at a clear, hard target: rob the gold express (or the tycoon's private train) at the end of the line, then escape. Most first careers fail on the way, or at the final job. What carries over is mostly the player's own skill and knowledge of the line, as in Hades or Celeste, plus perhaps a starting option.
+
+| Piece | Builds on | Extra effort |
+| --- | --- | --- |
+| A win condition and ending for a career | G11b careers | Small |
+| Difficulty that rises down the line (more guards, wanted, tougher trains) | Wanted level (M5), regions (G13) | Small: mostly tuning |
+| The final target train | The tycoon's private train, already planned after the prototype (step 32) | Large, but already planned; the extra is making it a finale |
+| Knowing how far you got: a career record and best distance | Score and saves (M5), the daily's community line (G15) | Small |
+
+Question to test at the career gate (step 23): does a visible final goal make a failed career feel like progress toward beating it?
+
+### Many ways onto the train
+
+Boarding from a horse is the only way on today. Each new entry point would open the robbery differently, so choosing how to board becomes part of the plan.
+
+| Way on | What changes | Builds on | Extra effort |
+| --- | --- | --- | --- |
+| Jump from your horse | Today's boarding | Built | None |
+| Drop onto the roof from a bridge, or a cliff over a tunnel | A quiet, timed entry with no horse to whistle back; you choose where to wait | Terrain height, roofs (built), set pieces in G10 | Small to Medium: bridges and cuts in the generator, and a drop verb reusing the landing meter |
+| Sneak aboard while it stops at a water tower | Trains stop mid-line, giving a slow, risky window | Towns and timetables (G6), slow spots (G10) | Medium: trains that stop and restart, and a stop on the timetable |
+| Buy a ticket in town and ride as a passenger, then rob it from the inside | Starts the robbery already aboard and unsuspected; getting off becomes the hard part | Towns (G6, G12), passenger cars (Phase 4), guard sight (built) | Medium to Large: trains stopping at stations, and a "suspicion" state for a player in plain sight. Best tested with Phase 4 |
+| Hide in a crate loaded at the station | Starts inside the freight car, hidden but boxed in | The cargo train (planned after the prototype) | Large: needs station loading and the cargo train |
+
+The drop from a bridge and the water tower stop are the cheapest, and both make the land matter. They fit naturally in G10's set pieces and G6's timetables.
+
+### Jail instead of game over
+
+Getting caught could land the outlaw in jail, turning failure into a new situation instead of a restart. It does not need to be a separate game: the requirements already list a prison transport train, so jail can be a train robbery turned inside out.
+
+| Way out | How it plays | Builds on | Extra effort |
+| --- | --- | --- | --- |
+| Pay bail | Lose most of the bank, keep the career | Bank (M5), careers (G11b) | Small: a choice on the summary screen |
+| Wait it out | Lose several days; heat and some wanted fade | Day clock (G8), wanted decay (M6b) | Small |
+| Escape the prison train from inside | Start aboard with no gear: pick a lock, sneak past guards, jump off | Train interiors, guards and sneaking (built), lockpick or key verb | Medium: a prison car layout, starting without gear, and a key or lockpick verb |
+| The gang robs the prison train to free you | Friends ride up and rob the train you're on, while you work from inside | Full multiplayer (step 30), the prison train above | Medium on top of the solo escape |
+
+What jail costs has to stay fair: it should feel like a setback with a story, not a punishment that ends the fun. The permadeath variant could skip jail entirely.
+
+### Picks from the longer idea list
+
+From a list of 55 "next time, let's try..." ideas, these are the ones that change a player's plan and cost Small to Medium on top of the Roadmap. Ideas already covered on this page (the thrown loot bag, Pinkertons, objectives, gang roles) aren't repeated.
+
+| Idea | The "next time" thought | Builds on | Extra effort |
+| --- | --- | --- | --- |
+| Board where the train slows at a bend or grade | "Catch it at the slow spot" | Slow spots in G10 | Small: G10 plans them; the extra is a clear cue you can read from a distance |
+| A log or barrier on the track that slows the train | "Make our own slow spot" | Train speed zones; trains that stop and restart (shared with the water tower stop) | Medium, mostly shared with the water tower stop |
+| A distraction: throw a bottle or rock to pull guards away | "Pull them forward, loot the back" | Guard hearing and noise (built), Phase 3 guard AI | Small to Medium: a throw verb and a noise event |
+| Smoke, or a broken lantern, to blind a car | "Cut their sight cones" | Sight cones (built), consumable finds | Small to Medium: a consumable that blocks sight in a car for a few seconds |
+| A named prize you know about before boarding | "Go straight for the deed box" | Prize loot (built), rumours (G12) | Small: show the prize in a rumour or on the timetable |
+| One robbery reveals the next target | "That letter mentioned a gold shipment" | Rumours and timetables (G12) | Small: a loot item that adds a rumour |
+| Decoy and armoured cars | "Which car is real?" | Car layouts and train mix (built) | Small: a car type with guards and no loot, plus a tell an attentive player can spot |
+| Fog that cuts sight both ways | "Use the fog to get close" | Guard sight range (built), seeded day conditions | Small in the game logic (a sight multiplier); Medium for the look in 3D |
+| Choose your horse: fast, strong or steady | "Faster horse, fewer bags" | Horse handling and carry values, outfitter (G12) | Small: config differences picked at career start or in town |
+
+Left out as too much work for what they add: uncoupling cars, taking the engine, disguises, night lighting, bounty hunters at camp and rival gangs. Left out as not changing a plan enough: medals, style score and collections.
+
 ## Gang play
 
 The goal is more than adding more guns to the same train. A gang can create stories by splitting tasks: scout, board, distract, loot, ride alongside, recover a bag or rescue a friend. Roles should be useful without being mandatory; everyone should have something engaging to do.

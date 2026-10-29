@@ -121,11 +121,15 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Defer:** Character classes, per-guard temperaments, disguises, full rescue and Pinkerton riders are not implied by the Phase 3 plan.
 
+**Revisit (2026-10-29):** besides the loot bag above, a thrown distraction (bottle or rock) and smoke or a broken lantern that blinds a car both build on guard hearing and sight cones. Armoured and decoy cars suit the payroll train. All are rated Small to Medium in [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
+
 ## 13. G9: finding trains
 
 **Review:** Smoke, whistles and track cues should help players find a train while the day clock runs. Later information, rumours and a spyglass may make a particular target worth seeking.
 
 **Questions:** Is searching exciting or aimless? Does a player have enough notice to form an interception plan? With only mail trains, what can actually be learned about choosing different targets? Telling train types apart and spyglass design wait for G13.
+
+**Revisit (2026-10-29):** a named prize you hear about before boarding, and one robbery revealing the next target, both make finding a particular train worth it. They need G12's rumours, so G9 only checks whether hunting a train is fun on its own. See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 ## 14. G11a: camps at dusk
 
@@ -195,6 +199,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
+**Revisit (2026-10-29):** more ways onto the train that make the land matter: a clear cue for slow bends, dropping onto the roof from a bridge or a cliff over a tunnel, sneaking aboard at a water tower stop, and a log on the track to make your own slow spot (the last two share trains that stop and restart). See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
+
 ## 21. G11b: saved careers
 
 **Existing scope:** Save a career including its day, position, bank and regional wanted level; permadeath is a variant.
@@ -210,6 +216,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 - What would be required to compare a bounded career with an open one? Specify whether its length is measured in trains or days.
 
 **Possible additional slice:** Compare two distinct starting setups or a couple of choices across days if their underlying behavior is available or separately built. Do not equate different starting numbers with proof that a full character or build system works.
+
+**Revisit (2026-10-29):** a career that ends at a hard final target you're unlikely to beat the first time (a win condition, a record of how far you got, rising difficulty down the line), and jail instead of game over, starting with the cheap ways out: pay bail or wait it out and lose days. See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 ## 22. G12: towns as places
 
@@ -227,6 +235,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 **Defer:** Large tool catalogs, full hideouts, rare finds, reputation and sophisticated railroad responses need their own scope and prerequisites.
 
+**Revisit (2026-10-29):** rumours that name a prize, loot that reveals the next target, choosing a fast, strong or steady horse in town, and bail at the town jail. All are rated Small in [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
+
 ## 23. Career gate
 
 **Existing gate:** Do you want to play tomorrow's in-game day?
@@ -243,6 +253,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 Compare available variants on the same seeds where practical. Small samples and self-reported intent are useful signals, not proof of long-term retention. A career ambition, multi-day build and real-world return experiment may require additional scope.
 
+**Revisit (2026-10-29):** if the career has a hard final goal, ask whether a failed career feels like progress toward beating it, and whether players want to try again.
+
 ## 24. Phase 4: passenger hold-up
 
 **Existing gate:** Is judging passengers a decision rather than a chore?
@@ -256,6 +268,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 - Could a future Talker or disguise create a genuinely different plan without being required to rob passengers?
 - Can optional goals encourage experimenting without rewarding repeated passenger checks as busywork?
 - In the continuing network test, do two players coordinate without crowding each other?
+
+**Revisit (2026-10-29):** buying a ticket in town and riding as a passenger, then robbing the train from the inside. It needs trains that stop at stations and a suspicion state for a player in plain sight (Medium to Large). See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 ## 25. Phase 5: bank train
 
@@ -283,6 +297,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 - Would a rumour or optional contract help choose a real train on the line without forcing a menu-driven mission structure?
 - Should trains be unlocked progressively or available earlier? Does a restriction create anticipation or make new careers repeat a thin opening?
 - Which seeded twists or loot variations change a choice, and which only change numbers or scenery?
+
+**Revisit (2026-10-29):** fog as a seeded condition that cuts sight both ways (Small in the game logic, Medium to look right in 3D), and decoy cars a careful player can tell apart.
 
 ## 27. G14b: forks in the line
 
@@ -333,6 +349,8 @@ Daily access, attempts and paid/friend access rules should be checked against th
 
 AI rivals and PvPvE are optional separate directions; they are not required to validate cooperative play.
 
+**Revisit (2026-10-29):** the gang robbing the prison train to free a jailed friend, once the solo prison escape exists.
+
 ## 31. G16: shared world online
 
 **Existing direction:** A gang shares one day and camp.
@@ -350,6 +368,8 @@ The order here is not set. These are **separate future reviews**, not a list tha
 **Ideas:** Cargo crate drops and horseback recovery, a tycoon's major target, then circus, cattle, mining, haunted and prison trains. Later alternatives to a bank vault may include a key hunt or dynamite.
 
 **Questions:** Does each train introduce a repeatable, understandable decision or interaction? Can a solo player and a gang both participate? For heavy loot, where does the bag land, how is it recovered, and what makes going back worthwhile? For a secured car, are clues, keys, locks and loud alternatives fair and readable?
+
+**Revisit (2026-10-29):** the prison transport train as the jail escape (break out from inside with no gear), the tycoon's private train as a career's final target, and hiding in a crate loaded onto the cargo train. See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 ### Tools, finds and character builds
 
@@ -392,5 +412,8 @@ Open frontier scope, PvPvE and monetization remain separate decisions. Legal, pl
 | Gang roles, rewards, shared camp, mismatched progress and failure | 18, 24-25, 30-31 |
 | Medals, style, hot loot, jackpots, collections and achievements | 9, 23-25, 28-29, 32 |
 | Hideout, rival gangs, PvPvE, demo access and other business questions | 29-32 |
+| A hard final goal and jail instead of game over (2026-10-29) | 21-23, 30, 32 |
+| More ways onto the train: bends, bridge drops, water tower, log on the track, ticket as passenger, crate (2026-10-29) | 20, 24, 32 |
+| Distraction, smoke, decoy and armoured cars, fog, named prize, leads, horse choice (2026-10-29) | 12-13, 22, 26 |
 
 When an idea is actually scheduled, update the roadmap, relevant plan and [Ideas](Ideas) status rather than treating this review map as a build list.
