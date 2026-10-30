@@ -18,6 +18,40 @@ Devlin picked these three as the most important progression checks (2026-10-28).
 
 One mechanic is also proposed for an earlier review: a loot bag that can be dropped or thrown off the train and recovered by a rider, raised at [step 12](#12-phase-3-plan-and-review).
 
+## Career return loop: ambition, world response, and a choice
+
+The career should connect three things: **a goal worth pursuing**, **a world that reacts to how the gang pursues it**, and **a quick choice that changes the next day**. The intended loop is:
+
+> The gang hears about a target → chooses how to rob today's train → the railroad/law responds → the gang sees what changed → it chooses one useful next move → the target and career remain available.
+
+The current roadmap has foundations for this loop, but does not yet specify or gate the complete loop. The mechanics below are proposals to test, not a request to add a new phase.
+
+| Ingredient | Already in the roadmap | Needs to be made explicit or tested |
+| --- | --- | --- |
+| **Persistent ambition** | Saved career (G11b); trains, timetables and towns (G6); rumours and information (G12); later train types and regions (Phases 3–5, G13) | A target or goal stored with the career, a way to reveal it, visible progress, and a satisfying completion/failure outcome. A missed real-world day should not expire it. The current G11b save fields do not yet include a target. |
+| **World response** | Wanted persists and adds guards (M5); M6b is planned to make heat affect guards and wanted; Phase 3 adds guards who see, hear, alert and call for help | Show what the gang did, what response it caused and how the response changes a later robbery. Test whether wanted feels like a readable consequence that changes choices, rather than only a hidden difficulty multiplier. More elaborate adaptive security is later scope. |
+| **Between-day choice** | Camp-site tradeoffs (G11a); fence, outfitter, rumours, timetables and first upgrades (G12); saved bank and career (M5/G11b) | Give the player a brief choice whose effect is felt on the next day: for example, spend bank on a useful tool/upgrade, buy information about the target, or choose to lie low if that is designed as a wanted-reduction action. Current scope does not define a single competing choice, the costs, or which effects persist. |
+
+### A small test that fits the existing career steps
+
+Keep the first version deliberately narrow; do not build a full quest system, hideout, dynamic railroad simulation or several target trains just to test the hypothesis.
+
+1. **G11b: save the ambition.** Store one optional career target alongside the career. It could be a named prize on an existing train type or another goal supported by the trains available at that point. Show it in the career summary and preserve it across sessions. A complex, bespoke finale can wait for later train content.
+2. **G12: reveal and act on it.** Use the planned rumour/timetable interaction to tell the player what the target is and offer one useful next choice. A target should be findable again; do not make a missed train or missed real-world day permanently consume it.
+3. **M5/M6b and Phase 3: make the response legible.** Keep the planned wanted/guard response as the first version. At the end of the day, show the robbery behavior or outcome that raised wanted and what practical consequence to expect. Phase 3's alerting guards provide an in-train response; do not add several layers of railroad adaptation before testing this baseline.
+4. **G11a/G12: make one quick between-day choice.** Camp choice already trades tomorrow's position against other benefits; the town already plans an outfitter and information. Test a small set of alternatives only when each changes the next day. Do not force a menu choice every night, and avoid offering "lay low" until its cost and effect are distinct from M6b's planned automatic wanted decay.
+5. **Step 23: test the loop, not just the save.** Compare a career with the connected goal/response/choice against the same career without that layer, using the same seed where possible. After a successful day, end the session; observe later voluntary return and whether the player resumes the target or follows a new plan. In-session continuation is useful but is not evidence of returning on another real-world day.
+
+**Questions for the career gate:** Can the player name the target and what remains to do? Can they explain why the law or railroad responded? Does the between-day choice change what they do next, rather than just their numbers? After a successful session, do they choose to come back and pursue the goal? If the target is completed, does that feel like a satisfying ending, and can a new career offer a different premise?
+
+### Keep the ingredients distinct
+
+- **Ambition is not a daily checklist.** Prefer one durable target with visible progress over several expiring tasks. Optional objectives can encourage stealth, shooting, blasting or unlocking, but remain supporting prompts.
+- **World response is not just more guards forever.** Start with the existing wanted/guard system and make cause and effect visible. Later, test one specific adaptation—such as a decoy car or changed security—only if the baseline produces interesting decisions.
+- **A between-day choice is not a mandatory prep phase.** Keep it quick, optional and close to the camp/town flow already planned. Information is valuable only if it changes a train choice; an upgrade is valuable only if it changes a plan; reducing wanted is valuable only if wanted creates a meaningful and recoverable risk.
+- **The target is not a real-world time gate.** It should persist when a player is away. The daily demo can have its own shared challenge, but should not make career progress expire at midnight.
+- **The later endgame is a separate test.** A named legendary train, a hard finale, retirement, multiple ambitions and an actual second-character pull need more train and region variety. Revisit them after Phases 4–5 and G13/G14; G11b/G12 can only validate a small career loop.
+
 ## Completed or already underway: steps 1-8
 
 These are context and review hooks, not requests to reopen completed work. See the roadmap for live status.
@@ -56,6 +90,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Ideas:** A bank, wanted level, run results and quick retry provide the basis for future purchases, consequences and mastery. Status is on the roadmap.
 
+**Roadmap foundation:** M5 saves bank, lifetime earnings and wanted level and plans an end-of-run summary with outcome, banked loot, time, heat, wanted change and quick retry. This is persistent run history, not yet a career ambition or a world that remembers a specific tactic.
+
 **Questions:** Do players understand what they gained and lost? Does the summary make another attempt appealing? Are wanted and scoring comprehensible? Do not treat shops, objectives or career carry-over as already built.
 
 ### 7. G6: towns and timetables
@@ -73,6 +109,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Questions:** Can the player understand the remaining risk and choose whether to continue? Keep character death, day failure and career death distinct.
 
 ## 9. Phase 2 M6 and the robbery gate
+
+**Roadmap foundation:** M6a plans to ask what players would try next time and what they left behind, alongside tracking immediate retries. M6b moves wanted and guard difficulty onto later trains and plans a wanted decay variant. This starts to connect one robbery to the next, but does not yet include a target or a between-day purchase.
 
 **Existing gate:** Is a full robbery on the line fun enough to play three times in a row? The planned experiments also tune spacing, train length, the bag, the clock, heat and wanted.
 
@@ -133,6 +171,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Revisit (2026-10-29), improvising:** the train fights back after the alarm (doors lock, guards move the strongbox, a guard goes up on the roof); workers who walk the train, such as a conductor and brakeman who raise the alarm but don't fight; scarcity (a few bullets, one smoke) as part of the ammo question; a seeded event director for random trouble, whose roof, curve and tunnel events could be tried earlier on the built roofs; and the dropped bag when thrown off, which needs the loot bag. New work here: the event director, locking doors and the loot bag. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise) and [random trouble](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
 
+**Connection to the career loop:** Phase 3's alert/alarm and M6b's wanted/guard response are the first world-reaction mechanics. At this stage, test that players can see and understand the response; do not assume the law already remembers a particular robbery style or changes train schedules.
+
 ## 13. G9: finding trains
 
 **Review:** Smoke, whistles and track cues should help players find a train while the day clock runs. Later information, rumours and a spyglass may make a particular target worth seeking.
@@ -143,7 +183,7 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 14. G11a: camps at dusk
 
-**Review:** Camp locations already have tradeoffs. Consider camps as a possible future place for event-linked choices, contacts, boons or deals, but do not assume those choices are built as part of the first camp.
+**Review:** Camp locations already have tradeoffs: the planned choice affects where the gang starts tomorrow, with distance, concealment and nearby opportunities in tension. This is a real between-day choice already in the roadmap. Test whether its consequences are understood and whether it changes tomorrow's plan before adding a second nightly menu of purchases or boons. Event-linked contacts, boons or deals remain possible later additions.
 
 **Questions:**
 
@@ -217,9 +257,9 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 ## 21. G11b: saved careers
 
-**Existing scope:** Save a career including its day, position, bank and regional wanted level; permadeath is a variant.
+**Existing scope:** Save a career including its day, position, bank and regional wanted level; permadeath is a variant. This persists the career but does not yet specify a target/ambition, target progress or what happens when the ambition is completed.
 
-**Main progression review:** Before settling the first career design, revisit the distinction between train, day and career state; death consequences; what a new outlaw retains; and what could make a second career meaningfully different.
+**Main progression review:** Before settling the first career design, revisit the distinction between train, day and career state; death consequences; what a new outlaw retains; and what could make a second career meaningfully different. Also decide whether a career target/ambition belongs in the saved state. See [Career return loop](#career-return-loop-ambition-world-response-and-a-choice).
 
 **Questions:**
 
@@ -228,6 +268,7 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 - Which records, trophies or starting options might carry over without permanent stat inflation or requiring players to re-earn essential fun?
 - Should an outlaw retire, continue indefinitely or pursue an optional ambition? A major heist needs later content; do not assume it exists in the initial career.
 - What would be required to compare a bounded career with an open one? Specify whether its length is measured in trains or days.
+- What is the smallest durable goal that can be saved and pursued with the trains already available? Does it have clear progress and completion without a bespoke finale?
 
 **Possible additional slice:** Compare two distinct starting setups or a couple of choices across days if their underlying behavior is available or separately built. Do not equate different starting numbers with proof that a full character or build system works.
 
@@ -237,9 +278,9 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 ## 22. G12: towns as places
 
-**Existing scope:** Fence, outfitter, rumours, timetables and first upgrades.
+**Existing scope:** Fence, outfitter, rumours, timetables and first upgrades. These are the planned mechanisms for making the bank useful and letting information or equipment affect a future robbery; the exact alternatives, costs and persistence are open.
 
-**Review:** What the bank buys is the first opportunity to test whether progress opens plans rather than only adding power. Revisit small horse and equipment upgrades, information, leads, wanted relief and the original outfitter cost experiment.
+**Review:** What the bank buys is the first opportunity to test whether progress opens plans rather than only adding power. Revisit small horse and equipment upgrades, information, leads, wanted relief and the original outfitter cost experiment. Use the planned rumour/timetable system to connect a persistent career target to a concrete next train, and make one purchase or camp/town choice alter the next day's plan. See [Career return loop](#career-return-loop-ambition-world-response-and-a-choice).
 
 **Questions:**
 
@@ -248,6 +289,9 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 - Does spending create a different next robbery, while riding and looting skill remain important?
 - Should wanted fall through the planned day-based decay, payment, lying low or a combination? Compare the planned behavior with alternatives rather than assuming payment is already available.
 - If gear can be found as well as purchased, what is kept after extraction or death? How much inventory and loadout choice is readable?
+- Can a rumour reveal a useful target or prize without requiring a long prep chain? Does buying that information change which train the player chooses?
+- Which single between-day choice is worth making: a tool/upgrade, target information, or a designed way to lie low? Do these choices compete for a scarce bank, and are their effects visible before purchase?
+- Does a camp location already provide enough of a next-day decision, or would an additional choice be meaningful rather than repetitive?
 
 **Defer:** Large tool catalogs, full hideouts, rare finds, reputation and sophisticated railroad responses need their own scope and prerequisites.
 
@@ -259,6 +303,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 **Additional review:** This is the first major checkpoint for the return question, but the passenger and bank trains still come later. Test the narrow career that exists, not claims about a full late game.
 
+For the first test, connect one persistent target, one legible wanted/guard response and one quick next-day choice. These mechanics are not all explicit in the current gate; scope them as a small experiment only after confirming the necessary target, save and town interactions.
+
 **Questions and observations:**
 
 - After a successful day, what specifically does the player want to try next? Do they choose to continue without a prompt or reward requirement?
@@ -266,6 +312,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 - If both death variants and a meaningful second start are available, does a player want to start a new outlaw? What would they do differently?
 - Does an objective encourage a new approach without making the player's own goal or ordinary success feel secondary?
 - Do purchases, leads or choices change decisions, or just increase numbers? Would a player be excited to try a different setup?
+- Can players describe the sequence from their robbery to the law's response to their next choice?
+- Does an ambition stay interesting after a setback, and can it be resumed after time away?
 
 Compare available variants on the same seeds where practical. Small samples and self-reported intent are useful signals, not proof of long-term retention. A career ambition, multi-day build and real-world return experiment may require additional scope.
 

@@ -6,6 +6,8 @@ The earlier [progression and reasons to keep playing proposal](https://claude.ai
 
 For when to revisit each idea, its dependencies and the questions to ask, see [Progression and replayability: roadmap review](Progression-review-by-roadmap). That review does not change the roadmap or schedule the proposals.
 
+The smallest proposed career loop—one persistent ambition, a legible world response and one quick between-day choice—is detailed in the review's [Career return loop](Progression-review-by-roadmap#career-return-loop-ambition-world-response-and-a-choice) section.
+
 ## Current leanings
 
 Devlin's working leanings as of 2026-10-28. They guide what to try first; they are not decisions, and playtests can overturn any of them.
