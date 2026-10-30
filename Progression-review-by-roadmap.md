@@ -70,6 +70,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 3. Phase 2 sneaking
 
+**Career loop:** Done, but the world response needs to know how a robbery was done (quiet or loud). Check that the run record keeps the method, or add it.
+
 **Ideas:** Crouch, cover, roofs and ledges offer alternatives to a direct route and a basis for future stealth objectives and character builds.
 
 **Questions:** Can players notice and deliberately use an alternative route? Does it generate an idea for another attempt? Shooting, disguises and deliberate guard distractions are separate later questions.
