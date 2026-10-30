@@ -18,4 +18,4 @@ The day clock budgets the whole day, and riding to a train and scouting use part
 
 ## Daily and friends
 
-The free demo is a daily day: everyone gets the same seed, with a streak, a wanted poster and a community line that everyone moves along together. Your record carries into the full game when you buy it. Owners can ride the daily as a gang with friends who don't own the game, and the occasional free gang weekend lets free players ride together. Ghost riders were declined.
+The free demo is a daily day: everyone gets the same seed, with a streak (doubtful: it mostly rewards the most dedicated players, so it is an open question), a wanted poster and a community line that everyone moves along together. Your record carries into the full game when you buy it. Owners can ride the daily as a gang with friends who don't own the game, and the occasional free gang weekend lets free players ride together. Ghost riders were declined.

@@ -13,11 +13,11 @@ One line per step, in the order they're planned. Steps marked "alongside" can ru
 | 3 | Phase 2 sneaking: crouch and cover, platforms and ledges, roofs | Done ([#33](https://github.com/devlinjunker/train-robber/pull/33), [#35](https://github.com/devlinjunker/train-robber/pull/35), [#36](https://github.com/devlinjunker/train-robber/pull/36)) | |
 | 4 | G0–G3: generator, map checks, the open line. Gates passed: generated maps play as well as hand-made ones, and an open line beats a loop | Done ([#31](https://github.com/devlinjunker/train-robber/pull/31), [#34](https://github.com/devlinjunker/train-robber/pull/34)) | |
 | 5 | G4 chunks, G5 streaming, open line performance | Done ([#38](https://github.com/devlinjunker/train-robber/pull/38), [#40](https://github.com/devlinjunker/train-robber/pull/40), [#42](https://github.com/devlinjunker/train-robber/pull/42)) | |
-| 6 | Phase 2 M5: wanted level, saving and score | In review ([#46](https://github.com/devlinjunker/train-robber/pull/46), v0.2.5) | |
+| 6 | Phase 2 M5: wanted level, saving and score | Done ([#46](https://github.com/devlinjunker/train-robber/pull/46), v0.2.5) | |
 | 7 | G6: towns and timetables | In review ([#47](https://github.com/devlinjunker/train-robber/pull/47)); final town spacing waits on step 9 | G4 |
 | 8 | One health bar per day | Done ([#45](https://github.com/devlinjunker/train-robber/pull/45)) | |
-| 9a | Phase 2 M6a: Playtests page with experiments and run views | Next; can start now ([plan #52](https://github.com/devlinjunker/train-robber/pull/52)) | |
-| 9b | Phase 2 M6b: heat drives guards and wanted level | | M5 |
+| 9a | Phase 2 M6a: Playtests page with experiments and run views | In review ([#55](https://github.com/devlinjunker/train-robber/pull/55); plan [#52](https://github.com/devlinjunker/train-robber/pull/52) merged) | |
+| 9b | Phase 2 M6b: heat drives guards and wanted level | In review ([#58](https://github.com/devlinjunker/train-robber/pull/58); plan [#57](https://github.com/devlinjunker/train-robber/pull/57) merged) | M5 |
 | 9c | Phase 2 M6c: tests, presets and the gate experiments (0.2.6) | | G6, 9b |
 | 9d | **Gate: the Phase 2 gate.** Is a robbery on the line fun enough to play three times in a row? | | 9c |
 | 10 | G7: replays and logs for long runs | | G6 |
@@ -108,7 +108,7 @@ The design is on [A day on the line](A-day-on-the-line), from the [procedural ma
 | G13 | Regions down the line that change which trains run, and telling train types apart by sight. The spyglass still needs design (see [Ideas](Ideas)) |
 | G14a | Passing loops, so trains can run both ways on the line |
 | G14b | Forks in the line, leading to different regions |
-| G15 | The daily day: a daily seed, a community line, a streak and wanted poster, a share card. Everyone starts the daily at the same wanted level (yours never carries in); an idea is for the day's seed to set it, so some days the law is out in force |
+| G15 | The daily day: a daily seed, a community line, a streak (doubtful, an open question) and wanted poster, a share card. Everyone starts the daily at the same wanted level (yours never carries in); an idea is for the day's seed to set it, so some days the law is out in force |
 | G16 | Shared world online: your gang shares one day and camp |
 
 **Ideas to look into (not scheduled):** G6, a guard shift change at towns (needs trains that stop and carry on); G8, what being thrown off costs (end the train, drop the bag by the track, day-long injury); G10, more ways on and off the train (bridge drops, water tower stops, jumping into a river); G11b, a hard final goal for a career, jail, and a lawman who remembers you; G12, rumours that name a prize, leads, horse choice and bail; G13, fog and decoy cars; G14a, jumping across to a passing train. See [Progression and replayability](Progression-and-replayability) and the [roadmap review](Progression-review-by-roadmap).
@@ -126,7 +126,7 @@ Phase 3 adds fighting. Its gate: combat feels good, and the two health models ha
 
 **Open questions for the Phase 3 plan:** ammo limits (the alpha default is unlimited), knocking guards out as well as killing them, healing items as loot, and how to keep sneaking workable on a train built for fighting.
 
-**Ideas to look into for the Phase 3 plan (not scheduled):** a loot bag you can throw to a rider or drop when thrown off; random trouble on the train, answered with normal moves (quick-time prompts as a variant); the train fighting back after the alarm (locked doors, a moved strongbox); workers who walk the train; a thrown distraction and smoke; armoured and decoy cars; scarcity. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
+**Ideas to look into for the Phase 3 plan (not scheduled):** a loot bag you can throw to a rider or drop when thrown off (optional and an open question; it may help with the weight limit, but isn't a reason to play); random trouble on the train, answered with normal moves (quick-time prompts as a variant); the train fighting back after the alarm (locked doors, a moved strongbox); workers who walk the train; a thrown distraction and smoke; armoured and decoy cars; scarcity. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
 
 ### Network test and multiplayer (steps 18, 30 and 31)
 

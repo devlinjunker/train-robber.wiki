@@ -48,6 +48,7 @@ These are hypotheses, not guarantees. A player may enjoy a completed career and 
 - **Make room for improvisation.** Plans should sometimes go wrong while leaving players meaningful choices. A partial success or an escape with a story can be fun; arbitrary, unreadable punishment is not.
 - **Keep choices optional and quick.** The player can linger over planning, but a quick retry and short runs should survive. Avoid mandatory chores between robberies or days.
 - **Keep every train approachable.** Characters and gear can favor a method without making a particular character mandatory or eliminating other approaches.
+- **Streaks are doubtful (2026-10-30).** They mostly reward the most dedicated players, so they are an open question rather than a planned feature.
 - **Do not punish absence.** A missed real-world day should not erase a player's lead or make a streak feel like a failed obligation.
 - **Test, don't presume.** A roguelite, standard career, character roster, progression and multiplayer rules are still design questions.
 
@@ -210,6 +211,8 @@ Players should sometimes leave something behind without feeling that the game ch
 
 ### Mechanics behind the most scenarios
 
+The thrown or dropped loot bag below is an optional, open question (2026-10-30). It is not a reason to play on its own; it may help players who keep hitting the weight limit.
+
 Two mechanics, neither on the [Roadmap](Roadmap) yet, sit behind several of the scenarios above. That makes them the best candidates to propose first.
 
 | Mechanic | Scenarios it enables | Where to propose it |
@@ -321,7 +324,7 @@ Quick-time events are one idea, not a decision. These alternatives make the trai
 | --- | --- | --- | --- | --- |
 | The train fights back during the robbery | After the first alarm, guards lock doors, move the strongbox to another car, or post a guard on the roof | "Next time, hit the strongbox before the alarm" | Heat drives guards (M6b), Phase 3 guard AI | Small to Medium |
 | Shift change at a town | New guards board at the station, and the train changes partway through the robbery | "Get out before the next town" | Towns and the train clock (G6) | Small |
-| Workers who walk the train | A conductor checking tickets, a brakeman on the roofs: not guards, but they raise the alarm if they see you | "Wait for the conductor to pass" | Guard patrols (built) | Small |
+| Workers who walk the train | A conductor checking tickets, a brakeman on the roofs: not guards, but they raise the alarm if they see you | "Wait for the conductor to pass" | Guard patrols (built, including guards who walk between cars, #51; only non-guard workers are new) | Small |
 | Your exit goes wrong | The horse arrives on the wrong side, the line crosses a river, or a posse waits at the bend, so you need another way off, such as jumping into the river from a bridge | "Jump at the river next time" | Physical horse (built), terrain and bridges (G10) | Small to Medium |
 | Loot that causes trouble | A strongbox with a bell, marked bills the law can trace, a parcel that's heavier than it looked | "Leave the noisy one" | Loot (built) | Small |
 | A second train passes the other way | A chance to jump across to a richer train mid-robbery | "We could have switched trains" | Two-way trains (G14a) | Medium |
@@ -342,6 +345,8 @@ A good setback costs time and opportunity, not long-term progress. It should be 
 | B. Ends the day | Every train left today | Harsh for a 12-minute day: one slip costs a lot of play. Better as a hardcore variant | `endDay` |
 | C. You drop what you carry beside the track (recommended) | The bag lands by the track. Ride back for it before guards or Pinkertons reach it, or leave it | Turns failure into a chase and a choice, and uses the proposed loot bag | `dropBag` |
 | D. An injury that lasts the day | Health, and maybe speed or aim, for the rest of the day | The next train is riskier, so you play more carefully | Day health (built) |
+
+Note (2026-10-30): the built behavior differs. A rock or roof fall costs failure damage and half the loot, you land on your horse, the run continues and the doors stay open; the fall-cost experiment (#59, #61) is still open. The recommendation stands as a proposal.
 
 Recommendation: A plus C plus D. Being thrown off ends that train, your bag lands by the track to recover if you're quick, and the fall costs health that lasts the day. Ending the whole day (B) is a variant for players who want it harder.
 

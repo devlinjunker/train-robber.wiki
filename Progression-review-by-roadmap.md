@@ -114,6 +114,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 9. Phase 2 M6 and the robbery gate
 
+**Playtest findings so far (2026-10-30):** a tester felt rushed near the end and wanted more time to loot; this is expected to be tuned through the open line generation settings (town spacing, train length). In one run, being spotted through windows made the outside of the train interesting, and a mix of car layouts with big windows pushing play onto the roof was liked. "Not particularly" wanting to go again meant nothing specific was drawing the tester back, not that the run wasn't fun; that is exactly what the "what would you try next time?" question should draw out. A tester also found that at high wanted it is very hard to board unnoticed, and with no payout there is no way to pay wanted down (issue #60). That is recorded as a finding only; the design response is left open.
+
 **Roadmap foundation:** M6a plans to ask what players would try next time and what they left behind, alongside tracking immediate retries. M6b moves wanted and guard difficulty onto later trains and plans a wanted decay variant. This starts to connect one robbery to the next, but does not yet include a target or a between-day purchase.
 
 **Existing gate:** Is a full robbery on the line fun enough to play three times in a row? The planned experiments also tune spacing, train length, the bag, the clock, heat and wanted.
@@ -155,13 +157,13 @@ These are context and review hooks, not requests to reopen completed work. See t
 - Does continuing feel like an informed risk, and can players read what is at stake?
 - Does a day summary help a player identify a plan for the next in-game day without making a successful day feel incomplete?
 
-**Revisit (2026-10-29):** what falling or being thrown off costs. Recommended: it ends that train, your bag drops by the track to ride back for, and the fall costs health for the rest of the day; ending the whole day is a hardcore setting. See [setbacks](Progression-and-replayability#setbacks-that-make-you-want-to-do-better).
+**Revisit (2026-10-29):** what falling or being thrown off costs. Note: this differs from what is built (a rock or roof fall costs failure damage and half the loot, you land on your horse, the run continues and the doors stay open), and the fall-cost experiment (#59, #61) is still open. Recommended: it ends that train, your bag drops by the track to ride back for, and the fall costs health for the rest of the day; ending the whole day is a hardcore setting. See [setbacks](Progression-and-replayability#setbacks-that-make-you-want-to-do-better).
 
 ## 12. Phase 3 plan and review
 
 **Review:** Design combat and guard behavior with both stealth and loud approaches in mind. Consider readable guard reactions, non-lethal versus lethal escalation, alert propagation, cover, distraction and fallback plans. A quiet attempt that goes wrong should leave decisions where possible.
 
-**Proposal (Devlin, 2026-10-28):** consider a loot bag that can be dropped or thrown off the train and recovered by a rider, so the payroll train can test it. It sits behind several scenarios in [Progression and replayability](Progression-and-replayability#mechanics-behind-the-most-scenarios): a bag dropped when a player is knocked off, loot stranded on the wrong side of the train, more gold than the crew can carry, and a Rider build. Questions: where does a thrown bag land, how long does it stay, can guards or Pinkertons reach it, and does going back for it feel like a good risk?
+**Open question (2026-10-30):** the loot bag is an optional mechanic, not a reason to play by itself. It may help players who keep hitting the weight limit. **Proposal (Devlin, 2026-10-28):** consider a loot bag that can be dropped or thrown off the train and recovered by a rider, so the payroll train can test it. It sits behind several scenarios in [Progression and replayability](Progression-and-replayability#mechanics-behind-the-most-scenarios): a bag dropped when a player is knocked off, loot stranded on the wrong side of the train, more gold than the crew can carry, and a Rider build. Questions: where does a thrown bag land, how long does it stay, can guards or Pinkertons reach it, and does going back for it feel like a good risk?
 
 **Questions:**
 
@@ -177,7 +179,7 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Revisit (2026-10-29):** random trouble on the train (a guard walking back early, the train lurching, a jammed door, a heavier bag), answered with normal moves or, as a variant to compare, quick-time prompts; both must work in multiplayer. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
 
-**Revisit (2026-10-29), improvising:** the train fights back after the alarm (doors lock, guards move the strongbox, a guard goes up on the roof); workers who walk the train, such as a conductor and brakeman who raise the alarm but don't fight; scarcity (a few bullets, one smoke) as part of the ammo question; a seeded event director for random trouble, whose roof, curve and tunnel events could be tried earlier on the built roofs; and the dropped bag when thrown off, which needs the loot bag. New work here: the event director, locking doors and the loot bag. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise) and [random trouble](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
+**Revisit (2026-10-29), improvising:** the train fights back after the alarm (doors lock, guards move the strongbox, a guard goes up on the roof); workers who walk the train (guards that walk between cars, as rounds and a whole-train walker, are already built in #51; only non-guard workers are new), such as a conductor and brakeman who raise the alarm but don't fight; scarcity (a few bullets, one smoke) as part of the ammo question; a seeded event director for random trouble, whose roof, curve and tunnel events could be tried earlier on the built roofs; and the dropped bag when thrown off, which needs the loot bag. New work here: the event director, locking doors and the loot bag. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise) and [random trouble](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
 
 **Connection to the career loop:** Phase 3's alert/alarm and M6b's wanted/guard response are the first world-reaction mechanics. At this stage, test that players can see and understand the response; do not assume the law already remembers a particular robbery style or changes train schedules.
 
