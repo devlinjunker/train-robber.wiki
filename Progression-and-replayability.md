@@ -262,7 +262,7 @@ Getting caught could land the outlaw in jail, turning failure into a new situati
 | Way out | How it plays | Builds on | Extra effort |
 | --- | --- | --- | --- |
 | Pay bail | Lose most of the bank, keep the career | Bank (M5), careers (G11b) | Small: a choice on the summary screen |
-| Wait it out | Lose several days; heat and some wanted fade | Day clock (G8), wanted decay (M6b) | Small |
+| Wait it out | Lose several days; wanted may decay according to the rule selected at the M6 gate. Heat is per-robbery and does not persist to decay between days. | Day clock (G8), wanted decay (M6b) | Small |
 | Escape the prison train from inside | Start aboard with no gear: pick a lock, sneak past guards, jump off | Train interiors, guards and sneaking (built), lockpick or key verb | Medium: a prison car layout, starting without gear, and a key or lockpick verb |
 | The gang robs the prison train to free you | Friends ride up and rob the train you're on, while you work from inside | Full multiplayer (step 30), the prison train above | Medium on top of the solo escape |
 
