@@ -123,6 +123,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Revisit (2026-10-29):** besides the loot bag above, a thrown distraction (bottle or rock) and smoke or a broken lantern that blinds a car both build on guard hearing and sight cones. Armoured and decoy cars suit the payroll train. All are rated Small to Medium in [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
+**Revisit (2026-10-29):** random trouble on the train (a guard walking back early, the train lurching, a jammed door, a heavier bag), answered with normal moves or, as a variant to compare, quick-time prompts; both must work in multiplayer. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
+
 ## 13. G9: finding trains
 
 **Review:** Smoke, whistles and track cues should help players find a train while the day clock runs. Later information, rumours and a spyglass may make a particular target worth seeking.

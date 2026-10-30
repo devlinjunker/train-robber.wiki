@@ -11,7 +11,8 @@ For when to revisit each idea, its dependencies and the questions to ask, see [P
 Devlin's working leanings as of 2026-10-28. They guide what to try first; they are not decisions, and playtests can overturn any of them.
 
 - **Structure: open, leaning roguelite.** A career is a run of days on the line, with permadeath and a standard setback both kept as variants. A player could also choose a permadeath career when starting one, like Minecraft's hardcore mode, rather than permadeath being the only rule.
-- **Why people return, in order:** first, an idea for a new plan ("next time let's take the vault without firing a shot"); second, friends, who add more interesting dynamics but are not enough on their own to bring people back; third, a different outlaw to try.
+- **Improvising on the train is the main draw (2026-10-29).** Planning stays small and optional: a quick choice of which train and how to get on, never a required prep phase. Friends mostly want to get to the action, so ideas that create surprises and choices aboard (guard reactions, plans going wrong, the loot bag, Pinkertons, decoy cars) come before planning tools (leads, timetables, a spyglass).
+- **Why people return, in order:** first, a trick or situation to handle better next time, mostly on the train itself ("next time I'll throw the bag to you", "next time I'll smoke the car before they turn"); second, friends, who add more interesting dynamics but are not enough on their own to bring people back; third, a different outlaw to try.
 - **Options before numbers.** Progression should open new plans (tools, information, routes) before it adds stats.
 - **Variety comes from situations and verbs, not random rolls.** A prize left behind, a train slowing at a bend or a locked car does more for replay than a random boon.
 - **The world reacts.** Wanted, guard escalation and pursuits such as the Pinkertons should be readable and escapable, and both quiet and loud play need a way forward.
@@ -279,6 +280,78 @@ From a list of 55 "next time, let's try..." ideas, these are the ones that chang
 | Choose your horse: fast, strong or steady | "Faster horse, fewer bags" | Horse handling and carry values, outfitter (G12) | Small: config differences picked at career start or in town |
 
 Left out as too much work for what they add: uncoupling cars, taking the engine, disguises, night lighting, bounty hunters at camp and rival gangs. Left out as not changing a plan enough: medals, style score and collections.
+
+## Random trouble on the train (2026-10-29)
+
+Devlin: some trouble each robbery should come from the train, not only from the player's mistakes, so there is always something to improvise against. He suggested quick-time events to decide how each one turns out. None of this is decided.
+
+A seeded event director drops one or two surprises into a robbery, each with a short, readable warning. There are two ways a player could answer them, worth comparing:
+
+- **With normal moves (recommended default).** The trouble is a situation, and you answer it with what you already have: run, hide, shoot, throw, jump, go back for the bag. This keeps improvising in the player's hands and fits "variety comes from situations and verbs". Short timing moments appear only for physical actions, like the boarding landing meter does today: grabbing a rail on a bend, ducking a tunnel, catching a thrown bag, jumping a gap between cars.
+- **With quick-time prompts that decide the outcome.** A prompt appears and success or failure decides what happens. It is quicker to read, but it tells the player what to do, so there is less to improvise, and in multiplayer the game must decide whose input counts.
+
+| Event | Answered with normal moves | Timing moment (physical) |
+| --- | --- | --- |
+| The train lurches on a curve while you're on the roof or a platform | Get off the roof, or brace and keep going | Grab a rail, or fall and catch the train again |
+| A tunnel or low bridge ahead while you're on the roof | Climb down in time | Duck, or be knocked off and hurt |
+| A guard walks back early, or a sleeping guard wakes | Hide, run, or deal with him | None |
+| A brakeman climbs onto the roof | Avoid him or get past | None |
+| A car door jams | Find another way: the roof, the next car, a window | None |
+| The bag is heavier than it looked | Drop something, or throw it to a rider | Catching a thrown bag |
+| A passenger reaches for a hidden gun (Phase 4) | Take cover, talk, or fight | None |
+| Your horse spooks while riding alongside | Steer back, or whistle again | None |
+
+**In multiplayer**, trouble happens to whoever is nearest and is answered by whoever is there, solo or together. Timing moments belong to the one player doing the action, and the world never pauses. All inputs go through the game logic, so the server and replays stay in step.
+
+**Effort:** most of these situations are Small to Medium, because they reuse guards, sight cones, roofs and the landing meter. A full quick-time system that decides outcomes, synced in multiplayer, is Medium.
+
+**Switches to test it:** `events.enabled`, `events.perRobbery` (0, 1 or 2), and a variant group `events.response` with `moves` and `qte`, so both answers can be compared.
+
+**Watch for:** each event needs a visible warning, and failing has to make a story, not just a penalty.
+
+**When to revisit:** the Phase 3 plan (step 12), since most events involve guards; the roof, curve and tunnel events could be tried earlier with the sneaking roofs.
+
+### Other ways to make players improvise
+
+Quick-time events are one idea, not a decision. These alternatives make the train itself the problem to improvise against, and each one gives a "next time" thought. Effort is measured against the Roadmap, as above.
+
+| Idea | What the player has to deal with | Why they come back | Builds on | Extra effort |
+| --- | --- | --- | --- | --- |
+| The train fights back during the robbery | After the first alarm, guards lock doors, move the strongbox to another car, or post a guard on the roof | "Next time, hit the strongbox before the alarm" | Heat drives guards (M6b), Phase 3 guard AI | Small to Medium |
+| Shift change at a town | New guards board at the station, and the train changes partway through the robbery | "Get out before the next town" | Towns and the train clock (G6) | Small |
+| Workers who walk the train | A conductor checking tickets, a brakeman on the roofs: not guards, but they raise the alarm if they see you | "Wait for the conductor to pass" | Guard patrols (built) | Small |
+| Your exit goes wrong | The horse arrives on the wrong side, the line crosses a river, or a posse waits at the bend, so you need another way off, such as jumping into the river from a bridge | "Jump at the river next time" | Physical horse (built), terrain and bridges (G10) | Small to Medium |
+| Loot that causes trouble | A strongbox with a bell, marked bills the law can trace, a parcel that's heavier than it looked | "Leave the noisy one" | Loot (built) | Small |
+| A second train passes the other way | A chance to jump across to a richer train mid-robbery | "We could have switched trains" | Two-way trains (G14a) | Medium |
+| Scarcity | A few bullets, one smoke, a carry limit, so you can't solve everything the same way | "Save the smoke for the payroll car" | Carry limit (built), combat (Phase 3) | Small: mostly config |
+| A lawman who remembers you | The guard or lawman who caught you comes back later in the career, tougher and with a grudge | "I'm getting him this time" | Careers (G11b), wanted level | Small to Medium |
+| Show what you missed | After the robbery, the full manifest: the car you never opened, the gold left behind | "That car had the payroll" | Loot (built), summary screen (M5) | Small |
+| A robbery recap | A short timeline of what happened, to retell and share | Friends compare stories | Run logs (built) | Small |
+
+## Setbacks that make you want to do better
+
+A good setback costs time and opportunity, not long-term progress. It should be readable (you can see why it happened), recoverable (there's a way back, often with a story), and scaled to the risk you chose. A harsh rule can be an opt-in variant, as permadeath is.
+
+**Falling or being thrown off the train.** The day design already says being thrown off ends that train only (G8), and health lasts the whole day. Options, compared:
+
+| Option | What you lose | How it feels | Switch |
+| --- | --- | --- | --- |
+| A. Ends that train (current plan) | The rest of this robbery; what's already banked is kept | Mild: try another train today | `outcomePolicy.thrownOff: endTrain` |
+| B. Ends the day | Every train left today | Harsh for a 12-minute day: one slip costs a lot of play. Better as a hardcore variant | `endDay` |
+| C. You drop what you carry beside the track (recommended) | The bag lands by the track. Ride back for it before guards or Pinkertons reach it, or leave it | Turns failure into a chase and a choice, and uses the proposed loot bag | `dropBag` |
+| D. An injury that lasts the day | Health, and maybe speed or aim, for the rest of the day | The next train is riskier, so you play more carefully | Day health (built) |
+
+Recommendation: A plus C plus D. Being thrown off ends that train, your bag lands by the track to recover if you're quick, and the fall costs health that lasts the day. Ending the whole day (B) is a variant for players who want it harder.
+
+**Other setbacks, and what each could cost:**
+
+| What went wrong | Cost that pushes you to do better | Recoverable by |
+| --- | --- | --- |
+| Caught by guards | Jail (bail, wait it out, or escape the prison train) | Paying, waiting, or breaking out |
+| The train reaches town with you aboard | A posse at the station, and a wanted roll | Getting off in time next time |
+| Loud or violent robbery | Guards sharper on that line, Pinkertons at high heat | Lying low, or a quieter approach |
+| Died | Ends the day; with permadeath on, ends the outlaw | A new day, or a new outlaw with a legend poster |
+| Lost the horse | A long walk, or a whistle that takes longer | Stealing a horse, or the next town |
 
 ## Gang play
 
