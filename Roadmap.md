@@ -83,6 +83,8 @@ Phase 2 is the first full run on the mail train.
 - **9c, M6c, tests and the gate:** golden runs on a loop map and on the line, a looter bot over 1,000 loop and 25 line seeds, `tools report --line`, and the gate as six experiments on the line, played in order: town spacing, train length, the bag, reading the clock, heat and guards, the wanted roll, plus an optional seventh: three trains in a row with or without a pick of boons between them, an early read on a roguelite career versus arcade mastery. Version 0.2.6.
 - **9d, the Phase 2 gate, passes** when a full robbery on the line (find, board, loot, get off before the town) is fun enough to play three times in a row. It sets town spacing for G6, cars per train and baseline carry, and measures how many robberies fit in a day for G8.
 
+**Ideas to look into (not scheduled):** show what you missed and a robbery recap on the summary screen, and loot that causes trouble. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
+
 ### Generated maps: the G series
 
 The design is on [A day on the line](A-day-on-the-line), from the [procedural maps options doc](https://claude.ai/artifact/7qncafySjNAx8pW92fVcXg).
@@ -109,6 +111,8 @@ The design is on [A day on the line](A-day-on-the-line), from the [procedural ma
 | G15 | The daily day: a daily seed, a community line, a streak and wanted poster, a share card. Everyone starts the daily at the same wanted level (yours never carries in); an idea is for the day's seed to set it, so some days the law is out in force |
 | G16 | Shared world online: your gang shares one day and camp |
 
+**Ideas to look into (not scheduled):** G6, a guard shift change at towns (needs trains that stop and carry on); G8, what being thrown off costs (end the train, drop the bag by the track, day-long injury); G10, more ways on and off the train (bridge drops, water tower stops, jumping into a river); G11b, a hard final goal for a career, jail, and a lawman who remembers you; G12, rumours that name a prize, leads, horse choice and bail; G13, fog and decoy cars; G14a, jumping across to a passing train. See [Progression and replayability](Progression-and-replayability) and the [roadmap review](Progression-review-by-roadmap).
+
 ### Phase 3: the military payroll train and combat (steps 12 and 17)
 
 Phase 3 adds fighting. Its gate: combat feels good, and the two health models have been compared. There's no Phase 3 plan yet; like Phases 1 and 2, it starts with a plan and a review of its open questions.
@@ -122,9 +126,13 @@ Phase 3 adds fighting. Its gate: combat feels good, and the two health models ha
 
 **Open questions for the Phase 3 plan:** ammo limits (the alpha default is unlimited), knocking guards out as well as killing them, healing items as loot, and how to keep sneaking workable on a train built for fighting.
 
+**Ideas to look into for the Phase 3 plan (not scheduled):** a loot bag you can throw to a rider or drop when thrown off; random trouble on the train, answered with normal moves (quick-time prompts as a variant); the train fighting back after the alarm (locked doors, a moved strongbox); workers who walk the train; a thrown distraction and smoke; armoured and decoy cars; scarcity. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
+
 ### Network test and multiplayer (steps 18, 30 and 31)
 
 Two players on one train over a simple server, with no lobby, straight after Phase 3, and kept working as Phases 4 and 5 add their trains. Full online multiplayer comes later. What's already in place, what's left and the open questions are on [Multiplayer](Multiplayer).
+
+**Ideas to look into (not scheduled):** a friend pinned down on the train, and the gang robbing the prison train to free a jailed friend. See [Progression and replayability](Progression-and-replayability).
 
 ### Graphics upgrade (step 19)
 
@@ -134,6 +142,8 @@ The [art plan](https://claude.ai/code/artifact/eeb02aaf-38e7-4bab-ab38-40892d4ba
 
 - **Phase 4: the passenger hold-up.** Reading passengers by sight, an inspect action, and armed passengers. Gate: judging passengers is a decision, not a chore.
 - **Phase 5: the bank train.** Cracking the vault while guards interrupt. Gate: the minigame holds up under time pressure, and each train clearly favours a different playstyle.
+
+**Ideas to look into (not scheduled):** Phase 4, buying a ticket and robbing the train from the inside; Phase 5, a locked car with the key elsewhere on the train. See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 ### Proposals not yet scheduled
 

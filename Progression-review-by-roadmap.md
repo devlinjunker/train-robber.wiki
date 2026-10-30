@@ -64,6 +64,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Questions:** Can players understand when a train reaches town and plan around it? Are information purchases and richer rumours still separate G12 or later questions? Final timing follows the Phase 2 gate.
 
+**Revisit (2026-10-29):** a guard shift change when the train reaches a town. Today reaching a town ends the robbery, so this only works if trains stop and carry on past towns, the same new work as a water tower stop. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
+
 ### 8. One health bar per day
 
 **Ideas:** Health persisting across a day gives an early robbery consequences for the next one.
@@ -85,6 +87,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 **Possible additional experiment:** Compare the same available mail robbery with and without a simple optional goal, using an existing observable action. Record the chosen approach and player explanation, not just completion. This is not part of the current gate unless separately planned; shooting, vault blasting and unlocking need their respective mechanics first.
 
+**Revisit (2026-10-29):** two cheap additions to the summary screen or Playtests page: show what you missed (the full manifest, the car you never opened) and a short robbery recap to share. Also loot that causes trouble, such as a strongbox with a bell that raises heat. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
+
 ## 10. G7: replays and logs for long runs
 
 **Review:** Plan how future experiments can compare the same seed and record what happened, without requiring the progression systems now.
@@ -105,6 +109,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 - Does continuing feel like an informed risk, and can players read what is at stake?
 - Does a day summary help a player identify a plan for the next in-game day without making a successful day feel incomplete?
 
+**Revisit (2026-10-29):** what falling or being thrown off costs. Recommended: it ends that train, your bag drops by the track to ride back for, and the fall costs health for the rest of the day; ending the whole day is a hardcore setting. See [setbacks](Progression-and-replayability#setbacks-that-make-you-want-to-do-better).
+
 ## 12. Phase 3 plan and review
 
 **Review:** Design combat and guard behavior with both stealth and loud approaches in mind. Consider readable guard reactions, non-lethal versus lethal escalation, alert propagation, cover, distraction and fallback plans. A quiet attempt that goes wrong should leave decisions where possible.
@@ -124,6 +130,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Revisit (2026-10-29):** besides the loot bag above, a thrown distraction (bottle or rock) and smoke or a broken lantern that blinds a car both build on guard hearing and sight cones. Armoured and decoy cars suit the payroll train. All are rated Small to Medium in [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
 **Revisit (2026-10-29):** random trouble on the train (a guard walking back early, the train lurching, a jammed door, a heavier bag), answered with normal moves or, as a variant to compare, quick-time prompts; both must work in multiplayer. See [Progression and replayability](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
+
+**Revisit (2026-10-29), improvising:** the train fights back after the alarm (doors lock, guards move the strongbox, a guard goes up on the roof); workers who walk the train, such as a conductor and brakeman who raise the alarm but don't fight; scarcity (a few bullets, one smoke) as part of the ammo question; a seeded event director for random trouble, whose roof, curve and tunnel events could be tried earlier on the built roofs; and the dropped bag when thrown off, which needs the loot bag. New work here: the event director, locking doors and the loot bag. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise) and [random trouble](Progression-and-replayability#random-trouble-on-the-train-2026-10-29).
 
 ## 13. G9: finding trains
 
@@ -156,6 +164,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Review:** Trains traveling in both directions may create new interception choices and opportunities to miss one target in favor of another.
 
 **Questions:** Can players read direction and timing early enough to act? Does the new choice produce plans rather than confusion or unavoidable waiting? Multiple target types and region choices are tested later.
+
+**Revisit (2026-10-29):** jumping across to a train passing the other way mid-robbery. Needs a jump-between-trains move (Medium). See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
 
 ## 17. Phase 3: military payroll and combat gate
 
@@ -203,6 +213,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 
 **Revisit (2026-10-29):** more ways onto the train that make the land matter: a clear cue for slow bends, dropping onto the roof from a bridge or a cliff over a tunnel, sneaking aboard at a water tower stop, and a log on the track to make your own slow spot (the last two share trains that stop and restart). See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
 
+**Revisit (2026-10-29):** your exit goes wrong: the horse is on the wrong side, a posse waits at the bend, or you jump into a river from a bridge. Needs a land-in-water move. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
+
 ## 21. G11b: saved careers
 
 **Existing scope:** Save a career including its day, position, bank and regional wanted level; permadeath is a variant.
@@ -220,6 +232,8 @@ Do not assume grades, bag recovery or pursuit are automatically part of G10.
 **Possible additional slice:** Compare two distinct starting setups or a couple of choices across days if their underlying behavior is available or separately built. Do not equate different starting numbers with proof that a full character or build system works.
 
 **Revisit (2026-10-29):** a career that ends at a hard final target you're unlikely to beat the first time (a win condition, a record of how far you got, rising difficulty down the line), and jail instead of game over, starting with the cheap ways out: pay bail or wait it out and lose days. See [Progression and replayability](Progression-and-replayability#bigger-ideas-a-hard-goal-varied-boarding-and-jail-2026-10-29).
+
+**Revisit (2026-10-29):** a lawman who remembers you: the one who caught you comes back later in the career, tougher. The career save keeps him. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
 
 ## 22. G12: towns as places
 
@@ -417,5 +431,7 @@ Open frontier scope, PvPvE and monetization remain separate decisions. Legal, pl
 | A hard final goal and jail instead of game over (2026-10-29) | 21-23, 30, 32 |
 | More ways onto the train: bends, bridge drops, water tower, log on the track, ticket as passenger, crate (2026-10-29) | 20, 24, 32 |
 | Distraction, smoke, decoy and armoured cars, fog, named prize, leads, horse choice (2026-10-29) | 12-13, 22, 26 |
+| Improvising: random trouble, the train fighting back, workers, scarcity, exits going wrong, passing trains, shift changes, a lawman who remembers you, what you missed, recaps (2026-10-29) | 7, 9, 12, 16, 20, 21 |
+| Setbacks: what falling, being caught, reaching town, going loud, dying and losing the horse cost (2026-10-29) | 11, 21-23 |
 
 When an idea is actually scheduled, update the roadmap, relevant plan and [Ideas](Ideas) status rather than treating this review map as a build list.
