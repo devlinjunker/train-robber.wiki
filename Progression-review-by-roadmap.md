@@ -58,11 +58,15 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 1. Phase 1: riding and boarding
 
+**Career loop:** Nothing yet. Later steps give the career loop something to remember.
+
 **Ideas:** The physical thrill of riding, boarding and a narrow escape is a foundation for later recovery, pursuit and Rider builds.
 
 **Questions:** Which moments are fun enough to repeat without rewards? Can players understand why a boarding attempt succeeded or failed? Keep the answers in mind when considering horse upgrades or Pinkerton chases later.
 
 ### 2. Phase 2 M1-M4: the first robbery
+
+**Career loop:** The first robbery produces the outcome (loot, heat, who got hurt) that the world later responds to.
 
 **Ideas:** Loot, heat, extraction and the horse create the basic opportunity to make a plan and improvise when it goes wrong.
 
@@ -70,17 +74,23 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 3. Phase 2 sneaking
 
+**Career loop:** Sneaking gives a distinct method the world can remember (quiet vs loud).
+
 **Ideas:** Crouch, cover, roofs and ledges offer alternatives to a direct route and a basis for future stealth objectives and character builds.
 
 **Questions:** Can players notice and deliberately use an alternative route? Does it generate an idea for another attempt? Shooting, disguises and deliberate guard distractions are separate later questions.
 
 ### 4. G0-G3: generated maps and open line
 
+**Career loop:** Nothing yet. Open line gives the world places to react.
+
 **Ideas:** A seeded line can vary riding, timing and where a robbery happens.
 
 **Questions:** Does the variation change decisions, or only scenery? A new seed alone is not a repeat-play hook.
 
 ### 5. G4-G5: chunks, streaming and performance
+
+**Career loop:** Nothing yet. Streaming must be able to hold persistent world changes later.
 
 **Ideas:** A long line supports later careers and regions.
 
@@ -96,6 +106,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 7. G6: towns and timetables
 
+**Career loop:** Timetables and rumours are the likely carrier for the ambition (a named target) and for world response (changed schedules).
+
 **Ideas:** A schedule and town clock can support anticipating a target and choosing where to intercept.
 
 **Questions:** Can players understand when a train reaches town and plan around it? Are information purchases and richer rumours still separate G12 or later questions? Final timing follows the Phase 2 gate.
@@ -103,6 +115,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Revisit (2026-10-29):** a guard shift change when the train reaches a town. Today reaching a town ends the robbery, so this only works if trains stop and carry on past towns, the same new work as a water tower stop. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
 
 ### 8. One health bar per day
+
+**Career loop:** Nothing yet. Health carrying over to a next day is the first small between-day consequence.
 
 **Ideas:** Health persisting across a day gives an early robbery consequences for the next one.
 
@@ -129,6 +143,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 10. G7: replays and logs for long runs
 
+**Career loop:** Logs let a player see how this career differs from the last one, and are the data behind world memory.
+
 **Review:** Plan how future experiments can compare the same seed and record what happened, without requiring the progression systems now.
 
 **Questions:**
@@ -138,6 +154,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 - Can we distinguish a quick retry from a voluntary return on another real-world day without treating either as proof of long-term retention?
 
 ## 11. G8: the day clock
+
+**Career loop:** The day summary is where the world's response and the next-day choice should first be shown.
 
 **Review:** A day contains several train opportunities and one health bar. Consider the push-your-luck choice between securing a haul and pursuing another target; do not assume multiple train types or a shop exist yet.
 
@@ -175,6 +193,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 13. G9: finding trains
 
+**Career loop:** Finding trains can be the ambition's trail (a lead on the target).
+
 **Review:** Smoke, whistles and track cues should help players find a train while the day clock runs. Later information, rumours and a spyglass may make a particular target worth seeking.
 
 **Questions:** Is searching exciting or aimless? Does a player have enough notice to form an interception plan? With only mail trains, what can actually be learned about choosing different targets? Telling train types apart and spyglass design wait for G13.
@@ -193,6 +213,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 15. Day gate
 
+**Career loop:** Test whether players name a goal for tomorrow without being prompted.
+
 **Existing gate:** Is the day the right length, and are finding a train and making camp fun?
 
 **Additional questions:** After several robberies and a camp choice, can players name what they want to do on the next in-game day? Do they voluntarily continue? Does a more valuable opportunity feel tempting without making a successful day feel like a failure?
@@ -201,6 +223,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 16. G14a: passing loops and trains both ways
 
+**Career loop:** Nothing yet. Both-way trains widen the choices.
+
 **Review:** Trains traveling in both directions may create new interception choices and opportunities to miss one target in favor of another.
 
 **Questions:** Can players read direction and timing early enough to act? Does the new choice produce plans rather than confusion or unavoidable waiting? Multiple target types and region choices are tested later.
@@ -208,6 +232,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Revisit (2026-10-29):** jumping across to a train passing the other way mid-robbery. Needs a jump-between-trains move (Medium). See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
 
 ## 17. Phase 3: military payroll and combat gate
+
+**Career loop:** Combat outcomes should leave marks the world can remember (a hurt guard, a bounty).
 
 **Existing gate:** Does combat feel good, and how do the health and downed variants compare?
 
@@ -224,6 +250,8 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 18. Two-player network test
 
+**Career loop:** Check whether the shared goal and shared consequences work for two players.
+
 **Existing scope:** Two players on one train through a simple server; keep the test working as new trains arrive. It is not full multiplayer.
 
 **Review:** Observe whether one player draws attention while the other loots or whether players naturally help one another escape. The pinned-down-friend idea is a strong future test, but rescue, dropped-bag recovery and shared progression are not promised by the network test.
@@ -234,11 +262,15 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ## 19. Live 3D graphics
 
+**Career loop:** Nothing for the career loop.
+
 **Review:** Preserve the readability on which plans and stories depend as the renderer changes.
 
 **Questions:** Can players see guards, cover, exits, loot, train direction and a friend's position clearly enough to choose? Does the planned combat readability re-check reveal new ambiguity? This is not a request for new progression mechanics.
 
 ## 20. G10: land worth riding and map edges
+
+**Career loop:** Nothing yet. Distance supports pushing deeper down the line later.
 
 **Review:** Readable slow spots, terrain and set pieces can make where to intercept, escape or recover loot matter. A pursuit through the landscape is a later candidate.
 
@@ -321,6 +353,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 
 ## 24. Phase 4: passenger hold-up
 
+**Career loop:** A hold-up is a candidate for a reputation-changing choice and a world response.
+
 **Existing gate:** Is judging passengers a decision rather than a chore?
 
 **Review:** Passenger cues and armed passengers make room to reconsider a Talker, bluff or disguise, quiet versus loud hold-ups, and objectives that encourage different approaches. These are possibilities, not automatic Phase 4 scope.
@@ -337,6 +371,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 
 ## 25. Phase 5: bank train
 
+**Career loop:** The bank train is the natural candidate for a rare conditional heist, the 'cannot always do it' ingredient.
+
 **Existing gate:** Does vault cracking hold up under pressure, and does each train favor a distinct playstyle while other approaches still work?
 
 **Review:** A visible locked car, a key elsewhere, a vault interrupted by guards, heavy loot left behind and alternative tools could generate memorable plans. The baseline vault minigame is planned; a key hunt, lockpick, dynamite, loot transfer and recovery are separate later possibilities.
@@ -352,6 +388,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 
 ## 26. G13: regions and telling trains apart
 
+**Career loop:** Regions give the world a place to respond differently (local bounties, reputation).
+
 **Review:** Regions and visible train types can make new opportunities, rumours, timetables, spyglass information, rare finds and job choices matter. A new landscape should influence a plan, not just its appearance.
 
 **Questions:**
@@ -366,11 +404,15 @@ Compare available variants on the same seeds where practical. Small samples and 
 
 ## 27. G14b: forks in the line
 
+**Career loop:** Forks are a between-day choice: which way to go next.
+
 **Review:** A fork could make choosing a region, its train opportunities and associated risks part of a career's identity.
 
 **Questions:** Can players make an informed choice about where a branch leads? Do branches support different ambitions or builds without permanently locking players out of core play? Can a new career offer a different route without replaying a long mandatory opening?
 
 ## 28. Choosing-a-train gate
+
+**Career loop:** Ask whether the player's pick reflects their ambition, not only the train.
 
 **Existing gate:** Is choosing between train types fun?
 
@@ -382,6 +424,8 @@ Compare available variants on the same seeds where practical. Small samples and 
 - If different tools or character setups have been separately built, do they change the choice and execution? If not, leave that question open.
 
 ## 29. G15: the daily day and gate
+
+**Career loop:** Real-world return test: does the ambition, the world response or the choice bring players back the next day?
 
 **Existing gate:** Do people come back tomorrow and bring friends? The current design has a common daily seed and shared starting wanted level; the exact daily experience remains subject to design and playtest.
 
@@ -400,6 +444,8 @@ Daily access, attempts and paid/friend access rules should be checked against th
 
 ## 30. Full online multiplayer
 
+**Career loop:** Shared ambition and shared consequences for a gang across days.
+
 **Review:** Revisit the social high and systems that the early two-player test could not answer: lobbies, saves, gang rewards, optional roles, shared planning and friends with different availability or progress.
 
 **Questions:**
@@ -417,6 +463,8 @@ AI rivals and PvPvE are optional separate directions; they are not required to v
 
 ## 31. G16: shared world online
 
+**Career loop:** A shared world lets one gang's actions change another's world, the optional human-rivalry ingredient.
+
 **Existing direction:** A gang shares one day and camp.
 
 **Review:** Revisit gang decisions on the line, a shared camp or hideout, who follows which train and how pursuit or recovery works across locations.
@@ -424,6 +472,8 @@ AI rivals and PvPvE are optional separate directions; they are not required to v
 **Questions:** How does a group pick a camp or route without leaving individuals idle? Can players split up and reunite fairly under one day clock? If pursuers or loot recovery are separately added, can each player understand their own risks? Is a permanent hub, moving camp or lighter interface appropriate to an endless line?
 
 ## 32. After the prototype: later trains and deeper progression
+
+**Career loop:** Revisit whether the career loop is enough or whether deeper progression is needed.
 
 The order here is not set. These are **separate future reviews**, not a list that all needs to be built. Use evidence from the earlier gates to choose the next small test.
 
