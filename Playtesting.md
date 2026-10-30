@@ -47,7 +47,6 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | --- | --- | --- |
 | [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)) | The baseline everything else is compared with |
 | [`medium-run`](https://devlinjunker.github.io/train-robber/?preset=medium-run) | `countdown.scale` 4 (a 10-minute run on the mail train) and `loot.densityScale` 4 | Short run against medium run (the Phase 2 gate) |
-| [`no-time-aboard-heat`](https://devlinjunker.github.io/train-robber/?preset=no-time-aboard-heat) | `heat.sources.timeAboardPerSec` 0, so heat rises only from what you do | Should heat creep up just for being aboard? |
 | [`long-train`](https://devlinjunker.github.io/train-robber/?preset=long-train) | 6 mail cars, side doors on at most 2 of them (`maxSideDoorCars`), `loot.densityScale` 0.7. The countdown is unchanged: add `&set=countdown.scale=4` for a longer run | Does a longer train fill a longer run? |
 | [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
 | [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
@@ -82,7 +81,7 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 
 ### Values you can change
 
-Every number and switch in `base/game.json` can be tried for one session with `?set=path=value`, on top of the preset, or changed for good in `base/game.json` (see [Changing a value](#changing-a-value)). These are the ones worth trying now. Repeat `set` for several, for example `?set=countdown.scale=2&set=heat.heatDrainFactor=0`.
+Every number and switch in `base/game.json` can be tried for one session with `?set=path=value`, on top of the preset, or changed for good in `base/game.json` (see [Changing a value](#changing-a-value)). These are the ones worth trying now. Repeat `set` for several, for example `?set=countdown.scale=2&set=heat.sources.lootTaken=2`.
 
 **Run, countdown and heat**
 
@@ -92,9 +91,8 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `countdown.startsAt` | `commit` | `boarding` holds the clock until you land aboard. |
 | `countdown.enabled` | true | `false` turns the countdown off, so runs never expire. |
 | `countdown.graceSec` | 3 | Extra time to jump when the clock hits 0 while your horse is alongside and you stand at a door on its side. |
-| `countdown.lineClock` | `town` | On an open line, `town` makes the clock your train's time to reach the next town (or the end of the line), and heat does not speed it up. `fixed` gives the train's normal clock that heat drains, as on a loop. Loops ignore it. |
-| `heat.heatDrainFactor` | 1 | How much heat speeds up the countdown: it drains at 1 + this × heat/100, so 1 means twice as fast at full heat. 0 turns the speed-up off. |
-| `heat.sources.timeAboardPerSec` | 0.33 | Heat added per second aboard (about +1 every 3 s). 0 turns it off, like the `no-time-aboard-heat` preset. |
+| `countdown.lineClock` | `town` | On an open line, `town` makes the clock your train's time to reach the next town (or the end of the line). Heat does not speed it up. `fixed` gives the train's normal clock; loops use the fixed clock. |
+| `heat.sources.lootTaken` | 2 | Heat added per item taken. Heat also comes from other actions such as alarms, being spotted and violence; it does not rise just for being aboard. |
 | `heat.sources.lootTaken` | 1 | Heat added per item taken. |
 | `commit.cancelInPlace` | true | Esc while you're still on your horse ends the run where you are, not back at the spawn. The train you left won't commit again on its own until you ride out of range (E still works), and recommitting to it picks up where you left off: same clock, heat, health, jump count and meter. Aboard, Esc still sends you to the spawn. `false` = Esc always goes to the spawn. |
 | `health.scope` | `day` | `day`: one health bar for the whole day. Robberies don't refill it, and dying ends the day: back at the spawn, full health, the day number goes up. A page reload is a new day. `run`: health refills every time you commit, and riding into things off a robbery is free. |

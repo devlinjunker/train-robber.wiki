@@ -54,7 +54,7 @@ M6's answer feeds G6, which feeds G8. The robbery time sets town spacing. Town s
 
 ### Why this order
 
-- **G7 and G8 come before Phase 3.** G8 re-tests M6's robbery time against a whole day, and Phase 3 changes what heat does on the line, so it's better designed once a day exists. The Phase 3 plan is written alongside them, since the two barely depend on each other.
+- **G7 and G8 come before Phase 3.** G8 re-tests M6's robbery time against a whole day. M6 changes heat from a clock effect to guard behavior and a wanted roll; Phase 3 adds combat and its interaction with guards. The Phase 3 plan is written alongside G7 and G8, since the two barely depend on each other.
 - **Finding trains (G9) comes before Phase 3, but telling train types apart doesn't.** The hunt against the day clock works with mail trains alone. Telling types apart needs several types, and the 3D graphics will make them much easier to read from outside, so it moves to G13.
 - **Camps (G11a) come right after finding trains,** because choosing a camp and racing the dusk to it is part of the day. The first version picks from a few seeded spots; G10's land later turns it into a real search. Saved careers (G11b) stay before Phase 4, since several days in one sitting don't need a save.
 - **Trains both ways (G14a) come after the day gate.** The gate first checks the hunt with one-way trains; forks wait for regions, where they lead somewhere different.
