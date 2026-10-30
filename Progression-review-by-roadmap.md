@@ -58,15 +58,11 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 1. Phase 1: riding and boarding
 
-**Career loop:** Nothing yet. Later steps give the career loop something to remember.
-
 **Ideas:** The physical thrill of riding, boarding and a narrow escape is a foundation for later recovery, pursuit and Rider builds.
 
 **Questions:** Which moments are fun enough to repeat without rewards? Can players understand why a boarding attempt succeeded or failed? Keep the answers in mind when considering horse upgrades or Pinkerton chases later.
 
 ### 2. Phase 2 M1-M4: the first robbery
-
-**Career loop:** The first robbery produces the outcome (loot, heat, who got hurt) that the world later responds to.
 
 **Ideas:** Loot, heat, extraction and the horse create the basic opportunity to make a plan and improvise when it goes wrong.
 
@@ -74,23 +70,17 @@ These are context and review hooks, not requests to reopen completed work. See t
 
 ### 3. Phase 2 sneaking
 
-**Career loop:** Sneaking gives a distinct method the world can remember (quiet vs loud).
-
 **Ideas:** Crouch, cover, roofs and ledges offer alternatives to a direct route and a basis for future stealth objectives and character builds.
 
 **Questions:** Can players notice and deliberately use an alternative route? Does it generate an idea for another attempt? Shooting, disguises and deliberate guard distractions are separate later questions.
 
 ### 4. G0-G3: generated maps and open line
 
-**Career loop:** Nothing yet. Open line gives the world places to react.
-
 **Ideas:** A seeded line can vary riding, timing and where a robbery happens.
 
 **Questions:** Does the variation change decisions, or only scenery? A new seed alone is not a repeat-play hook.
 
 ### 5. G4-G5: chunks, streaming and performance
-
-**Career loop:** Nothing yet. Streaming must be able to hold persistent world changes later.
 
 **Ideas:** A long line supports later careers and regions.
 
@@ -115,8 +105,6 @@ These are context and review hooks, not requests to reopen completed work. See t
 **Revisit (2026-10-29):** a guard shift change when the train reaches a town. Today reaching a town ends the robbery, so this only works if trains stop and carry on past towns, the same new work as a water tower stop. See [Progression and replayability](Progression-and-replayability#other-ways-to-make-players-improvise).
 
 ### 8. One health bar per day
-
-**Career loop:** Nothing yet. Health carrying over to a next day is the first small between-day consequence.
 
 **Ideas:** Health persisting across a day gives an early robbery consequences for the next one.
 
