@@ -11,12 +11,12 @@ A map is one Tiled file, `packages/content/maps-src/<id>.tmj`. `npm run maps` tu
 
 The fastest way to a new map is to copy one that is close to what you want. The copy keeps the layers, the zone tileset and the properties already set up.
 
-1. Copy a source file, for example `cp packages/content/maps-src/tight-loop.tmj packages/content/maps-src/my-map.tmj`.
+1. Copy a source file, for example `cp packages/content/maps-src/alpha-flats.tmj packages/content/maps-src/my-map.tmj`.
 2. Run `npm run maps:watch` in one terminal and `npm run dev` in another.
 3. Open `my-map.tmj` in Tiled. Every save rebuilds the map, and the browser reloads.
 4. Play it at `http://localhost:5173/?map=my-map`. Add `&view=topdown` to start in the top-down view with the map overlay on, which shows zones, the track's control points and the baked curve.
 
-`alpha-flats` is the plainest starting point (one stadium loop, almost no obstacles, no scenery). `big-country` shows several routes and trains on an 800 × 400 map, and `tight-loop` is a small example of every kind of scenery, including a river with a bridge. `canyon-run` has mesas and hills (see Elevation below).
+`alpha-flats` is the plainest starting point (one stadium loop, almost no obstacles, no scenery), and `rock-cut` is the same loop with rocks beside one straight. The older example maps (`big-country` with several routes, `tight-loop` with every kind of scenery, `canyon-run` with mesas and hills) were dropped in [#88](https://github.com/devlinjunker/train-robber/pull/88); they are still in the repo history if you want a worked example, and generated maps (`?map=gen`, `?map=line`) make their own scenery and elevation.
 
 ## Starting from an empty file
 
@@ -77,7 +77,7 @@ Keep parallel tracks at least 16 tiles apart (centre to centre) so the cars and 
 
 ## Junctions (track that loops share)
 
-Use this when two loops should share a stretch of track and trains should choose between them. Maps without it keep working unchanged. big-country is the example (open `packages/content/maps-src/big-country.tmj`).
+Use this when two loops should share a stretch of track and trains should choose between them. Maps without it keep working unchanged. The map builder still supports junctions, but no built map uses them since [#88](https://github.com/devlinjunker/train-robber/pull/88) dropped `big-country` (its `.tmj` is in the repo history).
 
 1. **Draw segments.** On the `track` layer, draw each stretch between two junctions as an open polyline and give it a string property `segment` (its id, e.g. `main-north`). Where segments should join, put their end points within half a tile of each other; snap to grid makes this easy. Each place where segment ends meet becomes a junction.
 2. **Line branches up.** Where a branch leaves or joins, put its second (or second-last) point roughly in line with the track it joins, within 25 degrees. The build makes the track pass through the junction smoothly.

@@ -14,7 +14,7 @@ How to play a build, switch between variants, change tuning values, and record w
 | `v` | `?v=throttleModel:hold` | Swaps one group's variant. Repeat it for several groups. See [Variant groups](#variant-groups). |
 | `set` | `?set=countdown.scale=4` | Sets any number or switch in `game.json` by its path, on top of the preset. Repeat it for several values, for example `?set=loot.densityScale=2&set=verbs.search.timeScale=1.5`. See [Values you can change](#values-you-can-change). |
 | `seed` | `?seed=abc123` | Fixes the seed so a run can be repeated (the same seed and run number give the same cars and loot). Without one the page picks a random seed. |
-| `map` | `?map=big-country` | Picks a built map from `packages/content/base/maps` (see [Maps](#maps)). `?map=gen` builds a new map from the seed instead (see [Generated maps](#generated-maps)), and `?map=line` builds an open railway from the seed (see [Open line](#open-line)). Without `map` the game opens on the open line (`line`). Experiment Play links and PR test links name `alpha-flats` when they test one mechanic. |
+| `map` | `?map=rock-cut` | Picks a built map from `packages/content/base/maps` (see [Maps](#maps)). `?map=gen` builds a new map from the seed instead (see [Generated maps](#generated-maps)), and `?map=line` builds an open railway from the seed (see [Open line](#open-line)). Without `map` the game opens on the open line (`line`). Experiment Play links and PR test links name `alpha-flats` when they test one mechanic. |
 | `view` | `?view=topdown` | Starts in the top-down debug view instead of the isometric one (V switches either way). |
 | `runZoom` | `?runZoom=1.4` | The zoom locked in from commit to run end (default 1 in iso, 1.75 top-down). |
 | `runZoomRange` | `?runZoomRange=0` | How far the zoom keys can move the run zoom either side (default 0.3; 0 locks it). |
@@ -57,14 +57,14 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 
 | Preset | What it sets | Question it tests |
 | --- | --- | --- |
-| [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)). Per map: on `alpha-flats` every train is a mail train (`trainMix: all-mail`), and `tight-loop`, `long-sweep`, `canyon-run`, `big-country` and `big-country-parallel` keep 3-car trains (6 cars broke the tighter loops and junctions) | The baseline everything else is compared with |
+| [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)). Per map: on `alpha-flats` every train is a mail train (`trainMix: all-mail`) | The baseline everything else is compared with |
 | [`medium-run`](https://devlinjunker.github.io/train-robber/?preset=medium-run) | `countdown.scale` 4 (a 10-minute run on the mail train) and `loot.densityScale` 4 | Short run against medium run (the Phase 2 gate) |
 | [`long-train`](https://devlinjunker.github.io/train-robber/?preset=long-train&map=alpha-flats) | 6 mail cars (now the default too, since PR #80), side doors on at most 2 of them (`maxSideDoorCars`), `loot.densityScale` 0.7. The countdown is unchanged: add `&set=countdown.scale=4` for a longer run | Does a longer train fill a longer run? |
 | [`no-time-aboard-heat`](https://devlinjunker.github.io/train-robber/?preset=no-time-aboard-heat&map=alpha-flats) | `heat.sources.timeAboardPerSec` 0: heat no longer rises just for being aboard | Should time aboard raise heat? |
 | [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
 | [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
 | [`doors-both-sides`](https://devlinjunker.github.io/train-robber/?preset=doors-both-sides) | Every mail car uses `mail-car-a`, which has side doors on both sides | Restricted doors against doors everywhere |
-| [`map-trains`](https://devlinjunker.github.io/train-robber/?preset=map-trains) | `trainMix: map`: only the trains the map lists (one mail train on `alpha-flats`, four on `big-country`) instead of the default mix with decoys | Are blank decoy trains interesting? |
+| [`map-trains`](https://devlinjunker.github.io/train-robber/?preset=map-trains) | `trainMix: map`: only the trains the map lists (one mail train on `alpha-flats`) instead of the default mix with decoys | Are blank decoy trains interesting? |
 | [`heat-only`](https://devlinjunker.github.io/train-robber/?preset=heat-only) | `guardCatch: heat-only`: guards only raise heat, never chase or throw you off | What should an alert guard do before there is combat? |
 | [`no-boost`](https://devlinjunker.github.io/train-robber/?preset=no-boost) | `handlingModel: arcade`: no horse boost, and its meter is hidden | Is the horse boost worth having? |
 | [`spill-heaviest`](https://devlinjunker.github.io/train-robber/?preset=spill-heaviest) | `mountSpill: heaviest`: a good mount drops your heaviest item | What should a good mount cost? |
@@ -139,7 +139,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 
 | Path | Default | What it does |
 | --- | --- | --- |
-| `trains.mail-express.carCount`, `trains.blank.carCount` | 6 | Cars between the engine and the caboose. 6 since PR #80; `alpha-default` keeps 3 on `tight-loop`, `long-sweep`, `canyon-run`, `big-country` and `big-country-parallel`. |
+| `trains.mail-express.carCount`, `trains.blank.carCount` | 6 | Cars between the engine and the caboose (6 since PR #80). |
 | `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
 | `trains.mail-express.speedTilesPerSec`, `trains.blank.speedTilesPerSec` | 9 | Train speed in tiles per second. |
 | `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
@@ -459,20 +459,14 @@ On the open line new ground is built a little at a time over several frames, rea
 
 ## Maps
 
-Every map has a closed `main` route, and the rider starts mounted and stopped at `playerSpawn`. Without a train list, one blank train loops on `main`. A map can list its own trains instead: in Tiled, give a track object an int property `trains` (how many, spaced evenly round it) and optionally `trainType` (default `blank`). `big-country` does this. Trains never switch between routes yet. Without `?map=` the game opens on the open line (`line`); `alpha-flats` is the default for experiments, PR test links and replays of old logs. The others exist to see how the loop's shape, its length and the ground near it change riding and boarding. Trains have 6 cars on `alpha-flats`, `rock-cut` and the generated maps, and 3 on the other loops.
+Every map has a closed `main` route, and the rider starts mounted and stopped at `playerSpawn`. Without a train list, one blank train loops on `main`. A map can list its own trains instead: in Tiled, give a track object an int property `trains` (how many, spaced evenly round it) and optionally `trainType` (default `blank`). Trains never switch between routes yet. Without `?map=` the game opens on the open line (`line`); `alpha-flats` is the default for experiments, PR test links and replays of old logs. `rock-cut` is for fall tests. The older loops (`tight-loop`, `long-sweep`, `canyon-run`, `big-country`, `big-country-parallel`) were dropped in PR #88, since playtests only use `alpha-flats` and the open line.
 
 | Map | Size | Loop | What it tests |
 | --- | --- | --- | --- |
 | [`alpha-flats`](https://devlinjunker.github.io/train-robber/?map=alpha-flats) | 400 × 200 | 731 tiles, about 81 s | The baseline stadium: two 240-tile straights, radius-40 U-turns, open ground below the bottom straight. |
-| [`tight-loop`](https://devlinjunker.github.io/train-robber/?map=tight-loop) | 400 × 200 | 403 tiles, about 45 s | A short stadium with 120-tile straights and radius-26 U-turns: more time in the curves, and a missed train is back in half the time. A boulder field and two mud flats sit between the spawn and the bottom straight. |
-| [`long-sweep`](https://devlinjunker.github.io/train-robber/?map=long-sweep) | 400 × 200 | 811 tiles, about 90 s | An irregular loop with gentle curves (radius 48 to 50) and an S-bend dent on the bottom side around a lake, so the train passes the spawn pocket on three sides. |
-| [`canyon-run`](https://devlinjunker.github.io/train-robber/?map=canyon-run) | 400 × 200 | 748 tiles, about 83 s | An irregular loop with a radius-25 hairpin and a kink, and a bottom straight that runs between two rock walls 9 tiles either side of the track. You ride in through gaps in the outer wall, past mud and a creek. |
-| [`big-country`](https://devlinjunker.github.io/train-robber/?map=big-country) | 800 × 400 | main 1,767 tiles (~197 s), west 793 (~88 s), east 730 (~81 s) | Twice the width and height of `alpha-flats`, to judge map size, and four trains at once: two on the long `main` loop and one each on two inner loops. The inner loops run 16 tiles inside the main line, then split away around the lakes, so you can ride between two tracks or pick the train going your way. A rock ridge with two passes lies between the spawn and the track. |
 | [`rock-cut`](https://devlinjunker.github.io/train-robber/?map=rock-cut&preset=fall-test) | 400 × 200 | as `alpha-flats` | The `alpha-flats` loop with rocks along the **inside** of the top straight, for testing falls: step out onto the inside ledge there and a rock knocks you off within a few seconds. The outside of the loop is clear to ride beside. |
 
-Layouts (track in red, the white dot is where the train starts, the red dot is the spawn; grey is blocked, blue water, brown mud): [alpha-flats](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/alpha-flats.png), [tight-loop](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/tight-loop.png), [long-sweep](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/long-sweep.png), [canyon-run](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/canyon-run.png), [big-country](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/big-country.png).
-
-On the four new maps, the track runs past stretches of mud and boulders right beside it, one side at a time: mud in the lane halves the horse's speed (slower than the train), so pick the open side or weave between the rocks while you match speed. A few stretches squeeze both sides with rocks 6 tiles out, leaving a 3-tile lane between car and rock. Every stretch leaves at least one side open.
+Layout (track in red, the white dot is where the train starts, the red dot is the spawn; grey is blocked, blue water, brown mud): [alpha-flats](https://github.com/devlinjunker/train-robber/blob/main/docs/maps/alpha-flats.png).
 
 #### Testing falls off the train
 

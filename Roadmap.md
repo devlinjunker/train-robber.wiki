@@ -30,6 +30,7 @@ One line per step, in the order they're planned. Steps marked "alongside" can ru
 | 7k | Fix the jagged ground strip between cars and mesas | Done ([#84](https://github.com/devlinjunker/train-robber/pull/84)) | |
 | 7l | Make what a good mount cost readable, and widen the mount meter | In review ([#81](https://github.com/devlinjunker/train-robber/pull/81)) | |
 | 7m | A roof fall costs all the loot; close finished experiments | Done ([#87](https://github.com/devlinjunker/train-robber/pull/87)) | |
+| 7n | Drop the old loop maps: keep alpha-flats, rock-cut and the line | Done ([#88](https://github.com/devlinjunker/train-robber/pull/88)) | |
 | | **The outlaw's life** | | |
 | 8 | Stakes: loot rides in the saddlebag until you make camp off the line; throw-offs hurt; wanted pays | In review ([#72](https://github.com/devlinjunker/train-robber/pull/72)) | |
 | 9 | Roguelite life: permadeath, three tickets out, wanted posters, top lives | In review ([#73](https://github.com/devlinjunker/train-robber/pull/73), on #72) | 8 |
