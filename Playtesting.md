@@ -73,6 +73,9 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`big-windows`](https://devlinjunker.github.io/train-robber/?preset=big-windows) | Every mail car is one of the big-window layouts: `mail-car-d` (doors both sides, six-wide windows at each end) or `mail-car-e` (right door only, nearly all window) | Is being spotted through a window easy to read? |
 | [`roof-edge-test`](https://devlinjunker.github.io/train-robber/?preset=roof-edge-test) | `playtest.edgeGuards` on: 2 mail cars and 2 guards, the first standing on the first mail car's left ledge (2 tiles from its front, looking back) and the second on that car's rear platform (looking forward); ladders on every car; all-mail trains | Does the middle of a roof feel safe and its edge risky? |
 | [`fall-test`](https://devlinjunker.github.io/train-robber/?map=rock-cut&preset=fall-test) | All-mail trains with a ladder on every car (`outside.roof.ladderCarShare` 1), so you can climb up and fall off a roof straight away. Use it with `?map=rock-cut` | What should falling off the train cost? (see [Testing falls off the train](#testing-falls-off-the-train)) |
+| [`guards-home`](https://devlinjunker.github.io/train-robber/?preset=guards-home&map=alpha-flats) | `ai.rounds.share` 0 and `ai.rounds.walkerChance` 0: every guard stays in its own car, as before PR #51 | Do guards walking between cars make a robbery better? |
+| [`train-walker`](https://devlinjunker.github.io/train-robber/?preset=train-walker&map=alpha-flats) | Builds on `long-train`: every train has one walker (a guard who walks every guarded car end to end) and no rounds | Is a whole-train walker readable and fair? |
+| [`start-aboard`](https://devlinjunker.github.io/train-robber/?preset=start-aboard&map=alpha-flats) | All-mail trains, and the first run begins standing in a side door of the first guarded car (`playtest.startAboard`) | For testing guards without boarding first |
 | [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) | `trainClock: fixed-countdown`: on an open line the run gets the train's normal countdown that heat drains, as on a loop, and the end of the line still ends the run | Should the run's clock be a fixed countdown or the time to the next town? (Decided in the PR #47 playtest: next-town) |
 | [`wanted-3`](https://devlinjunker.github.io/train-robber/?preset=wanted-3&map=alpha-flats) | `wanted.forceLevel` 3 (practice: saves nothing) | How does a high wanted level play? |
 
@@ -119,6 +122,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `collision.offRunMinImpactTilesPerSec` | 6 | With `health.scope` `day`, a crash while you're not robbing a train only hurts from this closing speed (tiles/s), and then costs the same as during a robbery. Slower bumps and scrapes are free. |
 | `playtest.quickRetry`, `playtest.quickRetryGapTiles` | true, 60 | Quick retry on R, and how far behind the train it puts you. |
 | `playtest.debugHeatStep` | 10 | Heat the H key adds. 0 turns H and Shift+H off. |
+| `playtest.startAboard` | false | The first run begins standing in a side door of the first guarded car (preset `start-aboard`). |
 | `playtest.edgeGuards` | false | Puts the first guard on its car's left ledge and the second on that car's rear platform, on watch (preset `roof-edge-test`). |
 
 **Loot and searching**
@@ -234,6 +238,15 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `trains.mail-express.guards.perCar` | 0.67 | Guards per car that has guard spawns (about 2 per 3 cars). |
 | `trains.mail-express.guards.base` | 0 | Guards added on top of `perCar`. |
 | `ai.guardsEnabled` | true | `false` takes every guard off every train (the `guards: none` variant). |
+| `ai.rounds.share` | 0.5 | Share of guards with a patrol route that walk rounds: through the end doors and over the platforms and couplings (never the ledges) to a stop in the next car and back. |
+| `ai.rounds.reachCars` | 1 | How many cars each way rounds go. |
+| `ai.rounds.walkerChance` | 0.5 | Chance a train has one walker who covers the whole train, end to end. |
+| `ai.rounds.pauseSec` | 5 | Pause at each stop. |
+| `ai.rounds.walkerSpeedTilesPerSec` | 1.5 | The walker's pace (the same as a patrol). Faster read as too fast in the PR #51 playtest. |
+| `trains.mail-express.guards.rounds.*` | (unset) | Per-train override of `share`, `reachCars` and `walkerChance`. |
+| `ai.talk.enabled` | true | Two guards who meet stop to talk for a while, with a speech bubble, and see less far meanwhile (`ai.talk.sightScale`). |
+| `ai.talk.rangeTiles`, `ai.talk.durationSec`, `ai.talk.cooldownSec` | 2.5, 5, 20 | How close guards must be to start talking, how long they talk, and the wait before a guard talks again. |
+| `ai.talk.sightScale` | 0.5 | A talking guard's sight range as a share of its normal range. |
 | `ai.sight.rangeTiles` | 10 | How far guards see. |
 | `ai.sight.coneHalfAngleDeg` | 55 | Half the width of the sight cone (a 110° cone). |
 | `ai.noise.walkRadiusTiles`, `ai.noise.runRadiusTiles` | 1.5, 5 | How far your footsteps carry when walking or running. |
@@ -246,7 +259,8 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `ai.chaseSpeedTilesPerSec` | 4 | How fast an alert guard chases you. |
 | `ai.catchRangeTiles` | 0.8 | How close a guard gets to throw you off. |
 | `ai.thrownOffLootShare` | 1 | Share of carried items lost when a guard throws you off, picked at random: all of it by default, with ALL LOOT LOST over your head. 0 keeps everything. |
-| `ai.fellLootShare` | 0.5 | Share of carried items lost in a fall (a rock off a ledge, a bad roof jump or a slip). |
+| `ai.fellLootShare` | 0.5 | Share of carried items lost when a rock knocks you off a ledge. |
+| `ai.roofFallLootShare` | 1 | Share of carried items lost in a roof fall (a bad gap jump or a slip): all of it by default, with ALL LOOT LOST over your head (PR #87, after issue #85). |
 | `ai.sight.ledgeRangeTiles` | 30 | How far a guard standing on a ledge sees along it (the whole length of a car). |
 | `ai.noise.stumbleRadiusTiles` | 5 | How far a landing or mount stumble carries while it lasts, even standing still. |
 | `ai.suspiciousApproach` | true | A suspicious guard walks over to where it saw or heard you instead of standing and staring. |
@@ -463,7 +477,7 @@ On the four new maps, the track runs past stretches of mud and boulders right be
 #### Testing falls off the train
 
 - `?map=rock-cut&preset=fall-test` together: rocks to knock you off a ledge, and a ladder on every car so you can fall off a roof (a short jump between cars, or a slip on a curve) straight away. The **What falling off the train costs** experiment (`fall-cost`) on the Playtests page uses them as its base.
-- Every fall costs failure damage and `ai.fellLootShare` of your loot (half by default), and the doors stay open. A roof fall also alerts the guards in that car and the next one; a rock fall does not.
+- Every fall costs failure damage and the doors stay open. A roof fall loses all your loot (`ai.roofFallLootShare` 1); a rock knocking you off a ledge loses half (`ai.fellLootShare` 0.5). [Compare roof falls at half](https://devlinjunker.github.io/train-robber/?map=rock-cut&preset=fall-test&set=ai.roofFallLootShare=0.5). A roof fall also alerts the guards in that car and the next one; a rock fall does not.
 - Dropping off a roof onto the platform or coupling keeps your loot, but every guard in the car you land on comes to check (`outside.roof.fallAlert.landedCar`).
 
 The loop times are at the blank train's 9 tiles per second. The radii are as drawn; the baked spline is a little tighter where a curve meets a straight (`npm run maps` prints the tightest one), and `packages/tools/test/all-maps.test.ts` keeps every map's tightest curve at 17 tiles or more, keeps rock and water off the cars and one side of the track open to ride beside, and checks the track can be reached from the spawn.
