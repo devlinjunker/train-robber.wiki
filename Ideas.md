@@ -125,6 +125,7 @@ All from Devlin, 2026-10-18. Details, first-pick values and the open questions (
 | Online multiplayer with a gang of friends | Medium | Open | [requirements: Vision and pillars](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#vision-and-pillars), [design: Multiplayer](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md#multiplayer-gang-play) |
 | Gamepad support | Medium | Open | [requirements: Technical](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#technical-and-non-functional-requirements), [design: Mobile browsers](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md#mobile-browsers) |
 | An in-game panel for switching variants (URL only in Phase 1) | Medium (Phase 2 uses preset links instead) | Declined: preset links on the [Playtesting](Playtesting) page instead (Phase 2 plan G7, 2026-10-11) | Phase 1 plan, decision Q14 |
+| An in-game options menu for every graphics setting (graphics level, render scale, frame cap and so on), so players can see what each one does | Not ranked | Open | Devlin, 2026-12-09, after [#83](https://github.com/devlinjunker/train-robber/pull/83) |
 | Touch controls and mobile browsers, after gamepad support | Low | Open | [requirements: Technical](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#technical-and-non-functional-requirements), [design: Mobile browsers](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md#mobile-browsers) |
 
 ## Declined
@@ -143,7 +144,7 @@ Ideas that are built and merged, moved here from the tables above.
 
 | Idea | Was under | Built in |
 | --- | --- | --- |
-| Limited horse boost to catch up with a train | From playtests | [#28](https://github.com/devlinjunker/train-robber/pull/28), v0.2.3 (C key; `?v=handlingModel:arcade` turns it off) |
+| Limited horse boost to catch up with a train | From playtests | [#28](https://github.com/devlinjunker/train-robber/pull/28), v0.2.3 (Shift key since [#54](https://github.com/devlinjunker/train-robber/pull/54), was C; `?v=handlingModel:arcade` turns it off) |
 | More track layouts and terrain, to see whether runs vary enough to stay fun | From playtests | Four extra maps [#10](https://github.com/devlinjunker/train-robber/pull/10), scenery [#23](https://github.com/devlinjunker/train-robber/pull/23), junctions [#24](https://github.com/devlinjunker/train-robber/pull/24), generated maps [#31](https://github.com/devlinjunker/train-robber/pull/31); the open line [#34](https://github.com/devlinjunker/train-robber/pull/34) is open |
 | Moving between cars | From playtests | [#17](https://github.com/devlinjunker/train-robber/pull/17), v0.2.2 |
 | Trains that restrict which entry points you can board from | Riding and boarding | Mail car layouts set their doors with `entryPoints` ([#17](https://github.com/devlinjunker/train-robber/pull/17), plan G21) |
