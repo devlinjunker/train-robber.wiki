@@ -38,6 +38,7 @@ How to play a build, switch between variants, change tuning values, and record w
 | `carHeight` | `?carHeight=2.4` | How tall cars are drawn in 3D, in tiles (default 5). Visual only. |
 | `wanted` | `?wanted=3` | Plays every run at this wanted level as practice: the save, bank and leaderboard stay as they were (short for `?set=wanted.forceLevel=3`). See [Wanted level, saving and the run summary](#wanted-level-saving-and-the-run-summary). |
 | `summary` | `?summary=off` | Hides the end-of-run summary panel. |
+| `remembers` | `?remembers=off` | Hides the red eye over guards that remember you. |
 | `resetSave` | `?resetSave=1` | Asks, then resets the save (wanted level, bank, lifetime, leaderboard). The old save is kept as a backup in local storage. |
 | `townEta` | `?townEta=on` | Shows the next-town ETA line under the clock on an open line (hidden by default since the PR #47 playtest, `hud.showTownEta`). |
 | `graphics` | `?graphics=low` | The graphics level for this visit: `auto` (default), `high`, `medium` or `low`. G cycles it in game and remembers it. See [Graphics and frame rate](#graphics-and-frame-rate). |
@@ -60,7 +61,6 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)). Per map: on `alpha-flats` every train is a mail train (`trainMix: all-mail`) | The baseline everything else is compared with |
 | [`medium-run`](https://devlinjunker.github.io/train-robber/?preset=medium-run) | `countdown.scale` 4 (a 10-minute run on the mail train) and `loot.densityScale` 4 | Short run against medium run (the Phase 2 gate) |
 | [`long-train`](https://devlinjunker.github.io/train-robber/?preset=long-train&map=alpha-flats) | 6 mail cars (now the default too, since PR #80), side doors on at most 2 of them (`maxSideDoorCars`), `loot.densityScale` 0.7. The countdown is unchanged: add `&set=countdown.scale=4` for a longer run | Does a longer train fill a longer run? |
-| [`no-time-aboard-heat`](https://devlinjunker.github.io/train-robber/?preset=no-time-aboard-heat&map=alpha-flats) | `heat.sources.timeAboardPerSec` 0: heat no longer rises just for being aboard | Should time aboard raise heat? |
 | [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
 | [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
 | [`doors-both-sides`](https://devlinjunker.github.io/train-robber/?preset=doors-both-sides) | Every mail car uses `mail-car-a`, which has side doors on both sides | Restricted doors against doors everywhere |
@@ -76,8 +76,14 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`guards-home`](https://devlinjunker.github.io/train-robber/?preset=guards-home&map=alpha-flats) | `ai.rounds.share` 0 and `ai.rounds.walkerChance` 0: every guard stays in its own car, as before PR #51 | Do guards walking between cars make a robbery better? |
 | [`train-walker`](https://devlinjunker.github.io/train-robber/?preset=train-walker&map=alpha-flats) | Builds on `long-train`: every train has one walker (a guard who walks every guarded car end to end) and no rounds | Is a whole-train walker readable and fair? |
 | [`start-aboard`](https://devlinjunker.github.io/train-robber/?preset=start-aboard&map=alpha-flats) | All-mail trains, and the first run begins standing in a side door of the first guarded car (`playtest.startAboard`) | For testing guards without boarding first |
-| [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) | `trainClock: fixed-countdown`: on an open line the run gets the train's normal countdown that heat drains, as on a loop, and the end of the line still ends the run | Should the run's clock be a fixed countdown or the time to the next town? (Decided in the PR #47 playtest: next-town) |
+| [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) | `trainClock: fixed-countdown`: on an open line the run gets the train's normal countdown, as on a loop, and the end of the line still ends the run | Should the run's clock be a fixed countdown or the time to the next town? (Decided in the PR #47 playtest: next-town) |
 | [`wanted-3`](https://devlinjunker.github.io/train-robber/?preset=wanted-3&map=alpha-flats) | `wanted.forceLevel` 3 (practice: saves nothing) | How does a high wanted level play? |
+| [`heat-guards-off`](https://devlinjunker.github.io/train-robber/?preset=heat-guards-off&map=alpha-flats) | Heat bands and guard memory off | Gate 5 baseline: guards as before M6b |
+| [`heat-bands-only`](https://devlinjunker.github.io/train-robber/?preset=heat-bands-only&map=alpha-flats) | Guard memory off, heat bands on | Do the bands alone make heat matter? |
+| [`heat-harsh`](https://devlinjunker.github.io/train-robber/?preset=heat-harsh&map=alpha-flats) | `heat.sources.lootTaken` 3, `heat.lootHeatScale` 1.5, guard memory +8 sight and ×1.5 hearing | Is a harsher heat curve still fun? |
+| [`wanted-decay-none`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-none&map=alpha-flats) | Starts at wanted 3, practice level moves, no decay | Gate 6: how should the wanted level come down? |
+| [`wanted-decay-per-day`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-per-day&map=alpha-flats) | Starts at wanted 3, practice level moves, 1 level off each new day | Gate 6 |
+| [`wanted-decay-quiet`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-quiet&map=alpha-flats) | Starts at wanted 3, practice level moves, 1 level off after each quiet day | Gate 6 |
 
 To add a preset, copy one in `packages/content/presets/`, give it a new `id`, keep `"extends": "alpha-default"`, and put the variant swaps under `variants` and any plain values under `values` (a partial `game.json` tree). For a default that only applies on some maps, use `mapVariants` (variant picks per map id) and `mapValues` (values per map id, over `values`), as `alpha-default` does; a later preset in the `extends` chain that picks the group itself, or `?v=`, still wins. It is then selectable as `?preset=<id>`, and `npm run check` validates it.
 
@@ -97,13 +103,13 @@ A variant group is a behaviour choice with named options. Numbers are not varian
 | `guardCatch` | `thrown-off`, `heat-only` | What an alert guard does: chases you and throws you off (losing some loot, `ai.thrownOffLootShare`), or only raises heat. |
 | `handlingModel` | `arcade-boost`, `arcade` | Whether Shift boosts the horse. |
 | `mountSpill` | `random`, `heaviest`, `share` | What a good mount onto your horse costs: one random item, your heaviest item, or a share of the carried value (`extraction.spillShare`). |
-| `trainClock` | `next-town`, `fixed-countdown` | The run's clock on an open line. `next-town`: your train's time to reach the next town, which heat does not speed up, and the run ends when the train pulls in. `fixed-countdown`: the train's normal countdown that heat drains, as on a loop. Loops have no towns, so they always use the fixed countdown. |
+| `trainClock` | `next-town`, `fixed-countdown` | The run's clock on an open line. `next-town`: your train's time to reach the next town, which heat does not speed up, and the run ends when the train pulls in. `fixed-countdown`: the train's normal countdown, as on a loop. Loops have no towns, so they always use the fixed countdown. |
 | `guards` | `on`, `none` | `none` takes every guard off every train, whatever the preset or wanted level says, to test boarding, looting and the outside of the train on its own (`ai.guardsEnabled`). |
 | `timer` | `on`, `off` | `off` turns the run countdown off, so a run never expires, to test the train at your own pace (`countdown.enabled`). |
 
 ### Values you can change
 
-Every number and switch in `base/game.json` can be tried for one session with `?set=path=value`, on top of the preset, or changed for good in `base/game.json` (see [Changing a value](#changing-a-value)). These are the ones worth trying now. Repeat `set` for several, for example `?set=countdown.scale=2&set=heat.sources.lootTaken=2`. Heat works as on `main` today: M6b ([#58](https://github.com/devlinjunker/train-robber/pull/58), still open) changes it so heat drives guards instead of the clock, and this table changes when it merges.
+Every number and switch in `base/game.json` can be tried for one session with `?set=path=value`, on top of the preset, or changed for good in `base/game.json` (see [Changing a value](#changing-a-value)). These are the ones worth trying now. Repeat `set` for several, for example `?set=countdown.scale=2&set=heat.sources.lootTaken=2`.
 
 **Run, countdown and heat**
 
@@ -113,15 +119,18 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `countdown.startsAt` | `commit` | `boarding` holds the clock until you land aboard. |
 | `countdown.enabled` | true | `false` turns the countdown off, so runs never expire. |
 | `countdown.graceSec` | 3 | Extra time to jump when the clock hits 0 while your horse is alongside and you stand at a door on its side. |
+| `countdown.townClock.enabled` | true | Stopgap until the town law (#92): the next-town clock counts until the train's last car reaches the town (`from` `last-car`), and within 30 s of that you can't commit or Tab to it (`minSec` 30, `near` `refuse`): "The train is pulling into town". `false` gives G6's clock. |
 | `countdown.lineClock` | (unset) | Replaced by the `trainClock` variant group in G6; still read so older logs replay (`town` is `next-town`, `fixed` is `fixed-countdown`). Use `?v=trainClock:` instead. |
-| `heat.sources.lootTaken` | 1 | Heat added per item taken. Heat also comes from alarms, being spotted and violence. |
-| `heat.sources.timeAboardPerSec` | 0.33 | Heat added for every second aboard. The `no-time-aboard-heat` preset sets it to 0. |
-| `heat.heatDrainFactor` | 1 | How much heat speeds up a fixed countdown (loops, or `fixed-clock`). The next-town clock is never sped up. |
+| `items.<id>.heat` | letter 1, parcel 2, cash 5, jewellery 8, mail sack 12, strongbox 18 | Heat taking that item adds. Heat also comes from alarms, being spotted and shots; it no longer rises just for being aboard, and never touches the clock. |
+| `heat.sources.lootTaken` | 2 | Heat for an item without its own `heat`. |
+| `heat.lootHeatScale` | 1 | Multiplies all loot heat (1.5 in `heat-harsh`). |
+| `heat.bandEdgeShares` | `[0.3333, 0.6667]` | Where the mid and high heat bands start, as shares of max heat (also the meter's tick marks). Guards get sharper in each band. |
 | `commit.cancelInPlace` | true | Esc while you're still on your horse ends the run where you are, not back at the spawn. The train you left won't commit again on its own until you ride out of range (E still works), and recommitting to it picks up where you left off: same clock, heat, health, jump count and meter. Aboard, Esc still sends you to the spawn. `false` = Esc always goes to the spawn. |
 | `health.scope` | `day` | `day`: one health bar for the whole day. Robberies don't refill it, and dying ends the day: back at the spawn, full health, the day number goes up. A page reload is a new day. `run`: health refills every time you commit, and riding into things off a robbery is free. |
 | `collision.offRunMinImpactTilesPerSec` | 6 | With `health.scope` `day`, a crash while you're not robbing a train only hurts from this closing speed (tiles/s), and then costs the same as during a robbery. Slower bumps and scrapes are free. |
 | `playtest.quickRetry`, `playtest.quickRetryGapTiles` | true, 60 | Quick retry on R, and how far behind the train it puts you. |
 | `playtest.debugHeatStep` | 10 | Heat the H key adds. 0 turns H and Shift+H off. |
+| `playtest.endDayKey` | true | K ends the day off a run (debug): full health, day + 1, and wanted decay runs, just like dying. |
 | `playtest.startAboard` | false | The first run begins standing in a side door of the first guarded car (preset `start-aboard`). |
 | `playtest.edgeGuards` | false | Puts the first guard on its car's left ledge and the second on that car's rear platform, on watch (preset `roof-edge-test`). |
 
@@ -168,7 +177,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `horse.turnRateDegPerSec` | 120 | How sharp the horse turns. |
 | `horse.slowZoneSpeedScale` | 0.5 | Speed on slow ground. |
 | `camera.scoutZoomOnlyStill` | true | The farthest (scouting) zoom only while you stand still: riding eases the view in to `camera.ridingMinZoom`, and it stays there when you stop until you zoom out by hand. `false` lets you ride at any zoom. |
-| `camera.ridingMinZoom` | 0.5 | The farthest zoom while riding. |
+| `camera.ridingMinZoom` | 0.45 | The farthest zoom while riding (since #69; was 0.5). |
 | `camera.stillTilesPerSec` | 0.5 | Below this speed you count as standing still for the scouting zoom. |
 
 **Boarding and aboard**
@@ -230,6 +239,14 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `mapGen.line.towns.clearingRadiusTiles` | 18 | Size of the flat clearing each town sits in. |
 | `mapGen.line.towns.sizeWeights` | `{"halt":1,"village":2,"town":1}` | How often each town size comes up: a halt is a station and a water tower, a village has a few buildings, a town a street of them. Set one with `?set=mapGen.line.towns.sizeWeights.town=0`. |
 | `mapGen.line.towns.endTowns` | true | A town off each end of the line, where trains set out from and arrive. `false` takes them away, and the end of the line ends a run again. |
+| `mapGen.line.stretches.enabled` | true | Named stretches along the line (G10a). `false` gives back the line from before stretches, tile for tile. |
+| `mapGen.line.stretches.lengthTiles` | `[200,500]` | Length of each stretch. |
+| `mapGen.line.stretches.townApproach.profile`, `.lengthTiles` | `flats`, `[700,1000]` | The open flats stretch before each town. An empty profile lets towns fall in any stretch. |
+| `mapGen.line.stretches.profiles.<kind>.*` | see `map-gen.json` | Each kind of stretch (`flats`, `broken`, `timber`, `river`, `mesa`): how often it comes up (`weight`), its names, and how much more or less mud, rocks, forest, lakes, mesas, rivers and cuts it has. |
+| `hud.stretchZoom` | `auto` | The camera zooms itself to suit the stretch. `cap` only limits how far you can zoom out; `off` drops the limit. |
+| `hud.stretchZoomOut` | flats 0.35, broken 0.6, river 0.6, mesa 0.7, timber 0.8 | The farthest zoom in each kind of stretch, for example `?set=hud.stretchZoomOut.mesa=0.6`. |
+| `hud.stretchZoomEaseSec` | 4 | How long the zoom takes to ease to a new stretch's zoom. |
+| `hud.stretchBannerSec`, `hud.stretchSigns` | 4, true | How long a stretch's name shows as you ride in, and whether a sign stands at each stretch's start. |
 
 **Guards and boost**
 
@@ -241,12 +258,21 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `ai.rounds.share` | 0.5 | Share of guards with a patrol route that walk rounds: through the end doors and over the platforms and couplings (never the ledges) to a stop in the next car and back. |
 | `ai.rounds.reachCars` | 1 | How many cars each way rounds go. |
 | `ai.rounds.walkerChance` | 0.5 | Chance a train has one walker who covers the whole train, end to end. |
-| `ai.rounds.pauseSec` | 5 | Pause at each stop. |
+| `ai.rounds.pauseSec` | 8 | Pause at each stop. |
 | `ai.rounds.walkerSpeedTilesPerSec` | 1.5 | The walker's pace (the same as a patrol). Faster read as too fast in the PR #51 playtest. |
 | `trains.mail-express.guards.rounds.*` | (unset) | Per-train override of `share`, `reachCars` and `walkerChance`. |
-| `ai.talk.enabled` | true | Two guards who meet stop to talk for a while, with a speech bubble, and see less far meanwhile (`ai.talk.sightScale`). |
-| `ai.talk.rangeTiles`, `ai.talk.durationSec`, `ai.talk.cooldownSec` | 2.5, 5, 20 | How close guards must be to start talking, how long they talk, and the wait before a guard talks again. |
-| `ai.talk.sightScale` | 0.5 | A talking guard's sight range as a share of its normal range. |
+| `ai.talk.enabled` | true | Two guards who meet stop to talk for a while, with a speech bubble, and their sight cone shrinks to a quarter of its length meanwhile (`ai.talk.sightScale`). Real lines of chatter are an idea for later. |
+| `ai.talk.rangeTiles`, `ai.talk.durationSec`, `ai.talk.cooldownSec` | 2.5, 8, 20 | How close guards must be to start talking, how long they talk, and the wait before a guard talks again. |
+| `ai.heatGuards.enabled` | true | Heat bands change every guard on the train (below). Off in `heat-guards-off`. |
+| `ai.heatGuards.sightBonusTiles` | `[0,2,4]` | In-car sight added per heat band (low, mid, high). Ledge and roof sight and the cone angle don't change. |
+| `ai.heatGuards.calmBonusSec` | `[0,1,2]` | Added to `ai.calmSec` per band. |
+| `ai.heatGuards.searchBonusSec` | `[0,1,2]` | Added to the search after losing you (`ai.alertCalmSec`) per band. |
+| `ai.heatGuards.hearingScale` | `[1,1.15,1.3]` | Hearing reach per band. |
+| `ai.heatGuards.chaseBonusTilesPerSec` | `[0,0.5,1]` | Added to the chase speed per band. |
+| `ai.heatGuards.roundsBonusShare` | `[0,0.25,0.5]` | Added to `ai.rounds.share` per band: more unaware guards walk rounds as heat rises. |
+| `ai.guardMemory.enabled` | true | A guard that goes alert remembers you for the rest of the run, with a red eye over it (`?remembers=off` hides it). A different train has fresh guards. |
+| `ai.guardMemory.sightBonusTiles`, `ai.guardMemory.hearingScale` | 5, 1.25 | Extra sight and hearing for a guard that remembers you, on top of the band. |
+| `ai.talk.sightScale` | 0.25 | A talking guard's sight range as a share of its normal range: a quarter-length cone. |
 | `ai.sight.rangeTiles` | 10 | How far guards see. |
 | `ai.sight.coneHalfAngleDeg` | 55 | Half the width of the sight cone (a 110° cone). |
 | `ai.noise.walkRadiusTiles`, `ai.noise.runRadiusTiles` | 1.5, 5 | How far your footsteps carry when walking or running. |
@@ -369,6 +395,11 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `wanted.guardBonus` | `[0,1,1,2,2,3]` | Extra guards per train at each wanted level; the last entry covers higher levels. A train never gets more guards than its cars have guard spots. |
 | `wanted.maxLevel` | 5 | The highest wanted level. |
 | `wanted.perThrowOff` | 1 | Wanted levels each guard throw-off adds at the end of the run. |
+| `wanted.perHeatRoll` | 1 | Wanted levels a hit heat roll adds (see below). |
+| `wanted.heatRollStacks` | false | On: the heat roll adds to wanted the run already gained. Off: a run that already gained wanted doesn't roll. |
+| `outcomePolicy.<outcome>.heatRoll` | true | Whether that ending rolls heat for wanted. |
+| `wanted.decay`, `wanted.decayPerDay` | `per-day`, 1 | How the wanted level comes down at each new day (death or K): `per-day`, `per-quiet-day` (only after a day where no run added wanted) or `none`. |
+| `wanted.practiceMoves` | false | With `?wanted=`, the practice level moves (outcomes, rolls, decay) without saving. The `wanted-decay-*` presets turn it on. |
 | `trains.mail-express.guards.perWantedLevel` | 0 | More guards on this train per wanted level, on top of the bonus. |
 | `outcomePolicy.<outcome>.wantedDelta`, `.bankRunLoot` | expired +1, others 0; extracted, cashedOut and caught bank | What each ending does to the wanted level and the bank. Outcomes: `died`, `cancelled`, `expired`, `extracted`, `cashedOut`, `caught`. |
 
@@ -382,7 +413,59 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `audio.finalCountdownSec` | 30 | In the last this many seconds the ticks speed up. 0 turns the fast ticks off. |
 | `audio.finalTickEverySec` | 1 | How often the fast ticks come in the last stretch. |
 
-The ticks follow the countdown clock, so on a fixed countdown heat makes them come sooner in real time. The next-town clock isn't sped up.
+**Train approach warning** (#91): a train closing on the edge of the view rumbles, louder as it nears and panned to its side, sounds a distant steam whistle, and keeps a quiet rumble while on screen. An optional orange edge glow shows where it will come in. U mutes it, and all sound stops while the tab is hidden.
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `trainApproach.sound`, `trainApproach.volume` | true, 0.9 | Rumble and whistle on or off, and their loudness at the edge (times `audio.volume`). |
+| `trainApproach.rumbleVolume`, `trainApproach.whistleVolume` | 1, 1 | Rumble and whistle on their own, times `volume` (0 turns that part off). |
+| `trainApproach.triggerTiles` | 60 | The rumble starts this many tiles beyond the screen edge. |
+| `trainApproach.whistle`, `trainApproach.whistleTiles` | true, `[60,15]` | The distant whistle, and the distances it sounds at, apart from the rumble (`?set=trainApproach.whistleTiles=[250,18]`). |
+| `trainApproach.edgeGlow.enabled`, `.startTiles` | false, 40 | The edge glow, and how far out it starts. `.far` and `.near` (`scale`, `opacity`, `pulseHz`: 0.6, 0.45, 1.6 and 1, 1, 1.6) set its look where it starts and at the screen edge. |
+| `trainApproach.holdSec`, `trainApproach.onScreenVolume` | 1.5, 0.15 | How long the rumble eases down once the train is on screen, and its share while on screen. |
+
+The ticks follow the countdown clock, which heat no longer speeds up (since M6b).
+
+### Values in open pull requests
+
+These are only on each PR's preview until it merges. When one merges, its rows move into the tables above. Last checked 2026-12-12.
+
+**Mount loss clarity** ([#81](https://github.com/devlinjunker/train-robber/pull/81), merging, [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-81/?map=alpha-flats)): after a good mount, LOST LOOT names what fell and what you kept, and the summary lists Carried off the train and Lost on the landing.
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `extraction.meter.sweepPeriodSec`, `extraction.meter.zoneWidths` | 2.1, `[0.05,0.2]` | The mount meter, a little wider than main's (1.85 s, 3% and 15%). Preset `mount-meter-tight` is main's meter. |
+| `extraction.mountSpill` (`mountSpill` group) | `share` | A good mount now loses 30% of the carried value (`extraction.spillShare`) by default. Preset `spill-random` is the old one random item. |
+| `hud.summaryDelaySec` | 3.5 | The run summary waits this long after a good mount, so you see LOST LOOT first. 0 shows it at once. |
+| `hud.lostLootSec` | 3.5 | How long LOST LOOT stays over your head. |
+
+**Guard search** ([#90](https://github.com/devlinjunker/train-robber/pull/90), [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-90/?map=alpha-flats&preset=start-aboard)): a guard that loses you walks to the last spot it saw or heard you without calming down on the way, then looks around: out of nearby doors, along the gaps between cars, then where it stands. A guard with the red eye that only hears you searches too.
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `ai.search.enabled` | true | Off: the guard walks to the spot and sweeps until `ai.alertCalmSec`, as on main. |
+| `ai.search.whenSuspicious` | true | A guard that remembers you searches when only suspicious, too. |
+| `ai.search.lookAroundSec` | 5 | Look-around length, plus `ai.heatGuards.searchBonusSec` per band. |
+| `ai.search.reachTimeoutSec` | 10 | Gives up reaching the spot after this and looks around where it is. |
+| `ai.search.radiusTiles`, `ai.search.maxSpots`, `ai.search.peekSec` | 8, 3, 1 | How far from the spot (in walking steps) it checks hiding places, how many it checks, and how long it looks at each. |
+| `ai.search.speedTilesPerSec` | 2.5 | Pace while searching. |
+| `ai.search.places.doors`, `.gaps`, `.cover` | true, true, false | Which kinds of hiding place it checks. |
+
+**Town law** ([#92](https://github.com/devlinjunker/train-robber/pull/92), [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-92/?map=line), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y)): towns have limits, marked by signs with a red band ("<TOWN> / TOWN LIMITS") and a banner on the way in, from 60 tiles before the platform to 120 after. Trains ease down to yard speed before the near sign and back up after. Reaching a town no longer ends the run: as the cars pass the platform, lawmen (tan coat, pale hat, star) step on, two at the front car and one at the middle car, plus one at car 5 in the high heat band. They walk back like guards and step off at the far sign. Caught by one, the run ends as caught; still aboard after, the clock runs to the next town ("law boards at <TOWN>"). Out on a platform, coupling, ledge or roof inside the limits for 1.5 s, every lawman aboard sees you. Committing while the train is inside the limits is witnessed (heat starts with the low band full), and the prompt there waits for E. Esc on a commit prompt declines that train until you ride out of range. It replaces #69's town clock stopgap, which it turns off.
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `townLaw.enabled` | true | `false` with `?set=countdown.townClock.enabled=true` gives the #69 stopgap back. |
+| `townLaw.limitsBeforeTiles`, `townLaw.limitsAfterTiles` | 60, 120 | Where the town limits start before the platform and end after it. |
+| `townLaw.yardSpeedTilesPerSec`, `townLaw.easeTiles`, `townLaw.yardTailTiles` | 3.5, 60, 200 | Train speed through town, how far it eases down before the near sign, and the slow stretch after. |
+| `townLaw.walkTilesPerSec`, `townLaw.pauseSec` | 1.75, 2 | Lawmen's walking pace and pause. |
+| `townLaw.boardAt`, `townLaw.boardAtByHeatBand` | `[0,0,0.5]`, `[[],[],[0.67]]` | Where lawmen board, as shares along the train, and the extra ones per heat band. |
+| `townLaw.outsideSeenSec` | 1.5 | Time outside the cars inside the limits before every lawman sees you. |
+| `townLaw.catchEndsRun` | true | Caught by a lawman ends the run as caught. |
+| `townLaw.witness.heatShare` | 0.3334 | Heat a witnessed commit starts with, as a share of max. |
+| `townLaw.promptOnlyInLimits` | true | Inside the limits the commit prompt only commits on E. |
+| `trains.*.carCount` | 5 | Trains are 5 cars in this PR (6 on main). |
+| `mapGen.line.trainHeadwayTiles`, `mapGen.line.trainHeadwaySpreadTiles` | 900, 100 | The open line's train gap (600 ± 200 on main). |
 
 ## Controls and the debug view
 
@@ -406,10 +489,11 @@ The ticks follow the countdown clock, so on a fixed countdown heat makes them co
 | I, then 1-9 | Open the inventory along the bottom; a number drops that item. I closes it |
 | Tab | Before boarding, move your run to the outlined train; also answers the "Switch to this train?" prompt |
 | H / Shift+H | Debug: add 10 heat / raise an alarm |
+| K | Debug: end the day (only off a run): full health, day + 1, and the wanted level decays, just like dying |
 | U | Mute or unmute |
 | Esc | Cancel the run. On your horse you stay where you are (`commit.cancelInPlace`); aboard, back to the spawn, mounted and stopped |
 | R | Quick retry: ends any run and puts you on the horse, stopped, 60 tiles behind the train on the side you were on |
-| Q / Z, `-` / `=`, mouse wheel | Zoom out / in while idle; from commit until the run ends the zoom is locked (1x in iso, 1.75x top-down; `?runZoom=1.4` overrides). The farthest zoom is for scouting while you stand still: riding eases it in to 0.5 (`camera.scoutZoomOnlyStill`) |
+| Q / Z, `-` / `=`, mouse wheel | Zoom out / in while idle; from commit until the run ends the zoom is locked (1x in iso, 1.75x top-down; `?runZoom=1.4` overrides). The farthest zoom is for scouting while you stand still: riding eases it in to 0.45 (`camera.scoutZoomOnlyStill`) |
 | G | Cycle the graphics level: Auto, High, Medium, Low (remembered in this browser; see [Graphics and frame rate](#graphics-and-frame-rate)) |
 | J | Turn the 30 fps frame cap from 0.7x zoom out on or off (remembered, off by default) |
 | V | Switch between the isometric view and the top-down debug view |
@@ -442,7 +526,10 @@ The debug readout (top left, backquote hides it) keeps the details: the `run:` l
 The game remembers you between sessions, in this browser: your **wanted level** (0 to 5), your **bank** and your **lifetime earned**, plus a local leaderboard of your 20 best banked runs.
 
 - **What each ending does.** Extracting or getting away on F banks the loot you carried out. Running out of time loses the loot and adds a wanted level. Every guard throw-off adds a wanted level when the run ends, and the run ends there as **caught**: you keep and bank whatever the guard left you (`ai.thrownOffLootShare`: 1 by default takes everything). Dying or cancelling loses the loot and nothing else. Loot a guard took, or that spilled on a good mount, is gone before banking. All of this is `outcomePolicy` in `base/game.json`.
-- **Wanted level means more guards.** Each level adds guards to every train (`wanted.guardBonus`: +0, +1, +1, +2, +2, +3 for levels 0 to 5), up to the guard spots the cars have. There is no way down yet except Reset save; M6b ([#58](https://github.com/devlinjunker/train-robber/pull/58), still open) plans one.
+- **Wanted level means more guards.** Each level adds guards to every train (`wanted.guardBonus`: +0, +1, +1, +2, +2, +3 for levels 0 to 5), up to the guard spots the cars have. It comes down at each new day (see the next point).
+- **Heat roll.** At the end of every run, your heat as a share of max is the chance of +1 wanted level, extractions included. A run that already gained wanted (out of time, caught, thrown off) doesn't roll on top. The summary shows the chance and whether it hit, and replays roll the same.
+- **Wanted level comes down** by 1 at each new day (death, or K off a run) under `wanted.decay` `per-day`. The `wanted-decay-*` presets compare that with `none` and `per-quiet-day`.
+- **Heat drives the guards** (M6b). Heat no longer touches the clock. Each item adds its own heat, and the heat meter has three bands: in each one every guard on the train sees further in the car, calms down and gives up searching more slowly, hears further, chases faster, and more of them walk rounds. A guard that goes alert also remembers you for the rest of the run (+5 sight, ×1.25 hearing, a red eye). Wanted level adds guards but doesn't make them sharper. Old links or logs with `heat.heatDrainFactor`, `heat.sources.timeAboardPerSec` or `?preset=no-time-aboard-heat` still load, with a notice that those are ignored.
 - **The HUD** shows WANTED as stars and your BANK next to the run phase at the top.
 - **End-of-run summary.** When a run ends a panel shows the outcome, loot banked (or lost), loot lost on the way, items, time, heat at the end, the wanted level change, your bank and lifetime, and your best runs, with **Quick retry (R)** and **Close**. A quick retry gets none, and the next commit closes it. `?summary=off` hides it.
 - **Practice at any wanted level.** `?wanted=3` (or the `wanted-3` preset) plays every run at that level without touching the save; the HUD (blue "practice"), the run start and the summary say so.
@@ -492,6 +579,8 @@ What's different from a loop:
 
 - **Town arrow.** On the horse, a sand-coloured arrow at the screen edge points at the next town along the line with its name and distance (`STONY WELLS 1094t`), counting down as you ride. Once the town is on screen its label sits over the clearing. Other trains get no arrows; your committed train and the Tab switch candidate still do (`?edgeArrows=` changes this).
 - **Town clock** (`trainClock: next-town`, the default). Once you commit, the clock is your train's time to reach the next town, shown as `to STONY WELLS` where the drain rate is on a loop, and heat does not speed it up. When the train gets there the run ends: "The train pulled into Stony Wells". A town closer than 30 s is skipped. Past the last town on the map, the clock runs to the town at the end of the line. The ETA line under the clock is hidden by default (`?townEta=on` shows it). The [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) preset (or `?v=trainClock:fixed-countdown`) gives the loop clock back; then a run whose train reaches the end of the line ends as expired.
+- **Stretches** (G10a). The line is cut into named stretches 200 to 500 tiles long: open flats, broken country, timber, river valley and mesa country ("Rattlesnake Flats"). Riding into one shows its name, a sign stands at its start, and the run summary says where the run went. A stretch of open flats ends 300 to 400 tiles before each town, so the easy boarding is a little before a town; flats are rarer elsewhere, and timber is dense with gaps. The camera eases its zoom over 4 s to suit the stretch, and riding it won't zoom out past 0.45.
+- **Pulling into town** (stopgap until the town law, #92): the clock counts until the train's last car reaches the town, and within 30 s of that you can't commit to it or Tab to it. `?set=countdown.townClock.enabled=false` turns this off.
 - **Try a town:** [`?map=line&seed=line-1&set=mapGen.line.spawnAlong=[0.825,0.825]`](https://devlinjunker.github.io/train-robber/?map=line&seed=line-1&set=mapGen.line.spawnAlong=[0.825,0.825]) starts beside Stony Wells, a village.
 - **Minimap.** `?minimap=on` shows a window of the line around you. The bar under it is the whole line: the window is shaded, each town is a sand post, and you are the blue dot.
 - **Debug readout.** The map line shows `map line 4000x800 (line:<seed> <theme> <busyness>)`.
@@ -578,7 +667,7 @@ Watch opens the run in the replay viewer at its commit while the session is stil
 
 ### Export
 
-The **Export** menu holds Copy notes and Download notes (Markdown for a PR comment: each experiment's table and answers, then every run note grouped by version), Send to GitHub (a new issue prefilled with the same, plus runs outside experiments), Download runs as CSV or JSON, and Import runs or an experiment file. Importing another tester's JSON merges their runs into your view, and brings along any of their own experiments the runs were played from.
+The **Export** menu holds Copy notes and Download notes (Markdown for a PR comment: each experiment's table and answers, then every run note grouped by version), Send to GitHub (a new issue prefilled with the same, plus runs outside experiments), Download runs as CSV or JSON, and Import runs or an experiment file. Copy notes and Send to GitHub leave out finished experiments and their runs; CSV and JSON keep everything. Importing another tester's JSON merges their runs into your view, and brings along any of their own experiments the runs were played from.
 
 ## Watching a run
 

@@ -18,19 +18,22 @@ One line per step, in the order they're planned. Steps marked "alongside" can ru
 | 6 | Phase 2 M6a: Playtests page with experiments and run views | Done ([#55](https://github.com/devlinjunker/train-robber/pull/55)) | |
 | | **Clear the open PRs, merged in this order** | | |
 | 7a | Stop the whistled horse getting stuck | Done ([#62](https://github.com/devlinjunker/train-robber/pull/62)) | |
-| 7b | Phase 2 M6b: heat drives guards and wanted | In review ([#58](https://github.com/devlinjunker/train-robber/pull/58)) | |
+| 7b | Phase 2 M6b: heat drives guards and wanted | Done ([#58](https://github.com/devlinjunker/train-robber/pull/58)) | |
 | 7c | Core loop: harder prizes, distraction rocks, roof hatch, loot at risk | In review ([#68](https://github.com/devlinjunker/train-robber/pull/68)) | |
 | 7d | Guards walk between cars (rounds, a whole-train walker, guards stop to talk) | Done ([#51](https://github.com/devlinjunker/train-robber/pull/51)) | |
 | 7e | Fall test setup (rock-cut map, fall-test preset) | Done ([#61](https://github.com/devlinjunker/train-robber/pull/61)) | |
 | 7f | G6: towns and timetables | Done ([#47](https://github.com/devlinjunker/train-robber/pull/47)); next-town clock and 1,200-tile town spacing kept | |
-| 7g | G10a: named stretches on the open line | In review ([#69](https://github.com/devlinjunker/train-robber/pull/69)) | |
+| 7g | G10a: named stretches on the open line, with a stopgap town clock (commit refused near a town) | Done ([#69](https://github.com/devlinjunker/train-robber/pull/69), v0.2.5) | |
 | 7h | G10b: set pieces (horseshoe bend, grade, canyon cut). No more set piece PRs until after the life gate | In review ([#70](https://github.com/devlinjunker/train-robber/pull/70), on #69) | 7g |
 | 7i | Playtest defaults: Playtests page filters in the URL, all-mail trains on alpha-flats, 6-car trains | Done ([#80](https://github.com/devlinjunker/train-robber/pull/80)) | |
 | 7j | Open line stutter: ground built in small steps, graphics level (G), frame cap (J), scouting zoom only standing still | Done ([#83](https://github.com/devlinjunker/train-robber/pull/83)) | |
 | 7k | Fix the jagged ground strip between cars and mesas | Done ([#84](https://github.com/devlinjunker/train-robber/pull/84)) | |
-| 7l | Make what a good mount cost readable, and widen the mount meter | In review ([#81](https://github.com/devlinjunker/train-robber/pull/81)) | |
+| 7l | Make what a good mount cost readable; 30% value spill by default | Merging ([#81](https://github.com/devlinjunker/train-robber/pull/81)) | |
 | 7m | A roof fall costs all the loot; close finished experiments | Done ([#87](https://github.com/devlinjunker/train-robber/pull/87)) | |
 | 7n | Drop the old loop maps: keep alpha-flats, rock-cut and the line | Done ([#88](https://github.com/devlinjunker/train-robber/pull/88)) | |
+| 7o | Guards search where they lost you (doors, gaps between cars) | In review ([#90](https://github.com/devlinjunker/train-robber/pull/90)) | |
+| 7p | Warn when a train is about to come into view (rumble, whistle, edge glow) | Done ([#91](https://github.com/devlinjunker/train-robber/pull/91)) | |
+| 7q | Town limits and the law sweep: trains slow to yard speed in town, lawmen board and walk the train, a run carries on through a town unseen. Replaces #69's town clock stopgap | In review ([#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y)) | |
 | | **The outlaw's life** | | |
 | 8 | Stakes: loot rides in the saddlebag until you make camp off the line; throw-offs hurt; wanted pays | In review ([#72](https://github.com/devlinjunker/train-robber/pull/72)) | |
 | 9 | Roguelite life: permadeath, three tickets out, wanted posters, top lives | In review ([#73](https://github.com/devlinjunker/train-robber/pull/73), on #72) | 8 |
@@ -93,9 +96,9 @@ Phase 2 is the first full run on the mail train.
 
 **M6a, the Playtests page** ([#55](https://github.com/devlinjunker/train-robber/pull/55), merged 2026-10-31): experiments (a question plus 2–4 setups, each with a Play button and an answer box), shareable links, and Robbery, Boarding and All run views.
 
-**M6b, heat and wanted** ([#58](https://github.com/devlinjunker/train-robber/pull/58), in review): heat no longer touches the clock. It makes guards sharper, alerted guards remember you, and heat at the end of a robbery is the percent chance of +1 wanted level.
+**M6b, heat and wanted** ([#58](https://github.com/devlinjunker/train-robber/pull/58), merged 2026-12-11): heat no longer touches the clock. It makes guards sharper, alerted guards remember you, and heat at the end of a robbery is the percent chance of +1 wanted level. The wanted level drops by 1 each new day, and K ends the day for testing.
 
-**Merged from step 7:** the horse pathing fix ([#62](https://github.com/devlinjunker/train-robber/pull/62)), the fall test setup ([#61](https://github.com/devlinjunker/train-robber/pull/61)), G6 towns ([#47](https://github.com/devlinjunker/train-robber/pull/47)), playtest defaults ([#80](https://github.com/devlinjunker/train-robber/pull/80)), the open line stutter fix ([#83](https://github.com/devlinjunker/train-robber/pull/83)), the mesa seam fix ([#84](https://github.com/devlinjunker/train-robber/pull/84)), guards walking between cars ([#51](https://github.com/devlinjunker/train-robber/pull/51)) and the fall cost change ([#87](https://github.com/devlinjunker/train-robber/pull/87)).
+**Merged from step 7:** the horse pathing fix ([#62](https://github.com/devlinjunker/train-robber/pull/62)), the fall test setup ([#61](https://github.com/devlinjunker/train-robber/pull/61)), G6 towns ([#47](https://github.com/devlinjunker/train-robber/pull/47)), playtest defaults ([#80](https://github.com/devlinjunker/train-robber/pull/80)), the open line stutter fix ([#83](https://github.com/devlinjunker/train-robber/pull/83)), the mesa seam fix ([#84](https://github.com/devlinjunker/train-robber/pull/84)), guards walking between cars ([#51](https://github.com/devlinjunker/train-robber/pull/51)) the fall cost change ([#87](https://github.com/devlinjunker/train-robber/pull/87)), dropping the old loop maps ([#88](https://github.com/devlinjunker/train-robber/pull/88)), M6b ([#58](https://github.com/devlinjunker/train-robber/pull/58)), G10a stretches ([#69](https://github.com/devlinjunker/train-robber/pull/69)) and the train approach warning ([#91](https://github.com/devlinjunker/train-robber/pull/91)).
 
 **The rest of step 7:** the core loop PR ([#68](https://github.com/devlinjunker/train-robber/pull/68): prizes in guarded cars, a noisy prize search, heavy prizes, a thrown distraction rock, a roof hatch, "AT RISK" on the HUD); the mount loss fix ([#81](https://github.com/devlinjunker/train-robber/pull/81)); G10a stretches and G10b set pieces ([#69](https://github.com/devlinjunker/train-robber/pull/69), [#70](https://github.com/devlinjunker/train-robber/pull/70)).
 
@@ -136,7 +139,7 @@ The design is on [A day on the line](A-day-on-the-line), from the [procedural ma
 | G7 | After the life gate. Replays and logs that handle 15-minute runs over thousands of tiles |
 | G8 | In review ([#74](https://github.com/devlinjunker/train-robber/pull/74)), pulled into the life stack. Day clock: a day of daylight, dusk with a last train, nightfall with a short grace to make camp. Checks that the robbery time fits several trains into the day |
 | G9 | After the life gate. Finding trains: smoke on the horizon, whistles, telegraph poles, hearing a train before you see it |
-| G10a | Named stretches on the open line (open flats, broken country, timber, river valley, mesa country), a banner and signs, a zoom limit per stretch. In review ([#69](https://github.com/devlinjunker/train-robber/pull/69)); pulled ahead of G7–G9 on 2026-11-10 |
+| G10a | Named stretches on the open line (open flats, broken country, timber, river valley, mesa country), a banner and signs, a zoom limit per stretch. Done ([#69](https://github.com/devlinjunker/train-robber/pull/69)); pulled ahead of G7–G9 on 2026-11-10 |
 | G10b | Set pieces on the track, three per PR: horseshoe bend, a grade where trains slow, a canyon cut with a rim drop. In review ([#70](https://github.com/devlinjunker/train-robber/pull/70)). Water stop, trestle and tunnel wait until after the life gate |
 | G10c | Tall named landmarks to steer by. After the life gate |
 | G10 rest | Land worth riding: biomes (including green ground, from the G3 playtest), places where trains slow, hand-made set pieces, pacing along the line, and the first [map edges](Map-edges). Camp spots start coming from the land (shelter, canyons, river bends), so finding a camp becomes a search, and its playtest re-checks that finding a camp is fun |
