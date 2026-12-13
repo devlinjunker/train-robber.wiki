@@ -124,8 +124,8 @@ From the thread on camping after every train and looping back to the same spot (
 
 | Idea | Rank | Status | Source |
 | --- | --- | --- | --- |
-| Map edges: each region stops you riding off the side of the line with its own edge (river, mesa wall, canyon, badlands and more), with no invisible walls. Full list on [Map edges](Map-edges) | Scheduled (G10, first edges) | Open | Devlin, procedural maps review, 2026-10-27; moved off the Roadmap 2026-10-28 |
-| A spyglass for reading trains from far off. How it works and what it shows still needs design | Medium | Open (needs design) | Devlin, roadmap review, 2026-10-28: taken out of G9; telling train types apart moved to G13 |
+| Map edges: each region stops you riding off the side of the line with its own edge (river, mesa wall, canyon, badlands and more), with no invisible walls. Full list on [Map edges](Map-edges) | Scheduled (Roadmap step 25, land worth riding) | Open | Devlin, procedural maps review, 2026-10-27; moved off the Roadmap 2026-10-28 |
+| A spyglass for reading trains from far off. How it works and what it shows still needs design | Medium | Open (needs design) | Devlin, roadmap review, 2026-10-28: taken out of finding trains (step 22); telling train types apart is in regions (step 29) |
 | Tall named landmarks to steer by along the line (was G10c) | Medium | Open | Was on the Roadmap as G10c, G14a, G14b; moved to Ideas 2026-12-12 |
 | Passing loops so trains run both ways on the line (was G14a) | Medium | Open | Was on the Roadmap as G10c, G14a, G14b; moved to Ideas 2026-12-12 |
 | Forks in the line leading to different regions (was G14b) | Low | Open | Was on the Roadmap as G10c, G14a, G14b; moved to Ideas 2026-12-12 |

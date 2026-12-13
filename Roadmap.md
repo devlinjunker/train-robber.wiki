@@ -23,7 +23,6 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 | # | Step | PR | Waits on |
 |---|---|---|---|
 | 7c | Core loop: harder prizes, distraction rocks, roof hatch, loot at risk | [#68](https://github.com/devlinjunker/train-robber/pull/68) | |
-| 7h | G10b: set pieces (horseshoe bend, grade, canyon cut, water stop, trestle, tunnel). No more set piece PRs until after the life gate | [#70](https://github.com/devlinjunker/train-robber/pull/70) | |
 | 7o | Guards search where they lost you (doors, gaps between cars) | [#90](https://github.com/devlinjunker/train-robber/pull/90) | |
 | 7q | Town limits and the law sweep: trains slow in town, lawmen walk the train, and a run carries on if they don't see you | [#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y) | |
 | 8 | Stakes: loot rides in the saddlebag and is at risk. **To be reworked** to the camp rules above | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
@@ -38,7 +37,8 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 | 10a | Core towns: doctor, store (bandages) and station with the stage home. The stage takes you to the **hideout**: a simple screen where the stash is banked, your posters hang and you set out on the next expedition. Adds the bounty's town effects: prices and how fast you're recognised | Not started | 12 |
 | 10b | Trip payout | Not started | 10a |
 | 10c | Mail train variety, a light version of train types: the mail train in 3 setups, weighted spawning, special shipments and traits (was step 15), using the cars and guards we already have. The real train types (payroll, passenger, bank) come with Phases 3–5 | Plan only ([traits plan](https://claude.ai/artifact/4TsmoWkfMzkSgSwQ9hjL1N)) | 10b |
-| 13 | **Combat test**, once the core loop (12, 10a–10c) is nailed down: one gun on the mail train, guards shoot back at high heat | Plan only | 10c |
+| 11 | **Core loop check** (a playtest, not a build). The core loop is nailed down when, over three expeditions on the `roguelite` preset, players usually ride on after a robbery instead of camping, rob at least three different stretches per expedition, and go into a town on purpose at least once per expedition. If not, tune the numbers or add one later layer (10d) and check again | | 10c |
+| 13 | **Combat test**: one gun on the mail train, guards shoot back at high heat | Plan only | 11 |
 | 10d | Later layers, one at a time: telegraph wire home, 1-of-3 trip upgrades, stretch heat, cheaper town supplies, station tips, lie low ([Ideas](Ideas#expeditions-camps-and-towns)) | Only when a playtest asks | 13 |
 | 14 | Shop tools in the town store: crowbar, dynamite, conductor's cap | Plan only ([plan](https://claude.ai/artifact/26MXeiHEfxUnTpbJyrXwoi)) | 7c, 10a |
 | 16 | Pick an outlaw: 1 of 3 kits, ticket unlocks, 30% of a dead outlaw's stash to find | Plan only ([plan](https://claude.ai/artifact/2jbaFSUeinEx6LK6VafExR)) | 9, 14 |
@@ -51,7 +51,7 @@ The order of step 22 is set at the gate. The rest is a rough order.
 
 | # | Step | Waits on |
 |---|---|---|
-| 19 | Decide the parked drafts: quieter boarding ([#65](https://github.com/devlinjunker/train-robber/pull/65)) and the boarding plan ([#71](https://github.com/devlinjunker/train-robber/pull/71)) | 18 |
+| 19 | Decide the parked drafts: quieter boarding ([#65](https://github.com/devlinjunker/train-robber/pull/65)), set pieces ([#70](https://github.com/devlinjunker/train-robber/pull/70), paused 2026-12-12: the results aren't right yet) and the boarding plan ([#71](https://github.com/devlinjunker/train-robber/pull/71), on #70) | 18 |
 | 20 | Phase 3 plan and review, built on the combat test | 13, 18 |
 | 21 | Phase 3: the military payroll train and full combat, and **the Phase 3 gate** | 20 |
 | 22a | **Gang and hideout.** Banked money buys lasting hideout upgrades, recruits and contacts; trophies and the posters of fallen outlaws fill the hideout; each new outlaw is a gang member. Built so friends can join the gang when multiplayer comes | 18 |
@@ -64,7 +64,7 @@ The order of step 22 is set at the gate. The rest is a rough order.
 | 28 | Phase 5: the bank train, and its gate (the prototype's last) | 27 |
 | 29 | Regions down the line that change which trains run, and telling train types apart by sight | 25, 27, 28 |
 | 31 | **Gate: choosing a train.** Is choosing between train types fun? | 29 |
-| 32 | The daily day: a daily seed, a community line, a share card, with replays and logs that handle long runs. And **its gate**: do people come back tomorrow, and bring friends? | 10 |
+| 32 | The daily day: a daily seed, a community line, a share card, with replays and logs that handle long runs. Everyone starts the daily at the same bounty. And **its gate**: do people come back tomorrow, and bring friends? | 10 |
 | 33 | Full online multiplayer | 23 |
 | 34 | Shared world online: your gang shares one day and camp | 33 |
 | 35 | Cargo and tycoon trains, the later trains, deeper progression | Order not set |
