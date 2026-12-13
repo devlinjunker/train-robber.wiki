@@ -96,6 +96,29 @@ All from Devlin, 2026-10-18. Details, first-pick values and the open questions (
 | A wanted-level penalty for cancelling close to expiry, if playtests show cancel abuse (`cancelWantedDelta`, `cancelPenaltyBelowSec`) | Medium (only if playtests show abuse) | Open (no abuse seen yet) | [design: flag U6](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md#unclear) |
 | Bounty hunters who chase you on the map and on trains | Low | Open | [requirements: Time pressure and run end](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#time-pressure-and-run-end) |
 
+## Expeditions, camps and towns
+
+From the thread on camping after every train and looping back to the same spot (2026-12-12). The five core rules come first; the rest are later layers, each added only when a playtest shows it's needed. Every rule must show on screen when it changes something.
+
+| Idea | Rank | Status | Source |
+| --- | --- | --- | --- |
+| Core expedition rules (scheduled): camp stashes your saddlebag for a supplies fee ($100 + $50 per wanted level) and doesn't heal; bandages ($75, town store only) and the town doctor ($200 + $75 per wanted level) heal; taking the stage home from a town station banks the stash, heals you and ends the expedition; dying loses everything not banked | Scheduled (steps 8, 10a) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Trip payout: one loot multiplier per expedition (x1.0, 1.25, 1.5, 1.8, 2.0) that rises only when you rob a named stretch you haven't robbed this expedition. Shown on the stretch banner ("new ground" or "robbed this trip"), the summary and a HUD chip | Scheduled (step 10b) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Telegraph office: wire part of your stash home for a 20% fee without ending the expedition. Add if losing a big stash on death feels too harsh | Medium (later layer, when a playtest asks) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Pick 1 of 3 temporary upgrades after a robbery (extra saddlebag, quick hands, fast getaway, better awareness, quiet tools), lost when you go home. Add if the payout alone doesn't make the next train tempting | Medium (later layer) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Stretch heat: robbing the same stretch again puts it on alert (+1 guard and +10 starting heat per level, up to 3, cooling 1 a day), shown as "on alert" on the banner, never a number. Add if players still loop | Medium (later layer) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Cheaper camp supplies bought in town ($50 vs $100 at camp) | Medium (later layer) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Station tips on the next special train ($100) | Medium (after train variety) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Lie low: skip a day at camp to rest up to a 30% health floor, never a full heal. Add if hurt riders far from a town get stuck | Low (later layer) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Camping only at dusk, and wanted that cools with distance ridden instead of once a day (`wanted.decay per-distance`) | Low (experiments) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Going home from any camp instead of only a station (`expedition.homeFrom camp`) | Low (experiment) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Train variety on the existing line: 3 train setups, weighted random spawning instead of even spacing, occasional special shipments that are gone if you don't chase them; the expedition level later shifts the weights toward richer trains | Scheduled (step 10c, with train traits) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Train intel in levels (unknown, identified, scouted) from lookouts, station workers, informants and whistles | Medium | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Bounty multiplies no loot: fame makes richer trains more likely, adds guards, raises town and camp prices and gets you recognised in town faster (replaces today's +25% loot per wanted level) | Scheduled (step 12, bounty) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Legacy cache: 30% of a dead outlaw's stash can be found by the next outlaw | Scheduled (step 16, outlaw pick) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Gang and hideout progression that lasts across outlaws: hideout upgrades, recruits, contacts, trophies and the posters of fallen outlaws | Medium (after the life gate) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+| Lawmen on hot stretches, or the railroad answering with an express that doesn't slow, if looping still wins | Low (only if needed) | Open | Devlin, 2026-12-12, [camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8) |
+
 ## World and schedule
 
 | Idea | Rank | Status | Source |
@@ -137,6 +160,13 @@ Ideas we decided against. They are kept so they don't come up again without a re
 | --- | --- | --- |
 | An in-game panel for switching variants | Devlin, Phase 2 plan review, 2026-10-11 (G7) | Ready-made preset links on the [Playtesting](Playtesting) page do the job. The row above is kept. |
 | Friends' ghost riders in the daily demo, replayed from their runs | Devlin, procedural maps review, 2026-10-18 (D3) | Feels weird. Showing friends' choices on the result screen may come later. |
+| +5 starting heat per trip payout level | Devlin, 2026-12-13, simplify the expedition plan | Players never see it, and a long trip is already riskier because you carry more. |
+| Bandages heal double when used at camp | Devlin, 2026-12-13, simplify the expedition plan | A hidden multiplier. A bandage heals a set amount instead. |
+| A day limit on an expedition or a life (`life.days`) | Devlin, 2026-12-12 | Not sold on it; the stage home and the cost of camping end expeditions instead. |
+| A camp peddler selling bandages, or bandages found on trains | Devlin, 2026-12-12 | Towns are the only source, so there's a reason to go into them. |
+| A separate 1.25x fresh-ground loot bonus | Devlin, 2026-12-12 | Folded into the trip payout, so there's only one multiplier. |
+| A fixed hideout you ride back to | Devlin, 2026-12-12 | Riding back to a fixed spot was a chore in #72; the stage home from a town station replaces it. |
+| Healing fully at camp | Devlin, 2026-12-12 | Camps never fully heal; bandages, the doctor and the stage home do. |
 | Free multiplayer in the demo without progression | Devlin, procedural maps review, 2026-10-18 (D6) | It removes the reason to buy. An occasional free gang weekend replaces it. |
 
 ## Done
