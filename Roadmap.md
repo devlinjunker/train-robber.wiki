@@ -1,6 +1,6 @@
 What's being built now, what comes next and what's done. Last updated 2026-12-12.
 
-**Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) is in review and is being reworked into **expeditions**. Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
+**Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) has been reworked for **expeditions** and is ready to test ([try it on the open line](https://devlinjunker.github.io/train-robber/pr-preview/pr-73/?map=line&preset=roguelite&pr=73)). Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
 
 **Jump to:** [Now](#now-in-review) · [Next](#next-up-to-the-life-gate) · [After the life gate](#after-the-life-gate) · [Step notes](#step-notes) · [Done](#done)
 
@@ -25,9 +25,9 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 | 7c | Core loop: harder prizes, distraction rocks, roof hatch, loot at risk | [#68](https://github.com/devlinjunker/train-robber/pull/68) | |
 | 7o | Guards search where they lost you (doors, gaps between cars) | [#90](https://github.com/devlinjunker/train-robber/pull/90) | |
 | 7q | Town limits and the law sweep: trains slow in town, lawmen walk the train, and a run carries on if they don't see you | [#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y) | |
-| 8 | Stakes: loot rides in the saddlebag and is at risk. **To be reworked** to the camp rules above | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
-| 9 | Roguelite life: permadeath, three tickets out, wanted posters, top lives | [#73](https://github.com/devlinjunker/train-robber/pull/73) | 8 |
-| 10 | The day clock: dusk, the last train, nightfall | [#74](https://github.com/devlinjunker/train-robber/pull/74) | 9 |
+| 8 | Stakes, reworked 2026-12-12 and ready to test: camp stashes your saddlebag for a supplies fee and doesn't heal; hold C in any town to take the stage home, which banks and heals | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
+| 9 | Roguelite life: permadeath, three tickets out (now bought in town), wanted posters, top lives; the stash survives a reload and is lost on death | [#73](https://github.com/devlinjunker/train-robber/pull/73) | 8 |
+| 10 | The day clock: dusk, the last train, nightfall (which doesn't heal either) | [#74](https://github.com/devlinjunker/train-robber/pull/74) | 9 |
 
 ## Next: up to the life gate
 
@@ -37,13 +37,13 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 | 10a | Core towns: doctor, store (bandages) and station with the stage home. The stage takes you to the **hideout**: a simple screen where the stash is banked, your posters hang and you set out on the next expedition. Adds the bounty's town effects: prices and how fast you're recognised | Not started | 12 |
 | 10b | Trip payout | Not started | 10a |
 | 10c | Mail train variety, a light version of train types: the mail train in 3 setups, weighted spawning, special shipments and traits (was step 15), using the cars and guards we already have. The real train types (payroll, passenger, bank) come with Phases 3–5 | Plan only ([traits plan](https://claude.ai/artifact/4TsmoWkfMzkSgSwQ9hjL1N)) | 10b |
-| 11 | **Core loop check** (a playtest, not a build). The core loop is nailed down when, over three expeditions on the `roguelite` preset, players usually ride on after a robbery instead of camping, rob at least three different stretches per expedition, and go into a town on purpose at least once per expedition. If not, tune the numbers or add one later layer (10d) and check again | | 10c |
+| 11 | **Core loop check** (a playtest, not a build). The core loop is nailed down when, over three expeditions on the `roguelite` preset, players usually ride on after a robbery instead of camping, rob at least three different stretches per expedition, and go into a town on purpose at least once per expedition. After each robbery, also ask "what would you try next time?"; a loop worth replaying gets a concrete answer. If not, tune the numbers or add one later layer (10d) and check again | | 10c |
 | 13 | **Combat test**: one gun on the mail train, guards shoot back at high heat | Plan only | 11 |
 | 10d | Later layers, one at a time: telegraph wire home, 1-of-3 trip upgrades, stretch heat, cheaper town supplies, station tips, lie low ([Ideas](Ideas#expeditions-camps-and-towns)) | Only when a playtest asks | 13 |
 | 14 | Shop tools in the town store: crowbar, dynamite, conductor's cap | Plan only ([plan](https://claude.ai/artifact/26MXeiHEfxUnTpbJyrXwoi)) | 7c, 10a |
 | 16 | Pick an outlaw: 1 of 3 kits, ticket unlocks, 30% of a dead outlaw's stash to find | Plan only ([plan](https://claude.ai/artifact/2jbaFSUeinEx6LK6VafExR)) | 9, 14 |
 | 17 | Gate prep: tests, presets and the gate experiments (0.2.6) | Not started | 16 |
-| 18 | **The life gate.** Five outside players each play a life. Do they want to play another outlaw? | | 17 |
+| 18 | **The life gate.** Five outside players each play a life. Do they want to play another outlaw? Also compare two outlaw picks (16) on the same seed: did the pick lead to different decisions, and which would they choose next? | | 17 |
 
 ## After the life gate
 
@@ -56,7 +56,7 @@ The order of step 22 is set at the gate. The rest is a rough order.
 | 21 | Phase 3: the military payroll train and full combat, and **the Phase 3 gate** | 20 |
 | 22a | **Gang and hideout.** Banked money buys lasting hideout upgrades, recruits and contacts; trophies and the posters of fallen outlaws fill the hideout; each new outlaw is a gang member. Built so friends can join the gang when multiplayer comes | 18 |
 | 22 | Held back, order set at the gate: finding trains (smoke on the horizon, whistles, telegraph poles), [riding between trains](https://claude.ai/artifact/SGRCpgGzu2Mc2QjWdve4ek), more set pieces, rarer loot, a view cone through windows | 18 |
-| 23 | Network test: two players on one train | 21, 22a |
+| 23 | Network test: two players on one train. Watch what a player does when their friend is in trouble (pinned down, thrown off, caught) | 21, 22a |
 | 24 | Graphics upgrade to live 3D | 23 |
 | 25 | Land worth riding: biomes, hand-made set pieces, pacing along the line, camp spots that come from the land, and the first [map edges](Map-edges) | 24 |
 | 26 | More in towns: a fence, an outfitter, rumours and timetables to buy | 14 |
@@ -84,7 +84,7 @@ The order of step 22 is set at the gate. The rest is a rough order.
 
 ### The outlaw's life (steps 8–18)
 
-- **Stakes** (8): loot from a train rides in your saddlebag. You make camp on a stopped horse, far enough off the line. A hard crash spills some loot, and being thrown off costs health. [#72](https://github.com/devlinjunker/train-robber/pull/72) as it stands still banks your loot and heals you at camp; the rework changes both.
+- **Stakes** (8): loot from a train rides in your saddlebag. You make camp on a stopped horse, far enough off the line. A hard crash spills some loot, and being thrown off costs health. Reworked in [#72](https://github.com/devlinjunker/train-robber/pull/72): camp moves the saddlebag into a stash for $100 + $50 per wanted star and doesn't heal; holding C in any town takes the stage home, which banks and heals, standing in for the station until 10a. Maps with no towns (alpha-flats) still bank at camp, with no fee and no heal.
 - **The roguelite life** (9): one outlaw with a seeded name and face. Dying ends the life and shows their wanted poster. Buying a ticket out of the territory ends it alive, in three tiers at rising prices.
 - **The day clock** (10, [plan](https://claude.ai/artifact/NMP9nKuZKuQGi4WUniyBMi)): a day of daylight, then dusk with a richer, better-guarded last train, then nightfall with a short grace to make camp.
 - **Mail train variety** (10c): a light version of train types. Each mail train rolls one or two traits (express, night mail, double guard, locked doors, decoy prize car, heavy payroll chest) that you can read before you commit, weighted by bounty tier. It tests whether variety makes the next train tempting before any new train is built. The real types come later: the military payroll train (Phase 3), the passenger train (Phase 4) and the bank train (Phase 5), and regions (29) decide which run where.
