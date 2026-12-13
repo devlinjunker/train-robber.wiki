@@ -34,12 +34,11 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 
 | # | Step | Status | Waits on |
 |---|---|---|---|
-| 10a | Core towns: doctor, store (bandages) and station with the stage home | Not started | 10 |
+| 12 | **Bounty replaces wanted** (moved up 2026-12-12). The law changes per bounty tier, and the tier sets how rich trains are, how many guards ride, camp and town prices, and how fast you're recognised in town. It multiplies no loot | Plan only ([plan](https://claude.ai/artifact/92LwMDQ1LrJihgS37h31uy)) | 10 |
+| 10a | Core towns: doctor, store (bandages) and station with the stage home. The stage takes you to the **hideout**: a simple screen where the stash is banked, your posters hang and you set out on the next expedition | Not started | 12 |
 | 10b | Trip payout | Not started | 10a |
-| 10c | Train variety: 3 train setups, weighted spawning, special shipments, and train traits (was step 15) | Plan only ([traits plan](https://claude.ai/artifact/4TsmoWkfMzkSgSwQ9hjL1N)) | 10b |
+| 10c | Mail train variety, a light version of train types: the mail train in 3 setups, weighted spawning, special shipments and traits (was step 15), using the cars and guards we already have. The real train types (payroll, passenger, bank) come with Phases 3–5 | Plan only ([traits plan](https://claude.ai/artifact/4TsmoWkfMzkSgSwQ9hjL1N)) | 10b |
 | 10d | Later layers, one at a time: telegraph wire home, 1-of-3 trip upgrades, stretch heat, cheaper town supplies, station tips, lie low ([Ideas](Ideas#expeditions-camps-and-towns)) | Only when a playtest asks | 10b |
-| 11 | Stakes 2: a fast exposed route and a slow safe one off the line | Not started | 8 |
-| 12 | Bounty replaces wanted, and the law changes per bounty tier | Plan only ([plan](https://claude.ai/artifact/92LwMDQ1LrJihgS37h31uy)) | 8, 9 |
 | 13 | Combat test: one gun on the mail train, guards shoot back at high heat (can run alongside 12) | Plan only | 8, 9 |
 | 14 | Shop tools in the town store: crowbar, dynamite, conductor's cap | Plan only ([plan](https://claude.ai/artifact/26MXeiHEfxUnTpbJyrXwoi)) | 7c, 10a |
 | 16 | Pick an outlaw: 1 of 3 kits, ticket unlocks, 30% of a dead outlaw's stash to find | Plan only ([plan](https://claude.ai/artifact/2jbaFSUeinEx6LK6VafExR)) | 9, 14 |
@@ -55,8 +54,9 @@ The order of step 22 is set at the gate. The rest is a rough order.
 | 19 | Decide the parked drafts: quieter boarding ([#65](https://github.com/devlinjunker/train-robber/pull/65)) and the boarding plan ([#71](https://github.com/devlinjunker/train-robber/pull/71)) | 18 |
 | 20 | Phase 3 plan and review, built on the combat test | 13, 18 |
 | 21 | Phase 3: the military payroll train and full combat, and **the Phase 3 gate** | 20 |
+| 22a | **Gang and hideout.** Banked money buys lasting hideout upgrades, recruits and contacts; trophies and the posters of fallen outlaws fill the hideout; each new outlaw is a gang member. Built so friends can join the gang when multiplayer comes | 18 |
 | 22 | Held back: G7 replays for long runs, G9 finding trains, G14a trains both ways, [riding between trains](https://claude.ai/artifact/SGRCpgGzu2Mc2QjWdve4ek), more set pieces and G10c landmarks, rarer loot, a view cone through windows | 18 |
-| 23 | Network test: two players on one train | 21 |
+| 23 | Network test: two players on one train | 21, 22a |
 | 24 | Graphics upgrade to live 3D | 23 |
 | 25 | G10 rest: land worth riding, with the first [map edges](Map-edges) | 24 |
 | 26 | G12: the rest of towns as places | 14 |
@@ -73,8 +73,10 @@ The order of step 22 is set at the gate. The rest is a rough order.
 ## Why this order
 
 - **Finish the open PRs first,** because the life stack and everything after it build on them.
-- **Towns, the trip payout and train variety come straight after the life stack.** Without them, camping after every train and looping back are the best play.
-- **The bounty, shop tools and outlaw pick come before the gate,** because they give you a reason to start another outlaw.
+- **The bounty comes straight after the life stack,** because it shapes how trains, prices and the law work on every expedition. Building towns and train variety before it would mean redoing them.
+- **Then towns, the trip payout and mail train variety.** Without them, camping after every train and looping back are the best play.
+- **Shop tools and the outlaw pick come before the gate,** because they give you a reason to start another outlaw.
+- **The gang and hideout come after the gate.** The gate first checks that one life is worth playing; a simple hideout screen (10a) is enough until then. Gang progression then gives a reason to play the next life, and it's the home that multiplayer friends join.
 - **The combat test comes early,** because gunfights may be the fun part. Full Phase 3 builds on what it shows.
 - **Anything that doesn't make a life more fun waits until after the gate.**
 - **The network test follows Phase 3,** while combat is fresh. 3D comes before the rest of G10, since G10 is mostly art.
@@ -86,8 +88,9 @@ The order of step 22 is set at the gate. The rest is a rough order.
 - **Stakes** (8): loot from a train rides in your saddlebag. You make camp on a stopped horse, far enough off the line. A hard crash spills some loot, and being thrown off costs health. [#72](https://github.com/devlinjunker/train-robber/pull/72) as it stands still banks your loot and heals you at camp; the rework changes both.
 - **The roguelite life** (9): one outlaw with a seeded name and face. Dying ends the life and shows their wanted poster. Buying a ticket out of the territory ends it alive, in three tiers at rising prices.
 - **The day clock** (10, [plan](https://claude.ai/artifact/NMP9nKuZKuQGi4WUniyBMi)): a day of daylight, then dusk with a richer, better-guarded last train, then nightfall with a short grace to make camp.
-- **Train traits** (10c): each mail train rolls one or two traits (express, night mail, double guard, locked doors, decoy prize car, heavy payroll chest) that you can read before you commit. **Open question:** the plan weights traits by bounty tier, but bounty tiers only arrive in step 12. What weights them until then?
-- **Bounty** (12): a dollar bounty that rises as you bank. It's your score, the poster reward and the difficulty dial, and cash is a separate wallet. It multiplies no loot: it makes richer trains likelier, adds guards, raises prices and gets you recognised faster in town.
+- **Mail train variety** (10c): a light version of train types. Each mail train rolls one or two traits (express, night mail, double guard, locked doors, decoy prize car, heavy payroll chest) that you can read before you commit, weighted by bounty tier. It tests whether variety makes the next train tempting before any new train is built. The real types come later: the military payroll train (Phase 3), the passenger train (Phase 4) and the bank train (Phase 5), and G13 decides which run where.
+- **Bounty** (12, moved ahead of 10a): a dollar bounty that rises as you bank. It's your score, the poster reward and the difficulty dial, and cash is a separate wallet. It multiplies no loot: it makes richer trains likelier, adds guards, raises prices and gets you recognised faster in town.
+- **Gang and hideout** (22a): the stage home takes you to the hideout. Before the gate it's a simple screen; after it, banked money builds lasting upgrades and the gang that later outlaws (and multiplayer friends) belong to. Ideas: hideout upgrades, recruits, contacts, trophies, a part of a dead outlaw's stash recovered.
 - **Shop tools** (14): tools are lost when the outlaw dies.
 - **Pick an outlaw** (16): the tickets you've reached open new kits, traits and car layouts, never more power.
 - **The life gate** (18): passes if players want to start another outlaw. It also sets the day length, the ticket prices and the bounty tiers.
@@ -166,5 +169,5 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 
 **Big changes of direction**
 
-- **2026-12-12:** a life became a run of expeditions ([camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8)). Train traits moved from step 15 to 10c.
+- **2026-12-12:** a life became a run of expeditions ([camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8)). The bounty moved ahead of towns; train traits moved from step 15 into 10c; gang and hideout added as 22a; Stakes 2 (step 11) moved to [Ideas](Ideas).
 - **2026-11-12:** the game became a roguelite, and the life gate replaced the Phase 2 gate ([design and build order review](https://claude.ai/artifact/AVUuNMEaWwgEJfWV6v42pg)).
