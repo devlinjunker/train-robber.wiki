@@ -115,7 +115,7 @@ There's no Phase 3 plan yet. It starts with a plan and a review, built on the co
 
 ### Generated maps
 
-The design is on [A day on the line](A-day-on-the-line). The old G numbers map onto the steps above: day clock (10), finding trains (22), land worth riding (25), more in towns (26), regions (29), the daily day (32) and shared world (34). Landmarks, trains both ways and forks in the line are on [Ideas](Ideas).
+The October world design is on [A day on the line](Archived-A-day-on-the-line) (archived). The old G numbers map onto the steps above: day clock (10), finding trains (22), land worth riding (25), more in towns (26), regions (29), the daily day (32) and shared world (34). Landmarks, trains both ways and forks in the line are on [Ideas](Ideas).
 
 ### Multiplayer and 3D (steps 23, 24, 33 and 34)
 
@@ -125,7 +125,7 @@ The design is on [A day on the line](A-day-on-the-line). The old G numbers map o
 ## Not scheduled
 
 - [Ideas](Ideas): every idea with its rank, and the ones we decided against
-- [Progression and replayability](Progression-and-replayability), and the [review that maps it to these steps](Progression-review-by-roadmap)
+- [Archive](Archive): [Progression and replayability](Archived-Progression-and-replayability) and older pages, kept for their ideas
 - [Map edges](Map-edges), including Pinkertons, who come with or after Phase 3 combat
 
 The repo has the full detail: [requirements](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md), [technical design](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md) and [phase plans](https://github.com/devlinjunker/train-robber/tree/main/docs/plans). Versions follow `0.<phase>.<milestone>`: the gate prep is 0.2.6, and Phase 3 starts at 0.3.x.

@@ -20,7 +20,7 @@ Each idea also has a status:
 
 Ideas we said no to that never had a row are under [Declined](#declined).
 
-Some ideas have their own page: [Map edges](Map-edges) (what stops you riding off the side of the line) and [Progression and replayability](Progression-and-replayability) (careers, memorable robberies and reasons to return).
+Some ideas have their own page: [Map edges](Map-edges) (what stops you riding off the side of the line) and [Progression and replayability](Archived-Progression-and-replayability) (archived; careers, memorable robberies and reasons to return).
 
 ## From playtests
 
@@ -138,7 +138,7 @@ From the thread on camping after every train and looping back to the same spot (
 | Idea | Rank | Status | Source |
 | --- | --- | --- | --- |
 | Horse upgrades, gear and weapons, a hideout, then reputation and bounty | Medium | Open | [requirements: World, schedule and progression](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#world-schedule-and-progression) |
-| Optional goals, objectives and achievements that encourage trying different approaches such as stealth, shooting, blasting vaults and unlocking doors | Medium | Open; supportive of experimentation rather than the main reason to play | Devlin, 2026-10-28; [Progression and replayability](Progression-and-replayability#goals-objectives-and-achievements) |
+| Optional goals, objectives and achievements that encourage trying different approaches such as stealth, shooting, blasting vaults and unlocking doors | Medium | Open; supportive of experimentation rather than the main reason to play | Devlin, 2026-10-28; [Progression and replayability](Archived-Progression-and-replayability#goals-objectives-and-achievements) |
 | A leaderboard tied to accounts instead of local only | Low | Open | [requirements: open questions](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md#edge-cases-and-open-questions) |
 
 ## Presentation, input and platform

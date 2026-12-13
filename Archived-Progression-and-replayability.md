@@ -1,12 +1,14 @@
+> **Archived 2026-12-12.** Written in October 2026, before the game became a roguelite built around expeditions. It's kept for its ideas and reasoning, not as the plan. The current plan is the [Roadmap](Roadmap), and unscheduled ideas are on [Ideas](Ideas); where this page differs, those win. Other archived pages: [Archive](Archive).
+
 # Progression and reasons to return
 
 Working exploration, October 2026. This document collects the earlier progression proposal and the subsequent discussion about why someone would return on another real-world day or start a new character. Ideas and examples here are **proposals to playtest**, not scheduled features or new decisions. The [requirements](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md) and [technical design](https://github.com/devlinjunker/train-robber/blob/main/docs/technical-design.md) remain the sources of truth for decided behavior; the [Roadmap](Roadmap) keeps the build order.
 
 The earlier [progression and reasons to keep playing proposal](https://claude.ai/code/artifact/3f07eb5c-ed70-4843-aff0-b629edc4f361) contains the original catalog and historical context. Some of its assumptions predate the current day-on-the-line design. [Ideas](Ideas) indexes unscheduled ideas; this document does not schedule them.
 
-For when to revisit each idea, its dependencies and the questions to ask, see [Progression and replayability: roadmap review](Progression-review-by-roadmap). That review does not change the roadmap or schedule the proposals.
+For when to revisit each idea, its dependencies and the questions to ask, see [Progression and replayability: roadmap review](Archived-Progression-review-by-roadmap). That review does not change the roadmap or schedule the proposals.
 
-The smallest proposed career loop—one persistent ambition, a legible world response and one quick between-day choice—is detailed in the review's [Career return loop](Progression-review-by-roadmap#career-return-loop-ambition-world-response-and-a-choice) section.
+The smallest proposed career loop—one persistent ambition, a legible world response and one quick between-day choice—is detailed in the review's [Career return loop](Archived-Progression-review-by-roadmap#career-return-loop-ambition-world-response-and-a-choice) section.
 
 ## Current leanings
 
@@ -217,7 +219,7 @@ Two mechanics, neither on the [Roadmap](Roadmap) yet, sit behind several of the 
 
 | Mechanic | Scenarios it enables | Where to propose it |
 | --- | --- | --- |
-| A loot bag that can be dropped or thrown off the train and picked up by a rider | A heavy bag dropped after a player is knocked off; loot stranded on the wrong side of a guarded train; more vault gold than the crew can carry; a Rider who specializes in recovery | Phase 3 plan review ([roadmap step 12](Progression-review-by-roadmap#12-phase-3-plan-and-review)), so the payroll train can test it (Devlin, 2026-10-28) |
+| A loot bag that can be dropped or thrown off the train and picked up by a rider | A heavy bag dropped after a player is knocked off; loot stranded on the wrong side of a guarded train; more vault gold than the crew can carry; a Rider who specializes in recovery | Phase 3 plan review ([roadmap step 12](Archived-Progression-review-by-roadmap#12-phase-3-plan-and-review)), so the payroll train can test it (Devlin, 2026-10-28) |
 | A locked car opened by a key held elsewhere, or by another tool | A valuable car locked with the conductor's key elsewhere; different tools opening the same secured car; Ghost and Demolitionist identities | No step yet; the bank train (step 25) is the natural review point |
 
 ## Bigger ideas: a hard goal, varied boarding, and jail (2026-10-29)
@@ -427,7 +429,7 @@ Playtest objectives against the same robbery without them: do players voluntaril
 
 The current roadmap has robbery, day and career playtest gates. Build on those rather than assuming a progression layer can repair a repetitive core loop.
 
-**Start with three of these (Devlin, 2026-10-28):** test 1 at the robbery gate (step 9), asking "what would you try next time?"; test 6 at the two-player network test (step 18), watching what players do when a friend is in trouble; and test 3 at the career gate (step 23). The [roadmap review](Progression-review-by-roadmap#priority-review-points) lists what to ask at each.
+**Start with three of these (Devlin, 2026-10-28):** test 1 at the robbery gate (step 9), asking "what would you try next time?"; test 6 at the two-player network test (step 18), watching what players do when a friend is in trouble; and test 3 at the career gate (step 23). The [roadmap review](Archived-Progression-review-by-roadmap#priority-review-points) lists what to ask at each.
 
 1. **Robbery and day:** Does finding, boarding, looting and escaping remain fun over repeated trains and days?
 2. **Different characters:** Try two characters such as Ghost and Gunslinger on the same train and seed. Did they lead to different decisions? Which would the player choose next?

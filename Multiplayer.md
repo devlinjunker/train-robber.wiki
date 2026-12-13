@@ -26,6 +26,6 @@ How loot is split, whose heat counts, and where saves live once there are accoun
 ## Where it shows up
 
 - **After Phase 3:** the network test, kept working through Phases 4 and 5.
-- **Full online multiplayer:** after Phase 5 and the daily day (G15).
-- **G15, the daily day:** owners can ride the daily as a gang with friends who don't own the game, and an occasional free gang weekend lets free players ride together.
-- **G16, shared world online:** your gang shares one day and camp, a server checks the chunks near each player, and Pinkertons split up to chase each player.
+- **Full online multiplayer:** after the network test (Roadmap step 33).
+- **The daily day (step 32):** owners can ride the daily as a gang with friends who don't own the game, and an occasional free gang weekend lets free players ride together.
+- **Shared world online (step 34):** your gang shares one day and camp, a server checks the chunks near each player, and Pinkertons split up to chase each player.

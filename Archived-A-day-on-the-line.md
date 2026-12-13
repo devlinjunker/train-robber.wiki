@@ -1,3 +1,5 @@
+> **Archived 2026-12-12.** Written in October 2026, before the game became a roguelite built around expeditions. It's kept for its ideas and reasoning, not as the plan. The current plan is the [Roadmap](Roadmap), and unscheduled ideas are on [Ideas](Ideas); where this page differs, those win. Other archived pages: [Archive](Archive).
+
 The world design that the generated-maps steps (the G series on the [Roadmap](Roadmap)) are building toward. It comes from the [procedural maps options doc](https://claude.ai/artifact/7qncafySjNAx8pW92fVcXg), whose 16 review decisions are recorded in its "Decisions from review" table and in the [requirements](https://github.com/devlinjunker/train-robber/blob/main/docs/requirements.md) under "World structure: a day on the line". These are initial picks to build and playtest, not final.
 
 ## Three time scales
