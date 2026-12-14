@@ -276,12 +276,23 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `ai.heatGuards.enabled` | true | Heat bands change every guard on the train (below). Off in `heat-guards-off`. |
 | `ai.heatGuards.sightBonusTiles` | `[0,2,4]` | In-car sight added per heat band (low, mid, high). Ledge and roof sight and the cone angle don't change. |
 | `ai.heatGuards.calmBonusSec` | `[0,1,2]` | Added to `ai.calmSec` per band. |
-| `ai.heatGuards.searchBonusSec` | `[0,1,2]` | Added to the search after losing you (`ai.alertCalmSec`) per band. |
+| `ai.heatGuards.searchBonusSec` | `[0,1,2]` | Added to the look-around after losing you (`ai.search.lookAroundSec`, or `ai.alertCalmSec` with search off) per band. |
 | `ai.heatGuards.hearingScale` | `[1,1.15,1.3]` | Hearing reach per band. |
 | `ai.heatGuards.chaseBonusTilesPerSec` | `[0,0.5,1]` | Added to the chase speed per band. |
 | `ai.heatGuards.roundsBonusShare` | `[0,0.25,0.5]` | Added to `ai.rounds.share` per band: more unaware guards walk rounds as heat rises. |
 | `ai.guardMemory.enabled` | true | A guard that goes alert remembers you for the rest of the run, with a red eye over it (`?remembers=off` hides it). A different train has fresh guards. |
 | `ai.guardMemory.sightBonusTiles`, `ai.guardMemory.hearingScale` | 5, 1.25 | Extra sight and hearing for a guard that remembers you, on top of the band. |
+| `ai.search.enabled` | true | **Guard search** ([#90](https://github.com/devlinjunker/train-robber/pull/90)): a guard that loses you walks to the last spot it saw or heard you without calming down on the way, then looks around: out of nearby doors (then both ways along the platform or ledge), across the gap to the next car's platform and along the sides, and past crates on both sides. Then it sweeps slowly where it stands. Off: it walks to the spot and sweeps until `ai.alertCalmSec`. |
+| `ai.search.whenSuspicious` | true | A guard that remembers you (red eye) searches the same way when it only hears or glimpses you. |
+| `ai.search.distractions` | true | A guard that hears a distraction rock land searches round where it landed the same way. Off: it walks over and looks, then calms down. |
+| `ai.search.lookAroundSec` | 5 | How long it looks around once at the spot, plus `ai.heatGuards.searchBonusSec` per band (6 / 7 s at mid / high heat). |
+| `ai.search.reachTimeoutSec` | 10 | Gives up reaching the spot after this and looks around where it is. |
+| `ai.search.radiusTiles`, `ai.search.maxSpots` | 12, 5 | How far from the spot (in walking steps) it checks hiding places, and how many it checks. |
+| `ai.search.peekSec` | 0.75 | How long it looks each way at a hiding place (a doorway or the gap has three ways). |
+| `ai.search.places.doors`, `.gaps`, `.cover` | true, true, true | Which kinds of hiding place it checks. |
+| `ai.search.speedTilesPerSec` | 2.5 | Pace while searching. |
+| `ai.search.afterSearch` | `sweep` | After the look-around, until it calms down: `sweep` slowly back and forth, or `stand` still facing the way it last looked. |
+| `ai.search.sweepTurnRateDegPerSec`, `ai.search.sweepSec` | 30, 2.5 | How fast it turns when sweeping, and how long before it turns back (about 75° each way). |
 | `ai.talk.sightScale` | 0.25 | A talking guard's sight range as a share of its normal range: a quarter-length cone. |
 | `ai.sight.rangeTiles` | 10 | How far guards see. |
 | `ai.sight.coneHalfAngleDeg` | 55 | Half the width of the sight cone (a 110° cone). |
@@ -452,18 +463,6 @@ These are only on each PR's preview until it merges. When one merges, its rows m
 | `extraction.mountSpill` (`mountSpill` group) | `share` | A good mount now loses 30% of the carried value (`extraction.spillShare`) by default. Preset `spill-random` is the old one random item. |
 | `hud.summaryDelaySec` | 3.5 | The run summary waits this long after a good mount, so you see LOST LOOT first. 0 shows it at once. |
 | `hud.lostLootSec` | 3.5 | How long LOST LOOT stays over your head. |
-
-**Guard search** ([#90](https://github.com/devlinjunker/train-robber/pull/90), [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-90/?map=alpha-flats&preset=start-aboard)): a guard that loses you walks to the last spot it saw or heard you without calming down on the way, then looks around: out of nearby doors, along the gaps between cars, then where it stands. A guard with the red eye that only hears you searches too.
-
-| Path | Default | What it does |
-| --- | --- | --- |
-| `ai.search.enabled` | true | Off: the guard walks to the spot and sweeps until `ai.alertCalmSec`, as on main. |
-| `ai.search.whenSuspicious` | true | A guard that remembers you searches when only suspicious, too. |
-| `ai.search.lookAroundSec` | 5 | Look-around length, plus `ai.heatGuards.searchBonusSec` per band. |
-| `ai.search.reachTimeoutSec` | 10 | Gives up reaching the spot after this and looks around where it is. |
-| `ai.search.radiusTiles`, `ai.search.maxSpots`, `ai.search.peekSec` | 8, 3, 1 | How far from the spot (in walking steps) it checks hiding places, how many it checks, and how long it looks at each. |
-| `ai.search.speedTilesPerSec` | 2.5 | Pace while searching. |
-| `ai.search.places.doors`, `.gaps`, `.cover` | true, true, false | Which kinds of hiding place it checks. |
 
 **Town law** ([#92](https://github.com/devlinjunker/train-robber/pull/92), [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-92/?map=line), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y)): towns have limits, marked by signs with a red band ("<TOWN> / TOWN LIMITS") and a banner on the way in, from 60 tiles before the platform to 120 after. Trains ease down to yard speed before the near sign and back up after. Reaching a town no longer ends the run: as the cars pass the platform, lawmen (tan coat, pale hat, star) step on, two at the front car and one at the middle car, plus one at car 5 in the high heat band. They walk back like guards and step off at the far sign. Caught by one, the run ends as caught; still aboard after, the clock runs to the next town ("law boards at <TOWN>"). Out on a platform, coupling, ledge or roof inside the limits for 1.5 s, every lawman aboard sees you. Committing while the train is inside the limits is witnessed (heat starts with the low band full), and the prompt there waits for E. Esc on a commit prompt declines that train until you ride out of range. It replaces #69's town clock stopgap, which it turns off.
 
