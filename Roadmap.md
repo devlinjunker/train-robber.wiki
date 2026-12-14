@@ -22,7 +22,6 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 
 | # | Step | PR | Waits on |
 |---|---|---|---|
-| 7c | Core loop: harder prizes, distraction rocks, roof hatch, loot at risk | [#68](https://github.com/devlinjunker/train-robber/pull/68) | |
 | 7o | Guards search where they lost you (doors, gaps between cars) | [#90](https://github.com/devlinjunker/train-robber/pull/90) | |
 | 7q | Town limits and the law sweep: trains slow in town, lawmen walk the train, and a run carries on if they don't see you | [#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y) | |
 | 8 | Stakes, reworked 2026-12-12 and ready to test: camp stashes your saddlebag for a supplies fee and doesn't heal; hold C in any town to take the stage home, which banks and heals | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
@@ -142,6 +141,7 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 | 6 | M6a: the Playtests page | [#55](https://github.com/devlinjunker/train-robber/pull/55) |
 | 7a | The whistled horse no longer gets stuck | [#62](https://github.com/devlinjunker/train-robber/pull/62) |
 | 7b | M6b: heat drives guards and wanted | [#58](https://github.com/devlinjunker/train-robber/pull/58) |
+| 7c | Core loop: prizes in guarded cars (slow, loud, heavy), mouse-aimed distraction rocks, roof hatches on half the prize cars, loot at risk, a heard whistle, guards no faster than you outside, and a peek into the next car | [#68](https://github.com/devlinjunker/train-robber/pull/68) |
 | 7d | Guards walk between cars | [#51](https://github.com/devlinjunker/train-robber/pull/51) |
 | 7e | Fall test setup (rock-cut map) | [#61](https://github.com/devlinjunker/train-robber/pull/61) |
 | 7f | G6: towns and timetables | [#47](https://github.com/devlinjunker/train-robber/pull/47) |

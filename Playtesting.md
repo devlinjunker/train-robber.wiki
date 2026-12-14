@@ -143,6 +143,13 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `verbs.search.hiddenSearchTimeSec` | 1.8 | Seconds of holding E on a hidden stash to reveal what is in it. The item then lies there to be searched again at its own time. |
 | `verbs.search.timeScale` | 1 | Multiplies every search time, hidden stashes included. |
 | `verbs.search.hiddenLoot` | true | Whether hidden stashes get loot at all. |
+| `loot.prizePlacement` | `guarded` | Where the prizes (gold strongbox, mail sack) go: `guarded` puts them in the car with the most guards; `any` is anywhere, as before #68. |
+| `loot.prize.searchTimeScale`, `loot.prize.searchNoiseTiles` | 2.7, 6 | A prize takes this many times longer to search (about 6 s), and the search carries this far instead of `ai.noise.searchRadiusTiles`. |
+| `carry.prizeSpeedScale` | 0.7 | Carrying a prize slows you to this share, on top of the weight slowdown, roofs included (the HUD shows `speed 70%`). |
+| `verbs.throw.perRun` | 2 | Distraction rocks per run: click aboard to throw one where you point (0 turns rocks off). The HUD shows `rocks N`. Works while your horse is coming too. |
+| `verbs.throw.rangeTiles` | 9 | How far a rock flies; the crosshair stops and dims past this or behind a wall. |
+| `verbs.throw.overFurniture` | true | Rocks fly over crates and barrels; walls, windows and shut doors still stop them. |
+| `verbs.throw.noiseRadiusTiles`, `verbs.throw.checkSec` | 6, 6 | Guards (not already alert) this close to where it lands turn suspicious and go to look there for at least this long. |
 
 **Trains**
 
@@ -154,6 +161,9 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
 | `hud.lootTotalSec` | 4 | How long the LOOT total box shows in the top right after you get away (extract or cash out). |
 | `hud.showTownEta` | false | The next-town ETA line under the clock on an open line (same as `?townEta=`). |
+| `hud.peekNextCar.enabled`, `hud.peekNextCar.rangeTiles` | true, 9 | Inside a car, or on its end platform or the coupling, with a clear line through the end doors, the near part of the next car opens up out to this far from you (no loot shown), with its guards and their cones. |
+| `hud.peekNextCar.matchGuardSight` | true | A guard in another car shows through the doorways as far away as it could see you (its heat and memory sight bonuses included). `false`: only the base `ai.sight.rangeTiles`. |
+| `hud.peekNextCar.coneMarginTiles` | 4 | A guard you can't see yet shows its cone alone, over the roof, once it is within its reach plus this many tiles of you. 0 turns the early cones off. |
 
 **Committing**
 
@@ -278,11 +288,13 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `ai.noise.walkRadiusTiles`, `ai.noise.runRadiusTiles` | 1.5, 5 | How far your footsteps carry when walking or running. |
 | `ai.noise.crouchRadiusTiles` | 1 | How far crouched footsteps carry: a guard hears you sneak right behind it. |
 | `ai.noise.searchRadiusTiles` | 3 | How far searching loot (holding E, hidden stashes too) carries, crouched or not. |
+| `ai.noise.whistleRadiusTiles`, `ai.noise.whistleSec` | 3.75, 1.5 | Whistling for your horse (F aboard) makes this much noise for this long (0 is silent). |
 | `ai.sight.crouchCoverMin` | 0.25 | The least cover that hides a crouched player (crates 0.5, barrels 0.4, benches 0.25). |
 | `ai.loseSightSec` | 3 | Seconds a chasing guard goes without seeing or hearing you before it gives up and searches where it last saw you (a **?** over it). It stays alert. |
 | `ai.alertAfterSec` | 1 | Seconds in view before a guard raises the alarm. |
 | `ai.calmSec`, `ai.alertCalmSec` | 4, 6 | Seconds before a guard calms down. |
 | `ai.chaseSpeedTilesPerSec` | 4 | How fast an alert guard chases you. |
+| `ai.matchPlayerSpeed.outside`, `.inside`, `.scale` | true, false, 1 | A chasing guard out on a platform, ledge, coupling or roof goes no faster than scale x the speed you could go there, slowed by what you carry (not by crouching or searching). `inside` applies it in the cars too. |
 | `ai.catchRangeTiles` | 0.8 | How close a guard gets to throw you off. |
 | `ai.thrownOffLootShare` | 1 | Share of carried items lost when a guard throws you off, picked at random: all of it by default, with ALL LOOT LOST over your head. 0 keeps everything. |
 | `ai.fellLootShare` | 0.5 | Share of carried items lost when a rock knocks you off a ledge. |
@@ -343,6 +355,8 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `outside.roof.ladderRow` | 1 | Which row across the car the ladder stands in (0 is the left edge). |
 | `outside.roof.ladderReachTiles` | 1 | How close to the foot (on the platform) or the top (on the roof) you must be for E to climb. |
 | `outside.roof.climbSec` | 1 | How long a climb up or down takes. |
+| `outside.roof.hatch.cars`, `outside.roof.hatch.share` | `prize`, 0.5 | Which cars can have a roof hatch (`prize` cars, `all` or `none`) and the chance each really gets one, rolled per run. E on the trapdoor drops you in (a loud stumble); E on the lit floor under it climbs out. Guards don't use hatches. |
+| `outside.roof.hatch.climbSec`, `outside.roof.hatch.reachTiles` | 1.5, 1 | How long going through a hatch takes, and how close E works. |
 | `outside.roof.speedTilesPerSec` | 5 | Top speed on a roof (inside it is 8). Walking is half that; crouched is that times the crouch speed. |
 | `outside.roof.dropStumbleSec` | 0.6 | Stumble after walking off a roof end or landing a jump short. |
 | `outside.roof.noise.walkRadiusTiles` | 3 | How far walking on a roof carries. Only a guard inside the car under you hears it. |
@@ -481,6 +495,8 @@ These are only on each PR's preview until it merges. When one merges, its rows m
 | F, aboard | Whistle for your horse (again while it comes, to switch it to the side you now stand on) |
 | Space, aboard | With your horse alongside and you at a door on its side: jump onto it on the mount meter |
 | E, aboard at a ladder | Climb to the roof from an end platform, or climb down from the roof at any car's ladder (1 s) |
+| E, at a roof hatch | On some prize cars: drop in through the trapdoor from the roof (a loud stumble), or climb out from the lit floor under it (1.5 s) |
+| Mouse click, aboard | Throw a distraction rock where you point (a yellow crosshair follows the mouse; 2 a run). Guards near where it lands go to look |
 | Space, on a roof | Jump the way you are moving. Run (Shift) at the gap from near the edge to clear it: walking is too slow, and the prompt says so near a roof end. Short lands you on the coupling or platform, off the side is a fall |
 | C, aboard | Crouch or stand (`?crouch=hold` to hold instead). Crouched you creep at 2 tiles/s, your footsteps barely carry, and crates, barrels and benches hide you from guards |
 | W A S D, aboard | Walk inside the car, screen-relative (W+D walks toward the front); hold Shift to run |
@@ -517,7 +533,7 @@ These are only on each PR's preview until it merges. When one merges, its rows m
 
 When the clock hits 0 while your horse is alongside and you stand at a door on its side, you get 3 s more (`countdown.graceSec`) to jump. "OUT OF TIME: jump now!" with the seconds left shows just above the mount meter. In the last 10 s with the horse alongside, the panel reminds you that a door gives you that extra time.
 
-The HUD shows the phase at the top right and health with the day number under it (always, not just on a robbery), and at the bottom what to do next and the last rejection or jump result. The doors on your side of the train carry markers: dim out of range, an orange ring in range at the wrong speed, and a filled green circle when in range and matched. Under the meter, `MATCHED`, `TOO FAST` or `TOO SLOW` gives your speed against the train's. Off-screen trains get an arrow on the screen edge with their distance, gold for the one you committed to (on an open line it points at the next town instead; see [Open line](#open-line)). Committing to a train locks the zoom for the whole run (1 in iso, 1.75 top-down, or `?runZoom=`), aboard too; the zoom keys and wheel come back when the run ends, at the zoom you rode with. Every zoom change, including those two, eases over about half a second rather than jumping. Aboard, the view stays the same: your car opens up (no roof, low walls) so you can see yourself walking in it, and the camera rides along with the train. When a car is between the camera and your horse and rider (or you, aboard), a round hole is cut through the car around you, so you and the ground behind it show through.
+The HUD shows the phase at the top right and health with the day number under it (always, not just on a robbery), and at the bottom what to do next and the last rejection or jump result. The doors on your side of the train carry markers: dim out of range, an orange ring in range at the wrong speed, and a filled green circle when in range and matched. Under the meter, `MATCHED`, `TOO FAST` or `TOO SLOW` gives your speed against the train's. Off-screen trains get an arrow on the screen edge with their distance, gold for the one you committed to (on an open line it points at the next town instead; see [Open line](#open-line)). Committing to a train locks the zoom for the whole run (1 in iso, 1.75 top-down, or `?runZoom=`), aboard too; the zoom keys and wheel come back when the run ends, at the zoom you rode with. Every zoom change, including those two, eases over about half a second rather than jumping. Aboard, the view stays the same: your car opens up (no roof, low walls) so you can see yourself walking in it, and the camera rides along with the train. Near an end door you can see into the next car: its near part opens up out to 9 tiles from you, with its guards, and a guard's cone shows over the roof before it can reach you (`hud.peekNextCar`). Carrying anything, the HUD reads CARRYING with its value, and turns red with AT RISK while a guard is alert. When a car is between the camera and your horse and rider (or you, aboard), a round hole is cut through the car around you, so you and the ground behind it show through.
 
 The debug readout (top left, backquote hides it) keeps the details: the `run:` line with the phase and jump count, the `boarding:` line with the door distance and speed difference, the meter position and bands, and the in-zone timer for how long you have held the zone. B shows the boarding range circles around every door; they start hidden.
 

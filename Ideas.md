@@ -47,6 +47,8 @@ Some ideas have their own page: [Map edges](Map-edges) (what stops you riding of
 | A rival gangs mode | Low | Open | Devlin's wife, via Devlin, 2026-10-10 | How it works is undecided: other gangs racing you for the same train, or players on opposing gangs. Depends on multiplayer, or on AI gangs if it is single-player. |
 | Riding back to pick up loot spilled on a good mount | Low | Open | Devlin, Phase 2 plan review, 2026-10-11 | |
 | Dust kicked up from the gap between the horse and the train, and wheel rumble that gets louder as you close in, so you can feel how close you are | Low | Open | Devlin, PR #20 playtest, 2026-10-12 | Atmosphere on top of the far-side cues in PR #20 (stretched see-through hole and the glow on the car edge). |
+| More distraction rocks (4 or more) as a temporary or permanent character boost | Medium | Open (2 a run since [#68](https://github.com/devlinjunker/train-robber/pull/68)) | Devlin, PR #68 playtest, 2026-12-14 | Fits the outlaw pick and shop tools. |
+| Guards a little slower than you outside the cars (0.9x your pace) as a character boost, worded so it makes sense in the story | Low | Open (`ai.matchPlayerSpeed.scale` is 1 since [#68](https://github.com/devlinjunker/train-robber/pull/68)) | Devlin, PR #68 playtest, 2026-12-14 | Movement on a turning train also needs better controls: hard to keep top speed in the right direction. |
 
 ## Riding and boarding
 
