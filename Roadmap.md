@@ -22,7 +22,6 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 
 | # | Step | PR | Waits on |
 |---|---|---|---|
-| 7q | Town limits and the law sweep: trains slow in town, lawmen walk the train, and a run carries on if they don't see you | [#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y) | |
 | 8 | Stakes, reworked 2026-12-12 and ready to test: camp stashes your saddlebag for a supplies fee and doesn't heal; hold C in any town to take the stage home, which banks and heals | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
 | 9 | Roguelite life: permadeath, three tickets out (now bought in town), wanted posters, top lives; the stash survives a reload and is lost on death | [#73](https://github.com/devlinjunker/train-robber/pull/73) | 8 |
 | 10 | The day clock: dusk, the last train, nightfall (which doesn't heal either) | [#74](https://github.com/devlinjunker/train-robber/pull/74) | 9 |
@@ -141,6 +140,7 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 | 7a | The whistled horse no longer gets stuck | [#62](https://github.com/devlinjunker/train-robber/pull/62) |
 | 7b | M6b: heat drives guards and wanted | [#58](https://github.com/devlinjunker/train-robber/pull/58) |
 | 7c | Core loop: prizes in guarded cars (slow, loud, heavy), mouse-aimed distraction rocks, roof hatches on half the prize cars, loot at risk, a heard whistle, guards no faster than you outside, and a peek into the next car | [#68](https://github.com/devlinjunker/train-robber/pull/68) |
+| 7q | Town limits and the law sweep: trains slow in town, lawmen wait on the platform and walk the train (one from the caboose at high heat), witnesses, a quiet window after each train, outskirts with roads, solid buildings, 5-car trains | [#92](https://github.com/devlinjunker/train-robber/pull/92), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y) |
 | 7o | Guards search where they lost you: the last spot first, then doorways, the gap between cars and behind crates; also where a distraction rock lands | [#90](https://github.com/devlinjunker/train-robber/pull/90) |
 | 7d | Guards walk between cars | [#51](https://github.com/devlinjunker/train-robber/pull/51) |
 | 7e | Fall test setup (rock-cut map) | [#61](https://github.com/devlinjunker/train-robber/pull/61) |

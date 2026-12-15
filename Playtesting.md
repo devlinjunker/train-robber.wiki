@@ -68,7 +68,9 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`heat-only`](https://devlinjunker.github.io/train-robber/?preset=heat-only) | `guardCatch: heat-only`: guards only raise heat, never chase or throw you off | What should an alert guard do before there is combat? |
 | [`no-boost`](https://devlinjunker.github.io/train-robber/?preset=no-boost) | `handlingModel: arcade`: no horse boost, and its meter is hidden | Is the horse boost worth having? |
 | [`spill-heaviest`](https://devlinjunker.github.io/train-robber/?preset=spill-heaviest) | `mountSpill: heaviest`: a good mount drops your heaviest item | What should a good mount cost? |
-| [`spill-share`](https://devlinjunker.github.io/train-robber/?preset=spill-share) | `mountSpill: share`: a good mount loses `extraction.spillShare` (30%) of the carried value | What should a good mount cost? |
+| [`spill-share`](https://devlinjunker.github.io/train-robber/?preset=spill-share) | `mountSpill: share`: a good mount loses `extraction.spillShare` (30%) of the carried value, the default since #81 | What should a good mount cost? |
+| [`spill-random`](https://devlinjunker.github.io/train-robber/?preset=spill-random) | `mountSpill: random`: a good mount drops one random item (the default before #81) | What should a good mount cost? |
+| [`mount-meter-wide`](https://devlinjunker.github.io/train-robber/?preset=mount-meter-wide) | The wider mount meter tried in #81: 8% and 25% bands, 2.4 s sweep | Is the mount meter too hard? |
 | [`small-cars`](https://devlinjunker.github.io/train-robber/?preset=small-cars) | The old 16 × 6 cars (`small-*` layouts) instead of the 28 × 7 ones | Do bigger cars give enough room to sneak? |
 | [`big-windows`](https://devlinjunker.github.io/train-robber/?preset=big-windows) | Every mail car is one of the big-window layouts: `mail-car-d` (doors both sides, six-wide windows at each end) or `mail-car-e` (right door only, nearly all window) | Is being spotted through a window easy to read? |
 | [`roof-edge-test`](https://devlinjunker.github.io/train-robber/?preset=roof-edge-test) | `playtest.edgeGuards` on: 2 mail cars and 2 guards, the first standing on the first mail car's left ledge (2 tiles from its front, looking back) and the second on that car's rear platform (looking forward); ladders on every car; all-mail trains | Does the middle of a roof feel safe and its edge risky? |
@@ -119,7 +121,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `countdown.startsAt` | `commit` | `boarding` holds the clock until you land aboard. |
 | `countdown.enabled` | true | `false` turns the countdown off, so runs never expire. |
 | `countdown.graceSec` | 3 | Extra time to jump when the clock hits 0 while your horse is alongside and you stand at a door on its side. |
-| `countdown.townClock.enabled` | true | Stopgap until the town law (#92): the next-town clock counts until the train's last car reaches the town (`from` `last-car`), and within 30 s of that you can't commit or Tab to it (`minSec` 30, `near` `refuse`): "The train is pulling into town". `false` gives G6's clock. |
+| `countdown.townClock.enabled` | false | The old #69 stopgap, off since the town law (#92) replaced it: with `true` (and `?set=townLaw.enabled=false`) the next-town clock counts until the train's last car reaches the town, and within 30 s of that you can't commit or Tab to it. |
 | `countdown.lineClock` | (unset) | Replaced by the `trainClock` variant group in G6; still read so older logs replay (`town` is `next-town`, `fixed` is `fixed-countdown`). Use `?v=trainClock:` instead. |
 | `items.<id>.heat` | letter 1, parcel 2, cash 5, jewellery 8, mail sack 12, strongbox 18 | Heat taking that item adds. Heat also comes from alarms, being spotted and shots; it no longer rises just for being aboard, and never touches the clock. |
 | `heat.sources.lootTaken` | 2 | Heat for an item without its own `heat`. |
@@ -155,7 +157,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 
 | Path | Default | What it does |
 | --- | --- | --- |
-| `trains.mail-express.carCount`, `trains.blank.carCount` | 6 | Cars between the engine and the caboose (6 since PR #80). |
+| `trains.mail-express.carCount`, `trains.blank.carCount` | 5 | Cars between the engine and the caboose (6 since PR #80, 5 since the town law #92). |
 | `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
 | `trains.mail-express.speedTilesPerSec`, `trains.blank.speedTilesPerSec` | 9 | Train speed in tiles per second. |
 | `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
@@ -241,13 +243,16 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `mapGen.line.maxHeadingDeg` | 100 | How far the line may turn from its direction. Past 90 it runs north or south for a while and a little back. 60 gives a gentler line. Up to 120. |
 | `mapGen.line.selfGapTiles` | 40 | The line turns away before it comes this close to its own track, so it never crosses itself. |
 | `mapGen.line.pieceTiles` | [160,240] | Length of each piece of track. Shorter pieces turn more often. |
-| `mapGen.line.trainHeadwayTiles` | 600 | Rough gap between trains along the line. |
-| `mapGen.line.trainHeadwaySpreadTiles` | 200 | Each gap is the headway plus or minus up to this. 0 makes the gaps even. |
+| `mapGen.line.trainHeadwayTiles` | 1400 | Rough gap between trains along the line (was 600 before the town law). The town law's quiet window can move all gaps up a little. |
+| `mapGen.line.trainHeadwaySpreadTiles` | 100 | Each gap is the headway plus or minus up to this. 0 makes the gaps even. |
 | `mapGen.line.towns.count` | [1,2] | Towns per line, 0 to 4, for example `[2,2]`. |
 | `mapGen.line.towns.along` | [0.3,0.9] | Where along the line towns can sit, as fractions of its length. |
 | `mapGen.line.towns.minGapTiles` | 1200 | Least distance between two towns along the track. |
 | `mapGen.line.towns.clearingRadiusTiles` | 18 | Size of the flat clearing each town sits in. |
 | `mapGen.line.towns.sizeWeights` | `{"halt":1,"village":2,"town":1}` | How often each town size comes up: a halt is a station and a water tower, a village has a few buildings, a town a street of them. Set one with `?set=mapGen.line.towns.sizeWeights.town=0`. |
+| `mapGen.line.towns.outskirts.lots` | `[5,10]` | Lots around each town (shacks, corrals, a windmill with hay, a cemetery, stock pens, haystacks, wagons), joined to the main street by dirt roads that run beside the track. `[0,0]` gives none. |
+| `mapGen.line.towns.outskirts.alongTiles`, `.outTiles`, `.farSideShare` | `[-80,140]`, `[0,14]`, 0.25 | Where lots can sit along the track around the town and how far out, and how many are across the track. |
+| `mapGen.line.towns.solidBuildings` | true | Town buildings (not the platform) are solid: you crash into them like a rock. |
 | `mapGen.line.towns.endTowns` | true | A town off each end of the line, where trains set out from and arrive. `false` takes them away, and the end of the line ends a run again. |
 | `mapGen.line.stretches.enabled` | true | Named stretches along the line (G10a). `false` gives back the line from before stretches, tile for tile. |
 | `mapGen.line.stretches.lengthTiles` | `[200,500]` | Length of each stretch. |
@@ -257,6 +262,22 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `hud.stretchZoomOut` | flats 0.35, broken 0.6, river 0.6, mesa 0.7, timber 0.8 | The farthest zoom in each kind of stretch, for example `?set=hud.stretchZoomOut.mesa=0.6`. |
 | `hud.stretchZoomEaseSec` | 4 | How long the zoom takes to ease to a new stretch's zoom. |
 | `hud.stretchBannerSec`, `hud.stretchSigns` | 4, true | How long a stretch's name shows as you ride in, and whether a sign stands at each stretch's start. |
+
+**Town law** (#92, [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y)): on the open line, trains slow through towns and the town's lawmen sweep the train. See [Open line](#open-line).
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `townLaw.enabled` | true | `false` with `?set=countdown.townClock.enabled=true` gives back #69's stopgap clock. |
+| `townLaw.limitsBeforeTiles`, `townLaw.limitsAfterTiles` | 60, 120 | Where the town limits start before the platform and end after it (the far sign, where lawmen step off). |
+| `townLaw.yardSpeedTilesPerSec`, `townLaw.easeTiles`, `townLaw.yardTailTiles` | 3.5, 60, 200 | Train speed through town, how far it eases down before the near sign (and back up after), and the slow stretch past the far sign. |
+| `townLaw.quietAfterSec` | 60 | After a train clears a town, no train reaches it for this long. The timetable moves every gap up as far as that needs, so gaps still vary. 0 turns it off. |
+| `townLaw.walkTilesPerSec`, `townLaw.pauseSec` | 1.75, 2 | Lawmen's walking pace and their pause in each car. They walk every car, caboose included. |
+| `townLaw.boardAt` | `[0,0,0.5]` | Where lawmen board, as shares along the guarded cars: two at the front, one at the middle. |
+| `townLaw.boardAtByHeatBand`, `townLaw.fromBackByHeatBand` | `[[],[],[]]`, `[0,0,1]` | Extra lawmen per heat band (low, mid, high): the first boarding like the ones above, the second at the caboose, walking forward. |
+| `townLaw.outsideSeenSec` | 2.5 | Time out on a platform, coupling, ledge or roof inside the limits before every lawman aboard sees you. A warning bar counts it down. |
+| `townLaw.catchEndsRun` | true | Caught by a lawman ends the run as caught. |
+| `townLaw.witness.heatShare` | 0.3334 | Committing with the train inside the limits starts heat at this share of max (the low band full). |
+| `townLaw.promptOnlyInLimits` | true | Inside the limits the commit prompt has no timer and only commits on E. |
 
 **Guards and boost**
 
@@ -324,8 +345,10 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `extraction.arrivalDelaySec` | [5, 20] | The shortest and longest wait after F before the horse reaches you. A random delay is picked between them. |
 | `extraction.paceWindowSec` | 10 | How long the horse paces beside your car before it drops back. |
 | `extraction.rewhistleCooldownSec` | 5 | Wait before F works again after the horse drops back. |
-| `extraction.mountSpill` | `random` | What a good mount costs: `random` (one item), `heaviest` (your heaviest item) or `share` (a share of the value). The `spill-heaviest` and `spill-share` presets set it too. |
+| `extraction.mountSpill` | `share` | What a good mount costs: `share` (a share of the value), `random` (one item) or `heaviest` (your heaviest item). The `spill-random` and `spill-heaviest` presets set it too. |
 | `extraction.spillShare` | 0.3 | Under `share`, how much of the carried value a good mount loses. |
+| `hud.lostLootSec` | 3.5 | After a good mount, LOST LOOT over your head names what fell and what you kept, for this long. |
+| `hud.summaryDelaySec` | 3.5 | The run summary waits this long after a good mount, so you see LOST LOOT first; it lists Carried off the train and Lost on the landing. 0 shows it at once. |
 | `extraction.goodMountStunSec` | 1 | How long a good mount stuns the horse (no steering, speed held), like a failed boarding jump. 0 turns it off. |
 | `extraction.passThroughBeyondTiles` | 30 | Closer than this the called horse finds its way round rocks, water and the cars (tile pathfinding) and never rides through terrain on screen. Farther (off screen at the run zoom) it may ride straight through, so it can't get stuck where you can't see it. 0 turns this off. |
 | `extraction.unstick` | `off` | What a stuck horse does: `off` keeps pushing toward you; `reroute` backs off 4 tiles first and tries another way. Either way the HUD says to cross to the other side of the car and whistle (F). |
@@ -453,32 +476,9 @@ The ticks follow the countdown clock, which heat no longer speeds up (since M6b)
 
 ### Values in open pull requests
 
-These are only on each PR's preview until it merges. When one merges, its rows move into the tables above. Last checked 2026-12-12.
+These are only on each PR's preview until it merges. When one merges, its rows move into the tables above. Last checked 2026-12-14.
 
-**Mount loss clarity** ([#81](https://github.com/devlinjunker/train-robber/pull/81), merging, [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-81/?map=alpha-flats)): after a good mount, LOST LOOT names what fell and what you kept, and the summary lists Carried off the train and Lost on the landing.
-
-| Path | Default | What it does |
-| --- | --- | --- |
-| `extraction.meter.sweepPeriodSec`, `extraction.meter.zoneWidths` | 2.1, `[0.05,0.2]` | The mount meter, a little wider than main's (1.85 s, 3% and 15%). Preset `mount-meter-tight` is main's meter. |
-| `extraction.mountSpill` (`mountSpill` group) | `share` | A good mount now loses 30% of the carried value (`extraction.spillShare`) by default. Preset `spill-random` is the old one random item. |
-| `hud.summaryDelaySec` | 3.5 | The run summary waits this long after a good mount, so you see LOST LOOT first. 0 shows it at once. |
-| `hud.lostLootSec` | 3.5 | How long LOST LOOT stays over your head. |
-
-**Town law** ([#92](https://github.com/devlinjunker/train-robber/pull/92), [preview](https://devlinjunker.github.io/train-robber/pr-preview/pr-92/?map=line), [design](https://claude.ai/artifact/8q5TCkUaCFnf76r4rW787Y)): towns have limits, marked by signs with a red band ("<TOWN> / TOWN LIMITS") and a banner on the way in, from 60 tiles before the platform to 120 after. Trains ease down to yard speed before the near sign and back up after. Reaching a town no longer ends the run: as the cars pass the platform, lawmen (tan coat, pale hat, star) step on, two at the front car and one at the middle car, plus one at car 5 in the high heat band. They walk back like guards and step off at the far sign. Caught by one, the run ends as caught; still aboard after, the clock runs to the next town ("law boards at <TOWN>"). Out on a platform, coupling, ledge or roof inside the limits for 1.5 s, every lawman aboard sees you. Committing while the train is inside the limits is witnessed (heat starts with the low band full), and the prompt there waits for E. Esc on a commit prompt declines that train until you ride out of range. It replaces #69's town clock stopgap, which it turns off.
-
-| Path | Default | What it does |
-| --- | --- | --- |
-| `townLaw.enabled` | true | `false` with `?set=countdown.townClock.enabled=true` gives the #69 stopgap back. |
-| `townLaw.limitsBeforeTiles`, `townLaw.limitsAfterTiles` | 60, 120 | Where the town limits start before the platform and end after it. |
-| `townLaw.yardSpeedTilesPerSec`, `townLaw.easeTiles`, `townLaw.yardTailTiles` | 3.5, 60, 200 | Train speed through town, how far it eases down before the near sign, and the slow stretch after. |
-| `townLaw.walkTilesPerSec`, `townLaw.pauseSec` | 1.75, 2 | Lawmen's walking pace and pause. |
-| `townLaw.boardAt`, `townLaw.boardAtByHeatBand` | `[0,0,0.5]`, `[[],[],[0.67]]` | Where lawmen board, as shares along the train, and the extra ones per heat band. |
-| `townLaw.outsideSeenSec` | 1.5 | Time outside the cars inside the limits before every lawman sees you. |
-| `townLaw.catchEndsRun` | true | Caught by a lawman ends the run as caught. |
-| `townLaw.witness.heatShare` | 0.3334 | Heat a witnessed commit starts with, as a share of max. |
-| `townLaw.promptOnlyInLimits` | true | Inside the limits the commit prompt only commits on E. |
-| `trains.*.carCount` | 5 | Trains are 5 cars in this PR (6 on main). |
-| `mapGen.line.trainHeadwayTiles`, `mapGen.line.trainHeadwaySpreadTiles` | 900, 100 | The open line's train gap (600 ± 200 on main). |
+None right now.
 
 ## Controls and the debug view
 
@@ -588,14 +588,14 @@ Generated maps keep the same rules as the hand-made ones (an open lane on one si
 
 ### Open line
 
-`?map=line&seed=<anything>` builds an open railway instead of a loop: about 4,000 × 800 tiles, with the track running from off one edge of the map to off the other and the same terrain, themes, rivers and mesas as a generated map. Trains come in at the start of the line, about every 600 tiles (± 200), and leave past the end. The line turns up to 100° from its direction, so it runs north or south for a while, but never crosses itself. Each line has one or two towns, each a flat clearing beside the track with a name (Dusty Gulch, Stony Wells), a size (halt, village or town) and buildings: a platform beside the track, the station with its name board, a water tower, and a dirt street with stores, a saloon, a church, a stable and houses. A town off each end of the line, off the map, is where trains set out from and arrive. The buildings are only drawn for now: you can ride through them, and trains don't stop. Every train keeps to the seed's timetable, so the same seed always sends the same trains past the same towns at the same times, whatever you do. Towns are at least 1,200 tiles apart along the track (`mapGen.line.towns.minGapTiles`).
+`?map=line&seed=<anything>` builds an open railway instead of a loop: about 4,000 × 800 tiles, with the track running from off one edge of the map to off the other and the same terrain, themes, rivers and mesas as a generated map. Trains come in at the start of the line, about every 1,400 tiles (± 100), and leave past the end. The line turns up to 100° from its direction, so it runs north or south for a while, but never crosses itself. Each line has one or two towns, each a flat clearing beside the track with a name (Dusty Gulch, Stony Wells), a size (halt, village or town) and buildings: a platform beside the track, the station with its name board, a water tower, and a dirt street with stores, a saloon, a church, a stable and houses. A town off each end of the line, off the map, is where trains set out from and arrive. Around each town, 5 to 10 lots (shacks, corrals, a windmill, a cemetery, stock pens, haystacks, wagons) sit along the track, joined to the main street by dirt roads that run beside the track. Town buildings are solid (not the platform), and trains slow through town but don't stop. Every train keeps to the seed's timetable, so the same seed always sends the same trains past the same towns at the same times, whatever you do. Towns are at least 1,200 tiles apart along the track (`mapGen.line.towns.minGapTiles`).
 
 What's different from a loop:
 
 - **Town arrow.** On the horse, a sand-coloured arrow at the screen edge points at the next town along the line with its name and distance (`STONY WELLS 1094t`), counting down as you ride. Once the town is on screen its label sits over the clearing. Other trains get no arrows; your committed train and the Tab switch candidate still do (`?edgeArrows=` changes this).
-- **Town clock** (`trainClock: next-town`, the default). Once you commit, the clock is your train's time to reach the next town, shown as `to STONY WELLS` where the drain rate is on a loop, and heat does not speed it up. When the train gets there the run ends: "The train pulled into Stony Wells". A town closer than 30 s is skipped. Past the last town on the map, the clock runs to the town at the end of the line. The ETA line under the clock is hidden by default (`?townEta=on` shows it). The [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) preset (or `?v=trainClock:fixed-countdown`) gives the loop clock back; then a run whose train reaches the end of the line ends as expired.
+- **Town clock** (`trainClock: next-town`, the default). Once you commit, the clock counts down to your train's engine reaching the next town's platform, shown as `law boards at STONY WELLS`, and heat does not speed it up. Past the last town on the map, the clock runs to the town at the end of the line. The ETA line under the clock is hidden by default (`?townEta=on` shows it). The [`fixed-clock`](https://devlinjunker.github.io/train-robber/?preset=fixed-clock&map=line) preset (or `?v=trainClock:fixed-countdown`) gives the loop clock back; then a run whose train reaches the end of the line ends as expired.
 - **Stretches** (G10a). The line is cut into named stretches 200 to 500 tiles long: open flats, broken country, timber, river valley and mesa country ("Rattlesnake Flats"). Riding into one shows its name, a sign stands at its start, and the run summary says where the run went. A stretch of open flats ends 300 to 400 tiles before each town, so the easy boarding is a little before a town; flats are rarer elsewhere, and timber is dense with gaps. The camera eases its zoom over 4 s to suit the stretch, and riding it won't zoom out past 0.45.
-- **Pulling into town** (stopgap until the town law, #92): the clock counts until the train's last car reaches the town, and within 30 s of that you can't commit to it or Tab to it. `?set=countdown.townClock.enabled=false` turns this off.
+- **Town law** (#92). A town's limits run from 60 tiles before its platform to 120 after it, marked by signs ("STONY WELLS / TOWN LIMITS") and a banner as you ride in. Trains ease down to 3.5 tiles/s through town. While a train is in town its lawmen (tan coat, pale hat, star) wait on the platform, and each steps on as his car passes: two at the front car and one at the middle, plus one at the caboose walking forward when your heat is high. They walk the train like guards and step off at the far sign. Caught by one, the run ends as caught. If they don't see you, the run carries on and the clock runs to the next town. Out on a platform, coupling, ledge or roof inside the limits for 2.5 s (a warning bar counts it down), every lawman aboard comes after you. Committing while the train is inside the limits is witnessed (heat starts with the low band full), and the prompt there waits for E. Esc on a commit prompt declines that train until you ride out of range. After a train clears a town, the next one doesn't arrive for at least 60 s. Settings: [Town law](#values-you-can-change).
 - **Try a town:** [`?map=line&seed=line-1&set=mapGen.line.spawnAlong=[0.825,0.825]`](https://devlinjunker.github.io/train-robber/?map=line&seed=line-1&set=mapGen.line.spawnAlong=[0.825,0.825]) starts beside Stony Wells, a village.
 - **Minimap.** `?minimap=on` shows a window of the line around you. The bar under it is the whole line: the window is shaded, each town is a sand post, and you are the blue dot.
 - **Debug readout.** The map line shows `map line 4000x800 (line:<seed> <theme> <busyness>)`.
