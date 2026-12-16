@@ -1,4 +1,4 @@
-What's being built now, what comes next and what's done. Last updated 2026-12-14.
+What's being built now, what comes next and what's done. Last updated 2026-12-16.
 
 **Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) has been reworked for **expeditions** and is ready to test ([try it on the open line](https://devlinjunker.github.io/train-robber/pr-preview/pr-73/?map=line&preset=roguelite&pr=73)). Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
 
@@ -13,7 +13,7 @@ Decided 2026-12-12, because playtests showed no reason not to camp after every t
 1. **Camp** stashes your loot for a supplies fee. It doesn't heal.
 2. **Bandages and the town doctor** heal. Bandages are only sold in town.
 3. **The stage home** from a town station banks the stash, heals you and ends the expedition.
-4. **The trip payout** (x1.0 to x2.0) rises only when you rob a stretch you haven't robbed this expedition.
+4. **The trip payout** (x1.0 to x2.0) rises with each robbery. Robbing a stretch you already robbed this expedition heats it up (stretch heat), so moving on is the default rather than a bonus (changed 2026-12-16).
 5. **Dying** loses everything not banked.
 
 Anything beyond these is a later layer, added only when a playtest asks for it.
@@ -25,18 +25,21 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 | 8 | Stakes, reworked 2026-12-12 and ready to test: camp stashes your saddlebag for a supplies fee and doesn't heal; hold C in any town to take the stage home, which banks and heals | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
 | 9 | Roguelite life: permadeath, three tickets out (now bought in town), wanted posters, top lives; the stash survives a reload and is lost on death | [#73](https://github.com/devlinjunker/train-robber/pull/73) | 8 |
 | 10 | The day clock: dusk, the last train, nightfall (which doesn't heal either) | [#74](https://github.com/devlinjunker/train-robber/pull/74) | 9 |
+| 10e | **Renderer prep** (added 2026-12-16): organise the client so a future renderer could replace Pixi. Not a switch: Pixi stays for the foreseeable future. Steps 0–3, 5 and 7 are in review; steps 4 and 6 touch the same code as 8–10, so they follow once those merge, then step 8 | [#94](https://github.com/devlinjunker/train-robber/pull/94), [#95](https://github.com/devlinjunker/train-robber/pull/95), [#96](https://github.com/devlinjunker/train-robber/pull/96), [#97](https://github.com/devlinjunker/train-robber/pull/97), [#98](https://github.com/devlinjunker/train-robber/pull/98), [#99](https://github.com/devlinjunker/train-robber/pull/99) | 10 (steps 4 and 6) |
 
 ## Next: up to the life gate
 
 | # | Step | Status | Waits on |
 |---|---|---|---|
-| 12 | **Bounty replaces wanted** (moved up 2026-12-12). The law changes per bounty tier, and the tier sets how rich trains are, how many guards ride and the camp fee. It multiplies no loot | Plan only ([plan](https://claude.ai/artifact/92LwMDQ1LrJihgS37h31uy)) | 10 |
+| 10f | **A longer line** (added 2026-12-16): lengthen the open line and start near its middle, so riding back to find the next train doesn't hit the west edge (today you start only 400–1,000 tiles in). Map settings and the generator only, so it can go alongside 10e | Not started | |
+| 13 | **Combat test** (moved up 2026-12-16): one gun on the mail train, guards shoot back at high heat. It asks whether combat makes trains feel like different options | Plan only ([plan](https://claude.ai/artifact/DhjLUMZxAVzdAFBh1R1sx5)) | 10e |
+| 13a | **A second line** (added 2026-12-16): a parallel eastbound line with its own towns and an offset timetable, so instead of waiting ~2.5 minutes for the next train you can ride over to the other line. The map gets wider (map width and the gap between lines are settings to playtest; a 500–600 tile gap is a 35–45 s ride). Stretch heat comes with it, since fresh ground is always in reach. May move ahead of 13 if waiting for trains gets in the way of testing combat | Not started | 13 |
+| 12 | **Bounty replaces wanted**. The law changes per bounty tier, and the tier sets how rich trains are, how many guards ride and the camp fee. It multiplies no loot | Plan only ([plan](https://claude.ai/artifact/92LwMDQ1LrJihgS37h31uy)) | 13a |
 | 10a | Core towns: doctor, store (bandages) and station with the stage home. The stage takes you to the **hideout**: a simple screen where the stash is banked, your posters hang and you set out on the next expedition. Adds the bounty's town effects: prices and how fast you're recognised | Not started | 12 |
-| 10b | Trip payout | Not started | 10a |
+| 10b | Trip payout: rises with each robbery; repeat stretches are held back by stretch heat (13a) | Not started | 10a |
 | 10c | Mail train variety, a light version of train types: the mail train in 3 setups, weighted spawning, special shipments and traits (was step 15), using the cars and guards we already have. The real train types (payroll, passenger, bank) come with Phases 3–5 | Plan only ([traits plan](https://claude.ai/artifact/4TsmoWkfMzkSgSwQ9hjL1N)) | 10b |
-| 11 | **Core loop check** (a playtest, not a build). The core loop is nailed down when, over three expeditions on the `roguelite` preset, players usually ride on after a robbery instead of camping, rob at least three different stretches per expedition, and go into a town on purpose at least once per expedition. After each robbery, also ask "what would you try next time?"; a loop worth replaying gets a concrete answer. If not, tune the numbers or add one later layer (10d) and check again | | 10c |
-| 13 | **Combat test**: one gun on the mail train, guards shoot back at high heat | Plan only | 11 |
-| 10d | Later layers, one at a time: telegraph wire home, 1-of-3 trip upgrades, stretch heat, cheaper town supplies, station tips, lie low ([Ideas](Ideas#expeditions-camps-and-towns)) | Only when a playtest asks | 13 |
+| 11 | **Core loop check** (a playtest, not a build). The core loop is nailed down when, over three expeditions on the `roguelite` preset, players usually ride on after a robbery instead of camping, rob at least three different stretches per expedition, use both lines, and go into a town on purpose at least once per expedition. After each robbery, also ask "what would you try next time?"; a loop worth replaying gets a concrete answer. If not, tune the numbers or add one later layer (10d) and check again | | 10c |
+| 10d | Later layers, one at a time: telegraph wire home, 1-of-3 trip upgrades, cheaper town supplies, station tips, lie low ([Ideas](Ideas#expeditions-camps-and-towns)) | Only when a playtest asks | 11 |
 | 14 | Shop tools in the town store: crowbar, dynamite, conductor's cap | Plan only ([plan](https://claude.ai/artifact/26MXeiHEfxUnTpbJyrXwoi)) | 7c, 10a |
 | 16 | Pick an outlaw: 1 of 3 kits, ticket unlocks, 30% of a dead outlaw's stash to find | Plan only ([plan](https://claude.ai/artifact/2jbaFSUeinEx6LK6VafExR)) | 9, 14 |
 | 17 | Gate prep: tests, presets and the gate experiments (0.2.6) | Not started | 16 |
@@ -69,11 +72,14 @@ The order of step 22 is set at the gate. The rest is a rough order.
 ## Why this order
 
 - **Finish the open PRs first,** because the life stack and everything after it build on them.
-- **The bounty comes straight after the life stack,** because it shapes how trains, prices and the law work on every expedition. Building towns and train variety before it would mean redoing them.
+- **Renderer prep straight after the life stack,** so new features land in organised places. Its biggest steps touch the same code as 8–10, so they wait for those to merge. Pixi stays; this only makes a later switch possible.
+- **A longer line alongside it,** because hitting the west edge while riding back for a train gets in the way of every playtest, and it doesn't touch the client.
+- **The combat test next,** to see whether gunfights make trains feel like different options before building more around them. Full Phase 3 builds on what it shows.
+- **Then the second line,** which goes at the wait between trains: you get a choice instead of a 2.5-minute wait. Its drawing lands after the renderer prep. Stretch heat comes with it, because once fresh ground is a short ride away, repeating a stretch should cost you rather than fresh ground paying a bonus.
+- **The bounty comes before towns and train variety,** because it shapes how trains, prices and the law work on every expedition. Building those first would mean redoing them.
 - **Then towns, the trip payout and mail train variety.** Without them, camping after every train and looping back are the best play.
 - **Shop tools and the outlaw pick come before the gate,** because they give you a reason to start another outlaw.
 - **The gang and hideout come after the gate.** The gate first checks that one life is worth playing; a simple hideout screen (10a) is enough until then. Gang progression then gives a reason to play the next life, and it's the home that multiplayer friends join.
-- **The combat test comes right after the core loop,** because gunfights may be the fun part, but the core loop has to work first. The later layers wait until after it. Full Phase 3 builds on what it shows.
 - **Anything that doesn't make a life more fun waits until after the gate.**
 - **The network test follows Phase 3,** while combat is fresh. 3D comes before land worth riding, since that step is mostly art.
 
@@ -112,7 +118,7 @@ There's no Phase 3 plan yet. It starts with a plan and a review, built on the co
 
 ### Generated maps
 
-The October world design is on [A day on the line](Archived-A-day-on-the-line) (archived). The old G numbers map onto the steps above: day clock (10), finding trains (22), land worth riding (25), more in towns (26), regions (29), the daily day (32) and shared world (34). Landmarks, trains both ways and forks in the line are on [Ideas](Ideas).
+The October world design is on [A day on the line](Archived-A-day-on-the-line) (archived). The old G numbers map onto the steps above: day clock (10), finding trains (22), land worth riding (25), more in towns (26), regions (29), the daily day (32) and shared world (34). The second line (13a) is the first step past a single line; landmarks, trains both ways and forks in the line are still on [Ideas](Ideas).
 
 ### Multiplayer and 3D (steps 23, 24, 33 and 34)
 
@@ -156,5 +162,6 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 
 **Big changes of direction**
 
+- **2026-12-16:** renderer prep (10e) and a longer line (10f) added after the life stack; the combat test (13) moved ahead of the bounty and towns; a second, parallel line with a wider map and stretch heat (13a) added after it. The trip payout now rises with every robbery, and repeating a stretch is penalised by stretch heat instead of fresh stretches earning the bonus.
 - **2026-12-12:** a life became a run of expeditions ([camping and looping doc](https://claude.ai/artifact/Sgs7uVNYoNAWDRGX31uTD8)). The bounty moved ahead of towns; train traits moved from step 15 into 10c; gang and hideout added as 22a; Stakes 2 (step 11) moved to [Ideas](Ideas); the combat test and later layers moved after the core loop; the G series folded into the steps, with landmarks, trains both ways and forks moved to Ideas.
 - **2026-11-12:** the game became a roguelite, and the life gate replaced the Phase 2 gate ([design and build order review](https://claude.ai/artifact/AVUuNMEaWwgEJfWV6v42pg)).
