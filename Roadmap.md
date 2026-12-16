@@ -1,6 +1,6 @@
 What's being built now, what comes next and what's done. Last updated 2026-12-16.
 
-**Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) has been reworked for **expeditions** and is ready to test ([try it on the open line](https://devlinjunker.github.io/train-robber/pr-preview/pr-73/?map=line&preset=roguelite&pr=73)). Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
+**Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) is built for **expeditions** and is now the default ([play it on the open line](https://devlinjunker.github.io/train-robber/?map=line)). Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
 
 **Jump to:** [Now](#now-in-review) · [Next](#next-up-to-the-life-gate) · [After the life gate](#after-the-life-gate) · [Step notes](#step-notes) · [Done](#done)
 
@@ -22,10 +22,7 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 
 | # | Step | PR | Waits on |
 |---|---|---|---|
-| 8 | Stakes, reworked 2026-12-12 and ready to test: camp stashes your saddlebag for a supplies fee and doesn't heal; hold C in any town to take the stage home, which banks and heals | [#72](https://github.com/devlinjunker/train-robber/pull/72) | |
-| 9 | Roguelite life: permadeath, three tickets out (now bought in town), wanted posters, top lives; the stash survives a reload and is lost on death | [#73](https://github.com/devlinjunker/train-robber/pull/73) | 8 |
-| 10 | The day clock: dusk, the last train, nightfall (which doesn't heal either) | [#74](https://github.com/devlinjunker/train-robber/pull/74) | 9 |
-| 10e | **Renderer prep** (added 2026-12-16): organise the client so a future renderer could replace Pixi. Not a switch: Pixi stays for the foreseeable future. Steps 0–3, 5 and 7 are in review; steps 4 and 6 touch the same code as 8–10, so they follow once those merge, then step 8 | [#94](https://github.com/devlinjunker/train-robber/pull/94), [#95](https://github.com/devlinjunker/train-robber/pull/95), [#96](https://github.com/devlinjunker/train-robber/pull/96), [#97](https://github.com/devlinjunker/train-robber/pull/97), [#98](https://github.com/devlinjunker/train-robber/pull/98), [#99](https://github.com/devlinjunker/train-robber/pull/99) | 10 (steps 4 and 6) |
+| 10e | **Renderer prep** (added 2026-12-16): organise the client so a future renderer could replace Pixi. Not a switch: Pixi stays for the foreseeable future. Steps 0–3, 5 and 7 are in review; steps 4 and 6 touched the same code as 8–10, which have now merged, so they can follow, then step 8 | [#94](https://github.com/devlinjunker/train-robber/pull/94), [#95](https://github.com/devlinjunker/train-robber/pull/95), [#96](https://github.com/devlinjunker/train-robber/pull/96), [#97](https://github.com/devlinjunker/train-robber/pull/97), [#98](https://github.com/devlinjunker/train-robber/pull/98), [#99](https://github.com/devlinjunker/train-robber/pull/99) | |
 
 ## Next: up to the life gate
 
@@ -87,9 +84,9 @@ The order of step 22 is set at the gate. The rest is a rough order.
 
 ### The outlaw's life (steps 8–18)
 
-- **Stakes** (8): loot from a train rides in your saddlebag. You make camp on a stopped horse, far enough off the line. A hard crash spills some loot, and being thrown off costs health. Reworked in [#72](https://github.com/devlinjunker/train-robber/pull/72): camp moves the saddlebag into a stash for $100 + $50 per wanted star and doesn't heal; holding C in any town takes the stage home, which banks and heals, standing in for the station until 10a. Maps with no towns (alpha-flats) still bank at camp, with no fee and no heal.
-- **The roguelite life** (9): one outlaw with a seeded name and face. Dying ends the life and shows their wanted poster. Buying a ticket out of the territory ends it alive, in three tiers at rising prices.
-- **The day clock** (10, [plan](https://claude.ai/artifact/NMP9nKuZKuQGi4WUniyBMi)): a day of daylight, then dusk with a richer, better-guarded last train, then nightfall with a short grace to make camp.
+- **Stakes** (8): loot from a train rides in your saddlebag. You make camp on a stopped horse, far enough off the line. A hard crash spills some loot, and being thrown off costs health. Reworked in [#72](https://github.com/devlinjunker/train-robber/pull/72): camp moves the saddlebag into a stash for $100 + $50 per wanted star and doesn't heal; holding C in any town takes the stage home, which banks and heals, standing in for the station until 10a. Maps with no towns (alpha-flats) still bank at camp, with no fee and no heal. Merged 2026-12-16; the supplies cost at most a quarter of the saddlebag, so camping always costs less than nightfall takes.
+- **The roguelite life** (9): one outlaw with a seeded name and face. Dying ends the life and shows their wanted poster. Buying a ticket out of the territory in a town ends it alive. Merged 2026-12-16 with one $1,500 ticket and permadeath on by default; the three-tier tickets are still a setting.
+- **The day clock** (10, [plan](https://claude.ai/artifact/NMP9nKuZKuQGi4WUniyBMi)): a day of daylight, then dusk with a richer, better-guarded last train, then nightfall with a short grace to make camp. Merged 2026-12-16: a night (camp, the stage home or nightfall) moves the trains on 10 minutes, so the ones you saw are gone in the morning.
 - **Mail train variety** (10c): a light version of train types. Each mail train rolls one or two traits (express, night mail, double guard, locked doors, decoy prize car, heavy payroll chest) that you can read before you commit, weighted by bounty tier. It tests whether variety makes the next train tempting before any new train is built. The real types come later: the military payroll train (Phase 3), the passenger train (Phase 4) and the bank train (Phase 5), and regions (29) decide which run where.
 - **Bounty** (12, moved ahead of 10a): a dollar bounty that rises as you bank. It's your score, the poster reward and the difficulty dial, and cash is a separate wallet. It multiplies no loot: it makes richer trains likelier, adds guards, raises prices and gets you recognised faster in town.
 - **Gang and hideout** (22a): the stage home takes you to the hideout. Before the gate it's a simple screen; after it, banked money builds lasting upgrades and the gang that later outlaws (and multiplayer friends) belong to. Ideas: hideout upgrades, recruits, contacts, trophies, a part of a dead outlaw's stash recovered.
@@ -159,6 +156,10 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 | 7m | A roof fall costs all the loot | [#87](https://github.com/devlinjunker/train-robber/pull/87) |
 | 7n | Old loop maps dropped: alpha-flats, rock-cut and the line stay | [#88](https://github.com/devlinjunker/train-robber/pull/88) |
 | 7p | Warning when a train is about to come into view | [#91](https://github.com/devlinjunker/train-robber/pull/91) |
+| 7r | The horse shies from rocks and rock crashes cost 1–5 health, so most damage comes from the train | [#104](https://github.com/devlinjunker/train-robber/pull/104) |
+| 8 | Stakes: loot rides in a saddlebag; camp off the line stashes it for supplies (at most a quarter of the saddlebag) and doesn't heal; the stage home from a town banks and heals; crash spill; guard throw-offs cost 35% health | [#72](https://github.com/devlinjunker/train-robber/pull/72) |
+| 9 | Roguelite life: permadeath (the default), one $1,500 ticket out bought in town, wanted posters and the poster wall, a reload keeps the day and stash; rocks can't kill you | [#73](https://github.com/devlinjunker/train-robber/pull/73) |
+| 10 | The day clock: dusk and the last train, nightfall (half the saddlebag lost if you haven't camped, no healing), and a night moves the trains on so a new set is on the line in the morning | [#74](https://github.com/devlinjunker/train-robber/pull/74) |
 
 **Big changes of direction**
 

@@ -58,7 +58,7 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 
 | Preset | What it sets | Question it tests |
 | --- | --- | --- |
-| [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)). Per map: on `alpha-flats` every train is a mail train (`trainMix: all-mail`) | The baseline everything else is compared with |
+| [`alpha-default`](https://devlinjunker.github.io/train-robber/) | The default for every group (the first option in each row of [Variant groups](#variant-groups)), plus the outlaw's life (permadeath, one $1,500 ticket) and the day clock (since #72–#74). Per map: on `alpha-flats` every train is a mail train (`trainMix: all-mail`) | The baseline everything else is compared with |
 | [`medium-run`](https://devlinjunker.github.io/train-robber/?preset=medium-run) | `countdown.scale` 4 (a 10-minute run on the mail train) and `loot.densityScale` 4 | Short run against medium run (the Phase 2 gate) |
 | [`long-train`](https://devlinjunker.github.io/train-robber/?preset=long-train&map=alpha-flats) | 6 mail cars (now the default too, since PR #80), side doors on at most 2 of them (`maxSideDoorCars`), `loot.densityScale` 0.7. The countdown is unchanged: add `&set=countdown.scale=4` for a longer run | Does a longer train fill a longer run? |
 | [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
@@ -86,6 +86,8 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`wanted-decay-none`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-none&map=alpha-flats) | Starts at wanted 3, practice level moves, no decay | Gate 6: how should the wanted level come down? |
 | [`wanted-decay-per-day`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-per-day&map=alpha-flats) | Starts at wanted 3, practice level moves, 1 level off each new day | Gate 6 |
 | [`wanted-decay-quiet`](https://devlinjunker.github.io/train-robber/?preset=wanted-decay-quiet&map=alpha-flats) | Starts at wanted 3, practice level moves, 1 level off after each quiet day | Gate 6 |
+| [`roguelite`](https://devlinjunker.github.io/train-robber/?preset=roguelite&map=line) | The outlaw's life as `alpha-default` now plays it: permadeath and one $1,500 ticket out. Kept so older links and experiments still name it | After one outlaw's life, do you want to play another? |
+| [`short-day`](https://devlinjunker.github.io/train-robber/?preset=short-day&map=line) | A 4-minute day: 1 minute of dusk, 30 s grace at nightfall | For testing dusk, the last train and nightfall quickly |
 
 To add a preset, copy one in `packages/content/presets/`, give it a new `id`, keep `"extends": "alpha-default"`, and put the variant swaps under `variants` and any plain values under `values` (a partial `game.json` tree). For a default that only applies on some maps, use `mapVariants` (variant picks per map id) and `mapValues` (values per map id, over `values`), as `alpha-default` does; a later preset in the `extends` chain that picks the group itself, or `?v=`, still wins. It is then selectable as `?preset=<id>`, and `npm run check` validates it.
 
@@ -191,6 +193,11 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `camera.scoutZoomOnlyStill` | true | The farthest (scouting) zoom only while you stand still: riding eases the view in to `camera.ridingMinZoom`, and it stays there when you stop until you zoom out by hand. `false` lets you ride at any zoom. |
 | `camera.ridingMinZoom` | 0.45 | The farthest zoom while riding (since #69; was 0.5). |
 | `camera.stillTilesPerSec` | 0.5 | Below this speed you count as standing still for the scouting zoom. |
+| `horse.shy.enabled`, `.steer` | true, true | The ridden horse shies from rocks, trees and mesas ahead (#104): it reins in, and with `steer` veers toward the clearer side. Trains and water aren't avoided. |
+| `horse.shy.lookaheadSec`, `.minLookTiles` | 0.25, 1.5 | How far ahead it looks: this many seconds of travel, at least this many tiles. |
+| `horse.shy.safeSpeedTilesPerSec`, `.brakeTilesPerSec2`, `.turnTicks` | 5, 25, 1 | It reins in toward this speed (slower, it doesn't shy, so you can walk up to a rock), this hard, and veers this many ticks of its turn rate on top of yours. |
+| `collision.obstacleDamageFraction` | 0.05 | A full-speed rock, tree or mesa crash costs this share of max health (about 1–5). |
+| `collision.obstacleCanKill` | false | Off: a rock crash leaves you at 1 health at worst. |
 
 **Boarding and aboard**
 
@@ -451,6 +458,36 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `trains.mail-express.guards.perWantedLevel` | 0 | More guards on this train per wanted level, on top of the bonus. |
 | `outcomePolicy.<outcome>.wantedDelta`, `.bankRunLoot` | expired +1, others 0; extracted, cashedOut and caught bank | What each ending does to the wanted level and the bank. Outcomes: `died`, `cancelled`, `expired`, `extracted`, `cashedOut`, `caught`. |
 
+**The outlaw's life** (see [The outlaw's life](#the-outlaws-life))
+
+| Path | Default | What it does |
+| --- | --- | --- |
+| `bank.atCamp` | true | Loot rides in the saddlebag until you camp or take the stage home. `false` banks at the run's end, as before #72. |
+| `bank.campHoldSec`, `bank.campStopSpeedTilesPerSec`, `bank.campLeaveTiles` | 3, 1, 10 | How long to hold C, how slow counts as stopped, and how far you ride before the camp is left behind. |
+| `bank.campDistanceTiles`, `bank.campDistancePerWantedTiles` | 60, 10 | How far from the track you must be to camp, plus this per wanted star. |
+| `bank.coverDistanceScale`, `bank.coverRadiusTiles`, `bank.coverMinTiles` | 0.5, 3, 6 | In cover (at least 6 blocked tiles within 3) the distance is halved. |
+| `bank.campGroundRadiusTiles` | 2 | No water or mud this close. |
+| `bank.trainSightTiles` | 40 | The train you robbed blocks camping this close, unless you're in cover. |
+| `bank.crashSpillShare`, `bank.crashSpillMinImpactTilesPerSec` | 0.25, 6 | A crash this hard spills this share of the saddlebag. |
+| `bank.campStash` | true | Camp moves the saddlebag into the stash (on maps with towns). `false`: camp banks. |
+| `bank.campFee`, `bank.campFeePerWanted`, `bank.campFeeMaxShare` | 100, 50, 0.25 | The night's supplies, paid from the stash, at most this share of the saddlebag you camp with. |
+| `bank.campHeals` | false | Whether a camp refills health. |
+| `bank.stageHome`, `bank.stageTownTiles` | true, 30 | Hold C within this many tiles of a town to take the stage home. |
+| `ai.thrownOffDamageFraction` | 0.35 | Health a guard throw-off costs, as a share of max. |
+| `wanted.lootBonusPerLevel` | 0.25 | Extra loot value per wanted star. |
+| `life.mode` | `permadeath` in `alpha-default`, `day` in base | `day`: dying ends the day only, as before. |
+| `life.tickets` | one: $1,500 | The tickets out, each `{id, name, stamp, price}`. Empty: no tickets. |
+| `life.days`, `life.trainsPerDay` | 0, 0 | A fixed-length life (the Nth night rides off alive), and a stand-in dusk after N runs. 0 is off. |
+| `life.seedPerLife`, `life.resumeOnReload` | true, true | A new map per outlaw; a reload resumes the day. |
+| `score.cashWeight`, `score.perRobbery`, `score.perDay` | 1, 0, 0 | How a life is scored for the top lives. |
+| `day.clock` | true in `alpha-default`, false in base | The day clock. |
+| `day.lengthSec`, `day.duskSec`, `day.nightGraceSec` | 720, 120, 60 | Dawn to nightfall, the dusk at its end, and the grace to camp after nightfall. |
+| `day.nightLossShare` | 0.5 | Share of the saddlebag lost when the grace runs out. |
+| `day.dawnHour`, `day.nightfallHour` | 6, 20 | The clock face. |
+| `day.campTimelapseSec` | 4 | The night time-lapse after camping. 0: none. |
+| `day.nightSkipSec` | 600 | Train time a night skips, so a new set of trains is on the line. 0 leaves them where they were. |
+| `day.lastTrain.enabled`, `.lootMult`, `.extraGuards`, `.startHeat` | true, 1.5, 1, 10 | The last train at dusk. |
+
 **Sound**
 
 | Path | Default | What it does |
@@ -490,7 +527,9 @@ None right now.
 | E | Commit to the train the "Commit to this train?" prompt asks about (outlined pale blue) |
 | Space | Boarding jump: samples the meter on that tick |
 | Shift, riding | Boost the horse: 1.5 s at +40% top speed, then a 6 s cooldown (off with `no-boost`). Aboard, Shift runs instead |
-| F, on the horse | Get away: end the run and bank the loot you carry. That train shuts its doors (`cashOut`). Does nothing aboard, and nothing with empty pockets |
+| F, on the horse | Get away: end the run with the loot you carry, which goes into your saddlebag. That train shuts its doors (`cashOut`). Does nothing aboard, and nothing with empty pockets |
+| C, on a stopped horse | Hold 3 s off a run: make camp (far enough off the line, on dry ground, out of the robbed train's sight), or in a town take the stage home. Either ends the day. See [The outlaw's life](#the-outlaws-life) |
+| T, in a town | Open the ticket panel: buy a ticket out of the territory to end the life alive (on a map with no towns, at camp) |
 | F, aboard | Whistle for your horse (again while it comes, to switch it to the side you now stand on) |
 | Space, aboard | With your horse alongside and you at a door on its side: jump onto it on the mount meter |
 | E, aboard at a ladder | Climb to the roof from an end platform, or climb down from the roof at any car's ladder (1 s) |
@@ -504,7 +543,7 @@ None right now.
 | I, then 1-9 | Open the inventory along the bottom; a number drops that item. I closes it |
 | Tab | Before boarding, move your run to the outlined train; also answers the "Switch to this train?" prompt |
 | H / Shift+H | Debug: add 10 heat / raise an alarm |
-| K | Debug: end the day (only off a run): full health, day + 1, and the wanted level decays, just like dying |
+| K | Debug: end the day (only off a run): full health, day + 1, and the wanted level decays |
 | U | Mute or unmute |
 | Esc | Cancel the run. On your horse you stay where you are (`commit.cancelInPlace`); aboard, back to the spawn, mounted and stopped |
 | R | Quick retry: ends any run and puts you on the horse, stopped, 60 tiles behind the train on the side you were on |
@@ -540,7 +579,7 @@ The debug readout (top left, backquote hides it) keeps the details: the `run:` l
 
 The game remembers you between sessions, in this browser: your **wanted level** (0 to 5), your **bank** and your **lifetime earned**, plus a local leaderboard of your 20 best banked runs.
 
-- **What each ending does.** Extracting or getting away on F banks the loot you carried out. Running out of time loses the loot and adds a wanted level. Every guard throw-off adds a wanted level when the run ends, and the run ends there as **caught**: you keep and bank whatever the guard left you (`ai.thrownOffLootShare`: 1 by default takes everything). Dying or cancelling loses the loot and nothing else. Loot a guard took, or that spilled on a good mount, is gone before banking. All of this is `outcomePolicy` in `base/game.json`.
+- **What each ending does.** Extracting or getting away on F puts the loot you carried out into your saddlebag (it banks only at the stage home; see [The outlaw's life](#the-outlaws-life)). Running out of time loses the loot and adds a wanted level. Every guard throw-off adds a wanted level when the run ends, and the run ends there as **caught**: you keep and bank whatever the guard left you (`ai.thrownOffLootShare`: 1 by default takes everything). Dying or cancelling loses the loot and nothing else. Loot a guard took, or that spilled on a good mount, is gone before banking. All of this is `outcomePolicy` in `base/game.json`.
 - **Wanted level means more guards.** Each level adds guards to every train (`wanted.guardBonus`: +0, +1, +1, +2, +2, +3 for levels 0 to 5), up to the guard spots the cars have. It comes down at each new day (see the next point).
 - **Heat roll.** At the end of every run, your heat as a share of max is the chance of +1 wanted level, extractions included. A run that already gained wanted (out of time, caught, thrown off) doesn't roll on top. The summary shows the chance and whether it hit, and replays roll the same.
 - **Wanted level comes down** by 1 at each new day (death, or K off a run) under `wanted.decay` `per-day`. The `wanted-decay-*` presets compare that with `none` and `per-quiet-day`.
@@ -549,6 +588,21 @@ The game remembers you between sessions, in this browser: your **wanted level** 
 - **End-of-run summary.** When a run ends a panel shows the outcome, loot banked (or lost), loot lost on the way, items, time, heat at the end, the wanted level change, your bank and lifetime, and your best runs, with **Quick retry (R)** and **Close**. A quick retry gets none, and the next commit closes it. `?summary=off` hides it.
 - **Practice at any wanted level.** `?wanted=3` (or the `wanted-3` preset) plays every run at that level without touching the save; the HUD (blue "practice"), the run start and the summary say so.
 - **Reset save.** Open the debug readout (`` ` ``) and click **Reset save** at the bottom left, or open the game with `?resetSave=1`. Both ask first, and the old save is kept as a backup. A broken save (or one from a newer version) is backed up and reset, with a red notice saying so.
+
+### The outlaw's life
+
+Since #72–#74 every game is one outlaw's life on the open line. Each outlaw has a seeded name and face, and the HUD shows the day and a sun bar with the time of day.
+
+- **Saddlebag.** Loot you get away with rides in your saddlebag (the gold box) until you stop for the night. Dying loses it all, a crash at 6 tiles/s or more spills a quarter, and you can take it into the next robbery. Loot robbed at a higher wanted level is worth more (+25% per star). A guard throw-off costs 35% of your health.
+- **Making camp.** Stop the horse off a run and hold **C** for 3 s: at least 60 tiles from the track plus 10 per wanted star (half that in cover), on dry ground, and out of sight of the train you robbed. The saddlebag goes into your **stash**, which is safe from crashes and throw-offs but lost if you die. The night's supplies cost $100 plus $50 per wanted star, and never more than a quarter of the saddlebag you camp with (an empty saddlebag camps free). Camps don't heal.
+- **The stage home.** Hold **C** in a town: the saddlebag and stash bank, health refills, and the day ends. On a map with no towns (alpha-flats), camp banks instead, with no fee.
+- **The day clock.** A 12-minute day from 6:00 AM. In the last 2 minutes (dusk) one train is marked **LAST TRAIN**: an extra guard, starts at 10 heat, pays ×1.5 loot. At nightfall (8:00 PM) nothing new can be committed to and you have 60 s to make camp or take the stage home; if the grace runs out you lose half the saddlebag and the next day starts where you are, without healing. A robbery in progress holds the clock.
+- **The night.** Making camp or taking the stage home plays a short dusk-to-dawn time-lapse, and the trains move on 10 minutes: the ones you saw are gone and a new set from the timetable is on the line.
+- **Dying** ends the life: the wanted poster comes up (reward = cash banked this life, robberies, best haul, where and how you died), and **Ride again** starts a new outlaw on a new map with bank 0. Rocks can't kill you (`collision.obstacleCanKill`). The **Posters** button shows every past outlaw and the top lives.
+- **A ticket out.** In a town press **T**: a $1,500 ticket out of the territory ends the life alive, with a GOT OUT stamp on the poster.
+- A reload resumes the outlaw's day, health and stash on the same map. Practice (`?wanted=`) and R quick retry never touch the life; Reset save also clears the poster wall.
+
+Experiments on the Playtests page: `getaway-stakes`, `camp-stash`, `life-permadeath`, `score-robbery-bonus`, `day-length`, `last-train`.
 
 ### Graphics and frame rate
 
