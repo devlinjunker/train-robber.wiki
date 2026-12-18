@@ -41,14 +41,14 @@ The starter layouts were generated once as a starting point. Edit them by hand i
 There are also three non-mail layouts, all 7 rows wide:
 
 - `engine`: 16 × 7 with no side doors. The front is solid wall (the boiler); behind it is a cab you can walk into through a rear end door.
-- `caboose`: 12 × 7 with a front end door only, and four loot slots (one hidden).
+- `caboose`: 12 × 7 with end doors at both ends (the rear one opens onto the platform you can land on from the horse, PR #65), four loot slots (one hidden) and one guard spawn facing the rear door on a short `rear-watch` patrol. That guard only appears when `guards.cabooseChance` puts a guard there (3 times in 10); the caboose never adds to the train's guard count.
 - `blank-car`: 28 × 7, side doors mid-car on both sides, end doors, and no loot. Decoy trains use it.
 
 The old 16 × 6 set is kept as `small-mail-car-a`, `-b`, `-c`, `small-blank-car`, `small-engine` and `small-caboose` (car types `small-mail-car` and `small-blank-car`). The [`small-cars`](https://devlinjunker.github.io/train-robber/?preset=small-cars) preset plays with them, to compare.
 
 **Cover** decides what hides a crouched player: a cell whose `cover` is at least `ai.sight.crouchCoverMin` (0.25) blocks a guard's sight of you while you crouch. Crates are 0.5, barrels 0.4 and benches 0.25, so all three hide you; walls always block sight. Overlay 2 in `?car=` shows cover.
 
-The mail train is engine, 3 mail cars, caboose.
+The mail train is the engine, 5 mail cars (`trains.mail-express.carCount`) and, on some trains, a caboose (`cabooseShare`: 8 in 10 for a new outlaw, 1 in 5 once they've earned $2,000).
 
 ## Starting from an empty file
 
@@ -98,7 +98,7 @@ Doors are the most important part of a layout, because they decide where you can
 - Give it a string property `side`: `left`, `right`, `front` or `rear`.
 - It must sit on a `floor` or `door` cell on that edge of the car (`left` on row 0, `right` on the last row, `front` on column 0, `rear` on the last column).
 - **Side doors** (`left`, `right`) are where you board from the horse. The game draws them on the outside of the car in the world view, so what you place here is exactly what a rider sees. A layout with no side door on a side cannot be boarded from that side.
-- **End doors** (`front`, `rear`) join cars, so you can walk the whole train as one interior. Keep them on rows 2 to 4 like the starters, so every pair of layouts lines up. The engine has no front door and the caboose has no rear door, so the train's two ends are closed.
+- **End doors** (`front`, `rear`) join cars, so you can walk the whole train as one interior. Keep them on rows 2 to 4 like the starters, so every pair of layouts lines up. The engine has no front door, so the train's front is closed. The caboose has a rear door onto its rear platform (PR #65); a train without a caboose ends at the last mail car's rear door.
 - At extraction the horse comes up on the side you are nearest when you whistle, so you may need to walk to a car with a door on that side.
 - Not every layout needs side doors. Restricted doors are the default design (decided 2026-10-11), so mix layouts with doors on one side, both sides and none. Keep at least one layout with doors on both sides for the doors-both-sides preset.
 
@@ -120,7 +120,7 @@ The train's loot density (0.6 for the mail train) is the share of its small slot
 
 ### Roof
 
-Not used in Phase 2. A map property `roofAccess` (comma-separated entry point ids) is reserved, and the build checks the ids exist. Roof access, including side ladders for climbing straight onto the roof from the horse, is planned for Phase 3 (see [Ideas](Ideas)).
+Ladders and hatches come from config, not from the layout, so you don't place them in Tiled. End ladders go on a share of the cars (`outside.roof.ladderCarShare`, 2 in 3), at the row set by `outside.roof.ladderRow`. One side ladder per train goes up the long side of one of those cars (`outside.roof.sideLadder`, PR #65), and roof hatches go on about half of the prize cars (`outside.roof.hatch`). Which cars, sides and ends is fixed per train. A map property `roofAccess` (comma-separated entry point ids) is still reserved, and the build checks the ids exist, but nothing reads it.
 
 Place points near the middle of a cell. The converter divides pixel positions by the tile size and rounds down.
 
@@ -144,3 +144,4 @@ It warns about a loot tag no loot table uses, and a loot-holding car type (one a
 - 2026-10-11: updated for Phase 2 M2 as built (PR #17). Planned markers removed; properties are strings; end doors on rows 2-3; engine, caboose and blank car layouts; layouts picked per run with `requireSideDoors`; `small`, `large` and `hidden` tags; the `corridor` property; cell colours; `?car=` overlay keys.
 - 2026-10-14: after the M2 playtest: engine cab with a rear door behind a solid boiler, caboose loot slots, `maxSideDoorCars`, hidden stashes that reveal their item.
 - 2026-10-20: sneaking PR 1 (PR #33): starters are 28 × 7 (engine 16 × 7, caboose 12 × 7) with end doors on rows 2 to 4; the 16 × 6 set kept as `small-*` with the `small-cars` preset; cover for crouching.
+- 2026-12-18: quieter boarding (PR #65): the caboose has a rear door and a guard spawn facing it; ladders and hatches come from config; the mail train has 5 cars and not always a caboose.

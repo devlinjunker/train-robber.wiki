@@ -64,6 +64,7 @@ A preset is a named setup to test one question. Every preset except `alpha-defau
 | [`slow-search`](https://devlinjunker.github.io/train-robber/?preset=slow-search) | Every search takes 2.5 times as long (`verbs.search.timeScale` 2.5), and `countdown.scale` 4 | Does slower looting fill a longer run? |
 | [`no-carry-limit`](https://devlinjunker.github.io/train-robber/?preset=no-carry-limit) | `lootCarry: unlimited` | Does carry weight make choices interesting? |
 | [`doors-both-sides`](https://devlinjunker.github.io/train-robber/?preset=doors-both-sides) | Every mail car uses `mail-car-a`, which has side doors on both sides | Restricted doors against doors everywhere |
+| [`doors-only`](https://devlinjunker.github.io/train-robber/?preset=doors-only&wanted=5) | Boarding from the horse only at side doors: no caboose platform and no side ladder, as before PR #65 | Do the quieter ways aboard help at high wanted? |
 | [`map-trains`](https://devlinjunker.github.io/train-robber/?preset=map-trains) | `trainMix: map`: only the trains the map lists (one mail train on `alpha-flats`) instead of the default mix with decoys | Are blank decoy trains interesting? |
 | [`heat-only`](https://devlinjunker.github.io/train-robber/?preset=heat-only) | `guardCatch: heat-only`: guards only raise heat, never chase or throw you off | What should an alert guard do before there is combat? |
 | [`no-boost`](https://devlinjunker.github.io/train-robber/?preset=no-boost) | `handlingModel: arcade`: no horse boost, and its meter is hidden | Is the horse boost worth having? |
@@ -135,6 +136,7 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `playtest.quickRetry`, `playtest.quickRetryGapTiles` | true, 60 | Quick retry on R, and how far behind the train it puts you. |
 | `playtest.debugHeatStep` | 10 | Heat the H key adds. 0 turns H and Shift+H off. |
 | `playtest.endDayKey` | true | K ends the day off a run (debug): full health, day + 1, and wanted decay runs, just like dying. |
+| `playtest.initialLifetimeEarned` | null | Start a practice session as if this outlaw had already earned this much (`?set=playtest.initialLifetimeEarned=2000` checks the caboose odds at $2,000). Its runs save nothing. |
 | `playtest.startAboard` | false | The first run begins standing in a side door of the first guarded car (preset `start-aboard`). |
 | `playtest.edgeGuards` | false | Puts the first guard on its car's left ledge and the second on that car's rear platform, on watch (preset `roof-edge-test`). |
 
@@ -161,6 +163,9 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | --- | --- | --- |
 | `trains.mail-express.carCount`, `trains.blank.carCount` | 5 | Cars between the engine and the caboose (6 since PR #80, 5 since the town law #92). |
 | `trains.mail-express.maxSideDoorCars` | none | At most this many cars get side doors. |
+| `trains.mail-express.cabooseShare` | 0.2 | Share of trains with a caboose once the outlaw has earned enough (`=1` puts one on every train). Rolled when a train appears and kept for that train. |
+| `trains.mail-express.cabooseEarly.share`, `.untilEarned` | 0.8, 2000 | Share with a caboose for an outlaw who has earned nothing this life, falling in a straight line to `cabooseShare` by `untilEarned` dollars earned. Each new outlaw starts with cabooses common again. |
+| `trains.mail-express.guards.cabooseChance` | 0.3 | How often one of the train's guards stands in the caboose (pacing a short beat by its rear door) instead of in another car. |
 | `trains.mail-express.speedTilesPerSec`, `trains.blank.speedTilesPerSec` | 9 | Train speed in tiles per second. |
 | `hud.showTrainNames` | false | Train names on the arrows (same as `?trainNames=`). |
 | `hud.lootTotalSec` | 4 | How long the LOOT total box shows in the top right after you get away (extract or cash out). |
@@ -212,6 +217,11 @@ Every number and switch in `base/game.json` can be tried for one session with `?
 | `boarding.failure.horseSpeedScale` | 0.5 | Horse speed after a failed jump. |
 | `boarding.failure.damageFraction` | 0.15 | Health lost per failed jump, as a fraction of max. |
 | `boarding.landing.stumbleSec`, `boarding.landing.stumbleSpeedScale` | 1.5, 0.33 | Good-landing stumble. |
+| `boarding.targets.doors`, `.platforms`, `.sideLadders` | true, `caboose`, true | Where a jump from the horse can land: side doors, the caboose's rear platform (`none`, `caboose`, `train-end` for the last car's rear whatever it is, `all` for every car end but the engine's front) and the side ladder. Preset `doors-only` turns the last two off. |
+| `boarding.ladderPerfectOnly` | true | Only the meter's perfect zone lands on the side ladder (false: it uses the door meter). |
+| `boarding.doorPeek.enabled` | true | Riding beside your committed train, see the guards inside through a side door near you, drawn through the roof with their cones. |
+| `boarding.doorPeek.rangeTiles`, `.coneHalfAngleDeg`, `.sightTiles` | 6, 60, 10 | How close to the door the horse must be, the cone's width each side of straight in, and how deep into the car it reaches (walls block it). Guards out on a platform or the coupling also show within `rangeTiles`. |
+| `boarding.doorPeek.nearOpeningTiles` | 2.5 | A guard this close to that nearby door shows too, and so does one this close to the caboose's rear door while you ride behind it (0: off). |
 | `boarding.landing.goodStumbleInTiles` | 2 | How far a good landing staggers you into the car, out in the open. A perfect landing leaves you in the doorway. |
 | `player.speedTilesPerSec` | 8 | Running speed aboard. Walking is half (`WALK_AXIS` in `packages/client/src/input.ts`). |
 | `player.crouch.speedScale` | 0.25 | Crouched speed as a share of running speed (2 tiles/s). |
@@ -396,6 +406,9 @@ These change the line that `?map=line` builds; the terrain values above (themes,
 | `outside.roof.ladderRow` | 1 | Which row across the car the ladder stands in (0 is the left edge). |
 | `outside.roof.ladderReachTiles` | 1 | How close to the foot (on the platform) or the top (on the roof) you must be for E to climb. |
 | `outside.roof.climbSec` | 1 | How long a climb up or down takes. |
+| `outside.roof.sideLadder.perTrain` | 1 | Side ladders per train, each up the long side of a car that has end ladders (PR #65). |
+| `outside.roof.sideLadder.end`, `.fromEndTiles` | `either`, `[2,5]` | Which car end it is measured from (`front`, `rear` or `either`, picked per train) and how far in, as a number or a `[min,max]` range picked per train. |
+| `outside.roof.climbSafeShare` | 0.3 | More than this share of the way up any ladder, a guard at its foot can't grab you. |
 | `outside.roof.hatch.cars`, `outside.roof.hatch.share` | `prize`, 0.5 | Which cars can have a roof hatch (`prize` cars, `all` or `none`) and the chance each really gets one, rolled per run. E on the trapdoor drops you in (a loud stumble); E on the lit floor under it climbs out. Guards don't use hatches. |
 | `outside.roof.hatch.climbSec`, `outside.roof.hatch.reachTiles` | 1.5, 1 | How long going through a hatch takes, and how close E works. |
 | `outside.roof.speedTilesPerSec` | 5 | Top speed on a roof (inside it is 8). Walking is half that; crouched is that times the crouch speed. |
@@ -513,7 +526,7 @@ The ticks follow the countdown clock, which heat no longer speeds up (since M6b)
 
 ### Values in open pull requests
 
-These are only on each PR's preview until it merges. When one merges, its rows move into the tables above. Last checked 2026-12-14.
+These are only on each PR's preview until it merges. When one merges, its rows move into the tables above. Last checked 2026-12-18.
 
 None right now.
 
@@ -525,14 +538,14 @@ None right now.
 | Arrow keys | Steer (screen-relative). In the isometric view one arrow is that direction on screen, and two arrows ride along the tile axis on that diagonal, the way the track and the cars run |
 | A / D | Steer (heading-relative) |
 | E | Commit to the train the "Commit to this train?" prompt asks about (outlined pale blue) |
-| Space | Boarding jump: samples the meter on that tick |
+| Space | Boarding jump: samples the meter on that tick. You land at the nearest door, the caboose's rear platform or the side ladder on your side (the prompt says which) |
 | Shift, riding | Boost the horse: 1.5 s at +40% top speed, then a 6 s cooldown (off with `no-boost`). Aboard, Shift runs instead |
 | F, on the horse | Get away: end the run with the loot you carry, which goes into your saddlebag. That train shuts its doors (`cashOut`). Does nothing aboard, and nothing with empty pockets |
 | C, on a stopped horse | Hold 3 s off a run: make camp (far enough off the line, on dry ground, out of the robbed train's sight), or in a town take the stage home. Either ends the day. See [The outlaw's life](#the-outlaws-life) |
 | T, in a town | Open the ticket panel: buy a ticket out of the territory to end the life alive (on a map with no towns, at camp) |
 | F, aboard | Whistle for your horse (again while it comes, to switch it to the side you now stand on) |
-| Space, aboard | With your horse alongside and you at a door on its side: jump onto it on the mount meter |
-| E, aboard at a ladder | Climb to the roof from an end platform, or climb down from the roof at any car's ladder (1 s) |
+| Space, aboard | With your horse alongside and you at a door on its side, or at the corner of the caboose's rear platform on its side: jump onto it on the mount meter |
+| E, aboard at a ladder | Climb to the roof from an end platform or from the side ledge beside a side ladder, or climb down from the roof at any car's ladder (1 s) |
 | E, at a roof hatch | On some prize cars: drop in through the trapdoor from the roof (a loud stumble), or climb out from the lit floor under it (1.5 s) |
 | Mouse click, aboard | Throw a distraction rock where you point (a yellow crosshair follows the mouse; 2 a run). Guards near where it lands go to look |
 | Space, on a roof | Jump the way you are moving. Run (Shift) at the gap from near the edge to clear it: walking is too slow, and the prompt says so near a roof end. Short lands you on the coupling or platform, off the side is a fall |
@@ -558,10 +571,12 @@ None right now.
 | N | Add a note to the logs at the current tick (saved on the run's Playtests row straight away) |
 | L, or the Export logs button | Asks for an optional comment, then downloads this session's command and event logs |
 
+**Before release.** Many of these keys and URL options are for testing only (Esc cancel, R, K, H, B, O, V, `, L, N, and most `?` options). The list of what gets removed, hidden behind a dev flag or moved to an options menu lives in the repo: [docs/before-release.md](https://github.com/devlinjunker/train-robber/blob/main/docs/before-release.md).
+
 ### A run
 
 1. Ride within 12 tiles of a train (`commit.rangeTiles`, measured to the nearest car). A flashing "Commit to this train?" banner appears and that train is outlined pale blue. Press E to commit, wait out the bar (`commit.timerSec`, 2 s), or ride within 4 tiles (`commit.closeRangeTiles`). Ride away before then to just look. Once committed the run is in `approach` and the train is yours. Health is not refilled: it lasts the whole day (see `health.scope`).
-2. Ride beside a door on either side. The **boarding** line comes from the sim's own rule: `ELIGIBLE` (in range and speed matched), `TOO FAST`, `TOO SLOW` or `TOO FAR`, the side you are on, the distance to the nearest door on that side, and your speed along the car minus the train's.
+2. Ride beside a door on either side, or line up with the caboose's rear platform or the side ladder (see [Quieter ways aboard](#quieter-ways-aboard)). The **boarding** line comes from the sim's own rule: `ELIGIBLE` (in range and speed matched), `TOO FAST`, `TOO SLOW` or `TOO FAR`, the side you are on, the distance to the nearest door on that side, and your speed along the car minus the train's.
 3. In range, the meter above the horse sweeps back and forth: slowly with a white marker when your speed matches the train's, fast with an orange marker when it doesn't. Out of range it is dim and parked. The green band is perfect, the yellow band around it is good, the rest fails. The bands move to a new random place after every jump, never while you are lining up.
 4. Space jumps. Out of range it is refused (`TOO FAR`); at the wrong speed it is allowed, just on the faster meter. A **perfect** landing puts you in the car; a **good** one too, with a 1.5 s stumble at a third of walking speed; a **fail** throws you clear, stuns the horse for 1.5 s at half its speed (it ignores the reins), costs 15 health under `time-and-damage`, and the train pulls ahead. Seven failures from full health kill you: you are back at the spawn and a new day starts at full health.
 5. Aboard, walk the car with WASD (Shift runs, C crouches). Out of an end door is the platform (walk only) and the coupling plate to the next car; out of a side door is the narrow ledge along the car, slow but out of sight except through windows and doors. On an end platform a ladder (E) takes you up to the roof: slower going, unseen by guards inside, but the guard in the car below can hear you and will climb up to check. Space jumps the gap to the next roof, and running on a curve can make you slip (push the other way to lean into it). A good landing staggers you two tiles into the car, loudly; a perfect one leaves you in the doorway. The view keeps the train's direction on screen. Esc or R ends the run.
@@ -574,6 +589,16 @@ When the clock hits 0 while your horse is alongside and you stand at a door on i
 The HUD shows the phase at the top right and health with the day number under it (always, not just on a robbery), and at the bottom what to do next and the last rejection or jump result. The doors on your side of the train carry markers: dim out of range, an orange ring in range at the wrong speed, and a filled green circle when in range and matched. Under the meter, `MATCHED`, `TOO FAST` or `TOO SLOW` gives your speed against the train's. Off-screen trains get an arrow on the screen edge with their distance, gold for the one you committed to (on an open line it points at the next town instead; see [Open line](#open-line)). Committing to a train locks the zoom for the whole run (1 in iso, 1.75 top-down, or `?runZoom=`), aboard too; the zoom keys and wheel come back when the run ends, at the zoom you rode with. Every zoom change, including those two, eases over about half a second rather than jumping. Aboard, the view stays the same: your car opens up (no roof, low walls) so you can see yourself walking in it, and the camera rides along with the train. Near an end door you can see into the next car: its near part opens up out to 9 tiles from you, with its guards, and a guard's cone shows over the roof before it can reach you (`hud.peekNextCar`). Carrying anything, the HUD reads CARRYING with its value, and turns red with AT RISK while a guard is alert. When a car is between the camera and your horse and rider (or you, aboard), a round hole is cut through the car around you, so you and the ground behind it show through.
 
 The debug readout (top left, backquote hides it) keeps the details: the `run:` line with the phase and jump count, the `boarding:` line with the door distance and speed difference, the meter position and bands, and the in-zone timer for how long you have held the zone. B shows the boarding range circles around every door; they start hidden.
+
+### Quieter ways aboard
+
+Since PR #65 a jump from the horse lands at the nearest of three targets on your side, and the prompt says which ("Space: jump for the ladder!"). Preset [`doors-only`](https://devlinjunker.github.io/train-robber/?preset=doors-only&wanted=5) brings back doors only. Settings: [Boarding and aboard](#values-you-can-change) and the roof table.
+
+- **Side doors**, as before.
+- **The caboose's rear platform**, on the same meter as a door. You land half a tile out from the end wall, by its rear door. Not every train has a caboose: 8 in 10 do for a new outlaw, falling to 1 in 5 by $2,000 earned this life, and a train keeps its caboose (or lack of one) from run to run. About 3 times in 10 one of the train's guards paces a short beat by that rear door. With your horse alongside you can mount it from the platform's corner on its side.
+- **The side ladder**: one per train, up the long side of a car that has end ladders, 2 to 5 tiles in from one end (picked per train). Only the meter's perfect zone lands on it, and landing climbs straight to the roof. From the side ledge beside it, E climbs it too.
+
+More than 30% of the way up any ladder, a guard at its foot can't grab you. Riding beside your committed train you can **peek through a side door**: guards in a 60° cone through a door within 6 tiles of the horse, up to 10 tiles in, show through the roof with their cones, and so does any guard within 2.5 tiles of that door. Riding behind the caboose, a guard close to its rear door shows the same way. Windows don't count. Shut doors show nothing.
 
 ### Wanted level, saving and the run summary
 

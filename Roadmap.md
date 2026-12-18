@@ -1,4 +1,4 @@
-What's being built now, what comes next and what's done. Last updated 2026-12-16.
+What's being built now, what comes next and what's done. Last updated 2026-12-18.
 
 **Where things are.** Riding, robbing a mail train, sneaking, heat and the open line with towns are built. The outlaw's life (loot at risk, permadeath, the day clock) is built for **expeditions** and is now the default ([play it on the open line](https://devlinjunker.github.io/train-robber/?map=line)). Everything up to the **life gate** serves one question: after one outlaw's life, do you want to play another?
 
@@ -22,7 +22,7 @@ Anything beyond these is a later layer, added only when a playtest asks for it.
 
 | # | Step | PR | Waits on |
 |---|---|---|---|
-| 10e | **Renderer prep** (added 2026-12-16): organise the client so a future renderer could replace Pixi. Not a switch: Pixi stays for the foreseeable future. Steps 0–3, 5 and 7 are in review; steps 4 and 6 touched the same code as 8–10, which have now merged, so they can follow, then step 8 | [#94](https://github.com/devlinjunker/train-robber/pull/94), [#95](https://github.com/devlinjunker/train-robber/pull/95), [#96](https://github.com/devlinjunker/train-robber/pull/96), [#97](https://github.com/devlinjunker/train-robber/pull/97), [#98](https://github.com/devlinjunker/train-robber/pull/98), [#99](https://github.com/devlinjunker/train-robber/pull/99) | |
+| 10e | **Renderer prep** (added 2026-12-16): organise the client so a future renderer could replace Pixi. Not a switch: Pixi stays for the foreseeable future. All of its steps are in review: 0–3, 5 and 7, then 4 and 6 together, then 8 | [#94](https://github.com/devlinjunker/train-robber/pull/94), [#95](https://github.com/devlinjunker/train-robber/pull/95), [#96](https://github.com/devlinjunker/train-robber/pull/96), [#97](https://github.com/devlinjunker/train-robber/pull/97), [#98](https://github.com/devlinjunker/train-robber/pull/98), [#99](https://github.com/devlinjunker/train-robber/pull/99), [#105](https://github.com/devlinjunker/train-robber/pull/105), [#106](https://github.com/devlinjunker/train-robber/pull/106) | |
 
 ## Next: up to the life gate
 
@@ -48,7 +48,7 @@ The order of step 22 is set at the gate. The rest is a rough order.
 
 | # | Step | Waits on |
 |---|---|---|
-| 19 | Decide the parked drafts: quieter boarding ([#65](https://github.com/devlinjunker/train-robber/pull/65)), set pieces ([#70](https://github.com/devlinjunker/train-robber/pull/70), paused 2026-12-12: the results aren't right yet) and the boarding plan ([#71](https://github.com/devlinjunker/train-robber/pull/71), on #70) | 18 |
+| 19 | Decide the parked drafts: set pieces ([#70](https://github.com/devlinjunker/train-robber/pull/70), paused 2026-12-12: the results aren't right yet) and the boarding plan ([#71](https://github.com/devlinjunker/train-robber/pull/71), on #70) | 18 |
 | 20 | Phase 3 plan and review, built on the combat test | 13, 18 |
 | 21 | Phase 3: the military payroll train and full combat, and **the Phase 3 gate** | 20 |
 | 22a | **Gang and hideout.** Banked money buys lasting hideout upgrades, recruits and contacts; trophies and the posters of fallen outlaws fill the hideout; each new outlaw is a gang member. Built so friends can join the gang when multiplayer comes | 18 |
@@ -104,7 +104,6 @@ There's no Phase 3 plan yet. It starts with a plan and a review, built on the co
 - **Combat.** Aim and fire with the mouse, bullets that travel and can miss, and a close-range melee attack. Guards can shoot at you while you board at high heat.
 - **Full guard AI,** built on the Phase 2 guards.
 - **Health.** A real health bar, tried against a "downed" variant: you get about 6 s to recover before you lose your loot.
-- **Side ladders** onto the roof.
 
 **Gate:** combat feels good, and the two health models have been compared. **Open questions:** ammo limits, knocking guards out as well as killing them, healing items as loot (the expedition rules sell bandages only in town), and keeping sneaking workable.
 
@@ -159,6 +158,8 @@ The repo has the full detail: [requirements](https://github.com/devlinjunker/tra
 | 7r | The horse shies from rocks and rock crashes cost 1–5 health, so most damage comes from the train | [#104](https://github.com/devlinjunker/train-robber/pull/104) |
 | 8 | Stakes: loot rides in a saddlebag; camp off the line stashes it for supplies (at most a quarter of the saddlebag) and doesn't heal; the stage home from a town banks and heals; crash spill; guard throw-offs cost 35% health | [#72](https://github.com/devlinjunker/train-robber/pull/72) |
 | 9 | Roguelite life: permadeath (the default), one $1,500 ticket out bought in town, wanted posters and the poster wall, a reload keeps the day and stash; rocks can't kill you | [#73](https://github.com/devlinjunker/train-robber/pull/73) |
+| 7s | Quieter ways aboard (issue #60): land on the caboose's rear platform or one side ladder per train (perfect zone only), cabooses common early in a life, a guard sometimes in the caboose, safe more than 30% up a ladder, and a peek at the guards through the side door you ride beside. Pulled forward from the parked list (was step 19) | [#65](https://github.com/devlinjunker/train-robber/pull/65) |
+| 7t | The before-release list: every debug key, URL option, preset and playtest tool, with what happens to it before release | [#100](https://github.com/devlinjunker/train-robber/pull/100) |
 | 10 | The day clock: dusk and the last train, nightfall (half the saddlebag lost if you haven't camped, no healing), and a night moves the trains on so a new set is on the line in the morning | [#74](https://github.com/devlinjunker/train-robber/pull/74) |
 
 **Big changes of direction**
